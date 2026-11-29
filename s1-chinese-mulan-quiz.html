@@ -262,15 +262,19 @@ function renderQuestion(){
         <div class="self-btns" id="selfBtns">
           ${SELF.has(q.type)?`<button class="self-btn" data-ok="true">我答對了</button><button class="self-btn" data-ok="false">有待溫習</button>`:`<button class="self-btn" data-self="1">完全掌握（1）</button><button class="self-btn" data-self="0.5">部分掌握（0.5）</button><button class="self-btn" data-self="0">仍未掌握（0）</button>`}
         </div>`;
-      fb.querySelectorAll(".self-btn").forEach(b=>b.onclick=()=>{
-        fb.querySelectorAll(".self-btn").forEach(x=>x.classList.remove("is-on")); b.classList.add("is-on");
-        if(SELF.has(q.type)) results.push({q,ok:b.dataset.ok==="true",user:input.value,self:true});
-        else results.push({q,ok:parseFloat(b.dataset.self)===1,user:input.value,selfScore:parseFloat(b.dataset.self)});
+        fb.querySelectorAll(".self-btn").forEach(b=>b.onclick=()=>{
+          fb.querySelectorAll(".self-btn").forEach(x=>x.classList.remove("is-on")); b.classList.add("is-on");
+          for(let i=results.length-1;i>=0;i--) if(results[i].q===q) results.splice(i,1);
+          if(SELF.has(q.type)) results.push({q,ok:b.dataset.ok==="true",user:input.value,self:true});
+          else results.push({q,ok:parseFloat(b.dataset.self)===1,user:input.value,selfScore:parseFloat(b.dataset.self)});
+        });
         root.querySelector("#nextBtn").style.display="block";
-      });
     };
   }
-  root.querySelector("#nextBtn").onclick=()=>{ idx++; idx>=current.length ? renderResult() : renderQuestion(); window.scrollTo(0,0); };
+  root.querySelector("#nextBtn").onclick=()=>{
+    if(!results.some(r=>r.q===q)) results.push({q,ok:false,user:(root.querySelector("#answerInput")||{}).value||"",skipped:true});
+    idx++; idx>=current.length ? renderResult() : renderQuestion(); window.scrollTo(0,0);
+  };
 }
 
 function renderResult(){
@@ -281,11 +285,11 @@ function renderResult(){
   const subTotal=sub.reduce((s,r)=>s+r.selfScore,0);
   const rows=results.map(r=>`<div class="review-item">
     <div class="review-q">${esc(r.q.question)}</div>
-    <div class="review-ans">${r.ok?'<span class="mark-ok">✓ 已掌握</span>':r.selfScore===0.5?'<span class="mark-bad">◐ 部分掌握</span>':'<span class="mark-bad">✗ 待溫習</span>'}　參考答案：${esc(r.q.standard_answer)}</div>
+    <div class="review-ans">${r.skipped?'<span class="mark-bad" style="opacity:.55">— 未自評</span>':r.ok?'<span class="mark-ok">✓ 已掌握</span>':r.selfScore===0.5?'<span class="mark-bad">◐ 部分掌握</span>':'<span class="mark-bad">✗ 待溫習</span>'}　參考答案：${esc(r.q.standard_answer)}</div>
   </div>`).join("");
   root.innerHTML=`<div class="q-card">
     <div class="result-score"><b>${aOK}/${auto.length}</b><div style="color:#64748b;font-size:13px;margin-top:6px">客觀題自動批改正確數</div></div>
-    <div class="panel-desc" style="text-align:center">核對自評：${sOK}/${self.length} 題答對　·　主觀題自評：${subTotal}/${sub.length}（每題 1 分）</div>
+    <div class="panel-desc" style="text-align:center">核對自評：${sOK}/${self.length} 題答對　·　主觀題自評：${subTotal}/${sub.length}（每題 1 分）${results.filter(r=>r.skipped).length?('　·　未自評 '+results.filter(r=>r.skipped).length+' 題'):''}</div>
     <div class="panel-title" style="margin-top:18px">逐題回顧</div>
     ${rows||'<p class="panel-desc">沒有作答記錄。</p>'}
     <div class="actions"><button class="btn btn--primary" id="retryBtn" type="button">🔄 再練一次</button><button class="btn btn--ghost" id="backBtn" type="button">返回選擇</button></div>
