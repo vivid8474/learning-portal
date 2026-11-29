@@ -243,7 +243,8 @@ function startQuiz(){
   if(!pool.length){ alert("這個組合沒有題目，請放寬篩選條件。"); return; }
   if(cfg.mode==="all") current = pool.slice();
   else {
-    const n = Math.max(1, Math.min(81, parseInt(root.querySelector("#countInput").value)||10));
+    const raw = parseInt(root.querySelector("#countInput").value, 10);
+    const n = Math.max(1, Math.min(81, Number.isFinite(raw) ? raw : 10));
     current = (cfg.difficulty==="均衡混合"||cfg.type==="均衡混合")
       ? mixedSample(pool, n, cfg.difficulty==="均衡混合", cfg.type==="均衡混合")
       : shuffle(pool).slice(0,n);
