@@ -2079,7 +2079,8 @@ const CONFIG = {
             "button": "📋 複製文言助讀闖關指令",
             "prompt": "你是一位香港中一中文老師。請帶我完成《木蘭辭》的課後練習，一次只出一題，等我作答後解析再出下一題。題目包括：1. 圈出課文中的擬聲詞；2. 推測「爺」的古今詞義；3. 解釋兩個「市」字；4. 推測「鐵衣」、「尚書郎」、「火伴」的實際意思；5. 填寫家人迎接木蘭的舉動與原因；6. 分析詳略安排的用意；7. 辨析虛詞「所」和「安」的用法並翻譯句子。"
           },
-          "quiz": false
+          "quizUrl": "s1-chinese-mulan-quiz.html",
+    "quizLabel": "📝 木蘭辭專項題庫（81 題）"
         }
       ],
       idioms: {
@@ -5086,7 +5087,9 @@ function renderChinese(chinese, name) {
 
         ${item.quiz === false
           ? `<div class="practice"><div class="practice__label">課文內練習</div><p class="text-para">文言助讀、理解分析與虛詞練習已附於課文，展開上方「課文原文」即可查看。</p></div>`
-          : `<a class="btn btn--primary btn--block" href="s1-chinese-wenyan-quiz.html?chapter=${key}" data-keep-share>📝 客观题专项测验 <span class="btn__arrow">↗</span></a>`}
+          : item.quizUrl
+            ? `<a class="btn btn--primary btn--block" href="${escapeHTML(item.quizUrl)}" data-keep-share>${escapeHTML(item.quizLabel || "📝 專項題庫")} <span class="btn__arrow">↗</span></a>`
+            : `<a class="btn btn--primary btn--block" href="s1-chinese-wenyan-quiz.html?chapter=${key}" data-keep-share>📝 客观题专项测验 <span class="btn__arrow">↗</span></a>`}
       </div>`;
     })
     .join("");
