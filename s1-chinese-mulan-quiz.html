@@ -61,6 +61,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
 .q-choice.is-wrong{border-color:#e11d48;background:#fff1f2;color:#be123c}
 .q-input{width:100%;border:1.5px solid #d5e0f0;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.8;background:#fff;color:#1e293b}
 textarea.q-input{min-height:130px;resize:vertical}
+.answer-guide{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.75;color:#92400e;margin-bottom:11px}
+.answer-guide b{color:#b45309}
+.answer-guide .eg{display:inline-block;background:#fff;border:1px dashed #f0c674;border-radius:6px;padding:1px 7px;margin-top:3px;color:#78350f}
 .fb{margin-top:16px;border-radius:12px;padding:14px 16px;display:none;font-size:13.5px;line-height:1.8}
 .fb.show{display:block}
 .fb--ok{background:#e6f6ec;border:1px solid #a7e3c0}
@@ -116,6 +119,29 @@ function normText(s){
     .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
     .toLowerCase()
     .split("").map(c=>T2M[c]||c).join("");
+}
+/* 填寫格式提示：依題型給範例，不使用本題答案 */
+function answerGuide(q){
+  const stem=q.question||"";
+  const blankCount=(stem.match(/＿+/g)||[]).length;
+  let tips="";
+  if(q.type==="填"){
+    if(/注音|讀音|標註/.test(stem)) tips=`逐項寫出讀音，按 (1)(2) 次序。<span class="eg">例：(1) zhù　(2) jiān</span>`;
+    else if(blankCount>=2 || /\(\d\)/.test(stem)) tips=`這題有多個空，請按次序逐項填寫，可用 (1)(2) 或「；」分隔。<span class="eg">例：(1) 答案一　(2) 答案二</span>`;
+    else tips=`直接寫出詞語或簡短解釋。<span class="eg">例：名稱、意思、作用</span>`;
+  } else if(q.type==="排序"){
+    tips=`把代號按先後次序排列，用「→」或空格分隔都可以。<span class="eg">例：甲 → 丙 → 乙 → 丁</span>`;
+  } else if(q.type==="譯"){
+    tips=`寫出完整句子，把每個詞語的意思都譯出來，不要只寫個別字。<span class="eg">例：（主語）不願……，只希望……。</span>`;
+  } else if(q.type==="短"||q.type==="長"){
+    tips=`用自己的話作答，可適當分點；尽量把意思寫完整。<span class="eg">例：(1) …　(2) …</span>`;
+  } else if(q.type==="賞"){
+    tips=`先指出手法或特點，再結合內容說明，最後寫出效果。<span class="eg">例：運用比喻，生動寫出……</span>`;
+  } else if(q.type==="比"){
+    tips=`先寫相同點，再寫不同點，分點並各舉例說明。<span class="eg">例：同——…；異——…</span>`;
+  }
+  if(!tips) return "";
+  return `<div class="answer-guide"><b>填寫提示：</b>${tips}</div>`;
 }
 function stripTone(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 const STOP = new Set(["的","之","了","和","與","及","或","在","是"]);
@@ -257,18 +283,19 @@ function renderQuestion(){
   const pct=Math.round(idx/current.length*100);
   const autoOK=results.filter(r=>r.ok===true).length;
   const tags=`<span class="tag tag--kp">${esc(q.knowledge_point)}</span><span class="tag">${esc(q.type_name)}</span><span class="tag tag--diff">${esc(q.difficulty)}</span>`;
-  let body="";
-  if(q.type==="選"||q.type==="判"){
-    body=`<div class="q-options">${q.options.map((o,i)=>{
+    let body="", guide="";
+    if(!OBJ.has(q.type)) guide=answerGuide(q);
+    if(q.type==="選"||q.type==="判"){
+      body=`<div class="q-options">${q.options.map((o,i)=>{
       const letter = q.type==="判" ? o : String.fromCharCode(65+i);
       const text = q.type==="判" ? o : o.replace(/^[A-D][.、]\s*/,"");
       return `<button class="q-choice" type="button" data-ans="${esc(letter)}"><span class="q-choice-letter">${esc(letter)}</span><span>${esc(text)}</span></button>`;
     }).join("")}</div>`;
-  } else if(SELF.has(q.type)){
-    body=`<input class="q-input" id="answerInput" type="text" placeholder="輸入你的答案"><button class="btn btn--green btn--sm" id="revealBtn" type="button">核對答案</button>`;
-  } else {
-    body=`<textarea class="q-input" id="answerInput" placeholder="先寫出你的答案，再核對參考答案"></textarea><button class="btn btn--green btn--sm" id="revealBtn" type="button">顯示參考答案</button>`;
-  }
+    } else if(SELF.has(q.type)){
+      body=`${guide}<input class="q-input" id="answerInput" type="text" placeholder="輸入你的答案"><button class="btn btn--green btn--sm" id="revealBtn" type="button">核對答案</button>`;
+    } else {
+      body=`${guide}<textarea class="q-input" id="answerInput" placeholder="先寫出你的答案，再核對參考答案"></textarea><button class="btn btn--green btn--sm" id="revealBtn" type="button">顯示參考答案</button>`;
+    }
   root.innerHTML=`<div class="q-card">
     <div class="q-progress"><span class="q-count">第 ${idx+1} / ${current.length} 題</span><div class="q-bar"><i style="width:${pct}%"></i></div><span class="q-live">已答對 ${autoOK} 題</span></div>
     <div class="q-tags">${tags}</div>
