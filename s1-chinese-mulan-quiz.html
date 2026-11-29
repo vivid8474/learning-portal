@@ -293,30 +293,43 @@ function renderQuestion(){
       root.querySelector("#revealBtn").onclick=()=>{
         const input=root.querySelector("#answerInput");
         const fb=root.querySelector("#fb");
-        /* 填/排序：先自動批改；長答題：顯示參考答案後自評 */
-        const judged = SELF.has(q.type) ? (q.type==="排序"?judgeSort(q,input.value):judgeFill(q,input.value)) : null;
-        let head, autoRow="";
-        if(judged){
-          const mark = judged.score===1?"✓ 自動批改：完全正確":judged.score===0.5?"◐ 自動批改：部分正確":judged.empty?"⚠ 尚未作答":"✗ 自動批改：需要溫習";
-          head = mark;
-          autoRow = `<div class="fb-row"><b>批改結果：</b>${esc(judged.detail)}　<span style="color:#64748b">（簡繁、標點、空格不計；如判定有誤可手動覆寫）</span></div>`;
-        } else {
-          head = "參考答案與評分指引";
-        }
-        fb.className="fb show "+(judged?(judged.score===1?"fb--ok":judged.score===0.5?"fb--info":"fb--bad"):"fb--info");
-        fb.innerHTML=`<div class="fb-head">${head}</div>
-          ${autoRow}
-          <div class="fb-row"><b>你的作答：</b>${esc(input.value||"（未作答）")}</div>
-          <div class="fb-row"><b>參考答案：</b>${esc(q.standard_answer)}</div>
-          <div class="fb-row"><b>評分指引：</b>${esc(q.score_guide)}</div>
-          <div class="fb-row">${esc(q.explanation)}</div>
-          <div style="margin-top:8px;font-size:12px;color:#64748b">${judged?"如不同意自動判定，可點選下方重新評分：":"請對照參考答案自行評分："}</div>
+          /* 所有非選擇題先自動批改：填/排序/翻譯/簡答等 */
+          const judged = q.type==="排序" ? judgeSort(q,input.value)
+                       : judgeFill({standard_answer:q.standard_answer}, input.value);
+          let head, autoRow="";
+          if(judged){
+            const mark = judged.score===1?"✓ 自動批改：完全正確":judged.score===0.5?"◐ 自動批改：部分正確":judged.empty?"⚠ 尚未作答":"✗ 自動批改：需要溫習";
+            head = mark;
+            autoRow = `<div class="fb-row"><b>批改結果：</b>${esc(judged.detail)}　<span style="color:#64748b">（簡繁、標點、空格不計；${SELF.has(q.type)?"":"主觀題自動判定僅供參考，"}如判定有誤可手動覆寫）</span></div>`;
+          } else {
+            head = "參考答案與評分指引";
+          }
+          fb.className="fb show "+(judged?(judged.score===1?"fb--ok":judged.score===0.5?"fb--info":"fb--bad"):"fb--info");
+          fb.innerHTML=`<div class="fb-head">${head}</div>
+            ${autoRow}
+            <div class="fb-row"><b>你的作答：</b>${esc(input.value||"（未作答）")}</div>
+            <div class="fb-row"><b>參考答案：</b>${esc(q.standard_answer)}</div>
+            <div class="fb-row"><b>評分指引：</b>${esc(q.score_guide)}</div>
+            <div class="fb-row">${esc(q.explanation)}</div>
+            <div style="margin-top:8px;font-size:12px;color:#64748b">${judged?"如不同意自動判定，可點選下方重新評分：":"請對照參考答案自行評分："}</div>
           <div class="self-btns" id="selfBtns">
             ${SELF.has(q.type)?`<button class="self-btn" data-ok="true">我答對了</button><button class="self-btn" data-ok="false">有待溫習</button>`:`<button class="self-btn" data-self="1">完全掌握（1）</button><button class="self-btn" data-self="0.5">部分掌握（0.5）</button><button class="self-btn" data-self="0">仍未掌握（0）</button>`}
           </div>`;
           /* 自動批改先寫入結果，用户不滿意可手動覆寫 */
           for(let i=results.length-1;i>=0;i--) if(results[i].q===q) results.splice(i,1);
-          if(judged) results.push({q,ok:judged.score===1,user:input.value,self:true,autoScore:judged.score});
+          if(judged){
+            const rec={q,ok:judged.score===1,user:input.value,autoScore:judged.score};
+            if(SELF.has(q.type)){ rec.self=true; }
+            else { rec.selfScore=judged.score; }
+            results.push(rec);
+          }
+          /* 依自動判定高亮對應檔位 */
+          if(judged){
+            fb.querySelectorAll(".self-btn").forEach(b=>{
+              const v = b.dataset.ok!==undefined ? (b.dataset.ok==="true"?1:0) : parseFloat(b.dataset.self);
+              if(v===judged.score) b.classList.add("is-on");
+            });
+          }
           fb.querySelectorAll(".self-btn").forEach(b=>b.onclick=()=>{
             fb.querySelectorAll(".self-btn").forEach(x=>x.classList.remove("is-on")); b.classList.add("is-on");
             for(let i=results.length-1;i>=0;i--) if(results[i].q===q) results.splice(i,1);
