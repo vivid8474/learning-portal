@@ -106,6 +106,47 @@ const BANK = {"meta": {"stage": "香港中一", "subject": "中文科", "text": 
 const QS = BANK.questions;
 const OBJ = new Set(["選","判"]);
 const SELF = new Set(["填","排序"]);
+
+/* ===== 人性化自動批改：簡繁兼容 + 容錯關鍵詞匹配 ===== */
+const T2S = "對对著着門门軍军徵征攙搀順顺勳勋記记錄录勞劳轉转級级虛虚見见舉举禮礼廳厅裡里麼么為为與与從从無无學学國国書书讀读寫写說说過过還还東东車车馬马鳥鸟魚鱼";
+const T2M = {}; for(let i=0;i<T2S.length;i+=2) T2M[T2S[i]] = T2S[i+1];
+function normText(s){
+  return String(s||"")
+    .replace(/[\s\u3000（）()【】\[\]《》「」『』，,。.、；;：:！!？?\-—…·＝=\u2018\u2019\u201c\u201d'"]/g,"")
+    .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    .toLowerCase()
+    .split("").map(c=>T2M[c]||c).join("");
+}
+function stripTone(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+const STOP = new Set(["的","之","了","和","與","及","或","在","是"]);
+/* 從答案提取關鍵詞：拼音去聲調 + 漢字二字詞(bigram) + 完整詞 */
+function keysOf(seg){
+  const tokens=[];
+  (stripTone(seg).match(/[a-zA-Z]+/g)||[]).forEach(x=>tokens.push(x.toLowerCase()));
+  (seg.match(/[\u4e00-\u9fff]+/g)||[]).forEach(h=>{
+    const hn=normText(h);
+    if(hn.length===1){ if(!STOP.has(hn)) tokens.push(hn); }
+    else { for(let i=0;i<hn.length-1;i++){const bg=hn.slice(i,i+2); if(!STOP.has(bg)) tokens.push(bg);} tokens.push(hn); }
+  });
+  return [...new Set(tokens)];
+}
+function judgeFill(q,val){
+  if(!normText(val)) return {score:0,hits:0,total:0,empty:true,detail:"尚未輸入答案。"};
+  const stdKeys=keysOf(q.standard_answer), usrKeys=keysOf(val);
+  const hit=stdKeys.filter(k=>usrKeys.some(uk=> uk===k || (k.length>=2&&uk.includes(k)) || (uk.length>=2&&k.includes(uk)))).length;
+  const ratio=stdKeys.length?hit/stdKeys.length:0;
+  return {score: ratio>=0.8?1:ratio>=0.4?0.5:0, hits:hit, total:stdKeys.length,
+          detail:`關鍵詞命中 ${hit}/${stdKeys.length}`};
+}
+function judgeSort(q,val){
+  const std=(q.standard_answer.match(/[甲乙丙丁]/g)||[]).join("");
+  const u=(val.match(/[甲乙丙丁]/g)||[]).join("");
+  if(!u) return {score:0,hits:0,total:std.length||1,empty:true,detail:"尚未輸入答案。"};
+  const total=std.length||1; let hits=0;
+  for(let i=0;i<total;i++) if(u[i]===std[i]) hits++;
+  const ratio=hits/total;
+  return {score: ratio===1?1:ratio>=0.5?0.5:0, hits, total, detail:`順序正確 ${hits}/${total} 位（正解：${std}）`};
+}
 const root = document.getElementById("root");
 let current = [], idx = 0, results = [];
 let cfg = {mode:"random", difficulty:"均衡混合", type:"均衡混合", kp:"全部", count:10};
@@ -248,29 +289,43 @@ function renderQuestion(){
       fb.innerHTML=`<div class="fb-head">${ok?"✓ 回答正確":"✗ 回答錯誤"}</div><div class="fb-row">正確答案：<b>${esc(q.standard_answer)}</b></div><div class="fb-row">${esc(q.explanation)}</div>`;
       root.querySelector("#nextBtn").style.display="block";
     });
-  } else {
-    root.querySelector("#revealBtn").onclick=()=>{
-      const input=root.querySelector("#answerInput");
-      const fb=root.querySelector("#fb");
-      fb.className="fb show fb--info";
-      let head = SELF.has(q.type) ? "請對照答案自行評分" : "參考答案與評分指引";
-      fb.innerHTML=`<div class="fb-head">${head}</div>
-        <div class="fb-row"><b>你的作答：</b>${esc(input.value||"（未作答）")}</div>
-        <div class="fb-row"><b>參考答案：</b>${esc(q.standard_answer)}</div>
-        <div class="fb-row"><b>評分指引：</b>${esc(q.score_guide)}</div>
-        <div class="fb-row">${esc(q.explanation)}</div>
-        <div class="self-btns" id="selfBtns">
-          ${SELF.has(q.type)?`<button class="self-btn" data-ok="true">我答對了</button><button class="self-btn" data-ok="false">有待溫習</button>`:`<button class="self-btn" data-self="1">完全掌握（1）</button><button class="self-btn" data-self="0.5">部分掌握（0.5）</button><button class="self-btn" data-self="0">仍未掌握（0）</button>`}
-        </div>`;
-        fb.querySelectorAll(".self-btn").forEach(b=>b.onclick=()=>{
-          fb.querySelectorAll(".self-btn").forEach(x=>x.classList.remove("is-on")); b.classList.add("is-on");
+    } else {
+      root.querySelector("#revealBtn").onclick=()=>{
+        const input=root.querySelector("#answerInput");
+        const fb=root.querySelector("#fb");
+        /* 填/排序：先自動批改；長答題：顯示參考答案後自評 */
+        const judged = SELF.has(q.type) ? (q.type==="排序"?judgeSort(q,input.value):judgeFill(q,input.value)) : null;
+        let head, autoRow="";
+        if(judged){
+          const mark = judged.score===1?"✓ 自動批改：完全正確":judged.score===0.5?"◐ 自動批改：部分正確":judged.empty?"⚠ 尚未作答":"✗ 自動批改：需要溫習";
+          head = mark;
+          autoRow = `<div class="fb-row"><b>批改結果：</b>${esc(judged.detail)}　<span style="color:#64748b">（簡繁、標點、空格不計；如判定有誤可手動覆寫）</span></div>`;
+        } else {
+          head = "參考答案與評分指引";
+        }
+        fb.className="fb show "+(judged?(judged.score===1?"fb--ok":judged.score===0.5?"fb--info":"fb--bad"):"fb--info");
+        fb.innerHTML=`<div class="fb-head">${head}</div>
+          ${autoRow}
+          <div class="fb-row"><b>你的作答：</b>${esc(input.value||"（未作答）")}</div>
+          <div class="fb-row"><b>參考答案：</b>${esc(q.standard_answer)}</div>
+          <div class="fb-row"><b>評分指引：</b>${esc(q.score_guide)}</div>
+          <div class="fb-row">${esc(q.explanation)}</div>
+          <div style="margin-top:8px;font-size:12px;color:#64748b">${judged?"如不同意自動判定，可點選下方重新評分：":"請對照參考答案自行評分："}</div>
+          <div class="self-btns" id="selfBtns">
+            ${SELF.has(q.type)?`<button class="self-btn" data-ok="true">我答對了</button><button class="self-btn" data-ok="false">有待溫習</button>`:`<button class="self-btn" data-self="1">完全掌握（1）</button><button class="self-btn" data-self="0.5">部分掌握（0.5）</button><button class="self-btn" data-self="0">仍未掌握（0）</button>`}
+          </div>`;
+          /* 自動批改先寫入結果，用户不滿意可手動覆寫 */
           for(let i=results.length-1;i>=0;i--) if(results[i].q===q) results.splice(i,1);
-          if(SELF.has(q.type)) results.push({q,ok:b.dataset.ok==="true",user:input.value,self:true});
-          else results.push({q,ok:parseFloat(b.dataset.self)===1,user:input.value,selfScore:parseFloat(b.dataset.self)});
-        });
-        root.querySelector("#nextBtn").style.display="block";
-    };
-  }
+          if(judged) results.push({q,ok:judged.score===1,user:input.value,self:true,autoScore:judged.score});
+          fb.querySelectorAll(".self-btn").forEach(b=>b.onclick=()=>{
+            fb.querySelectorAll(".self-btn").forEach(x=>x.classList.remove("is-on")); b.classList.add("is-on");
+            for(let i=results.length-1;i>=0;i--) if(results[i].q===q) results.splice(i,1);
+            if(SELF.has(q.type)) results.push({q,ok:b.dataset.ok==="true",user:input.value,self:true});
+            else results.push({q,ok:parseFloat(b.dataset.self)===1,user:input.value,selfScore:parseFloat(b.dataset.self)});
+          });
+          root.querySelector("#nextBtn").style.display="block";
+      };
+    }
   root.querySelector("#nextBtn").onclick=()=>{
     if(!results.some(r=>r.q===q)) results.push({q,ok:false,user:(root.querySelector("#answerInput")||{}).value||"",skipped:true});
     idx++; idx>=current.length ? renderResult() : renderQuestion(); window.scrollTo(0,0);
