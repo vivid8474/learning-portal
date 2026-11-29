@@ -111,8 +111,9 @@ const OBJ = new Set(["選","判"]);
 const SELF = new Set(["填","排序"]);
 
 /* ===== 人性化自動批改：簡繁兼容 + 容錯關鍵詞匹配 ===== */
-const T2S = "對对著着門门軍军徵征攙搀順顺勳勋記记錄录勞劳轉转級级虛虚見见舉举禮礼廳厅裡里麼么為为與与從从無无學学國国書书讀读寫写說说過过還还東东車车馬马鳥鸟魚鱼";
-const T2M = {}; for(let i=0;i<T2S.length;i+=2) T2M[T2S[i]] = T2S[i+1];
+const T2S = "對对著着門门軍军徵征攙搀順顺勳勋記记錄录勞劳轉转級级虛虚見见舉举禮礼廳厅裡里麼么為为與与從从無无學学國国書书讀读寫写說说過过還还東东車车馬马鳥鸟魚鱼織织機机歎叹聞闻聲声僅仅術术藝艺歲岁聯联雖虽際际歸归還还";
+/* 統一歸一：繁簡雙向映射到同一字（每對取前者為準） */
+const T2M = {}; for(let i=0;i<T2S.length;i+=2){ T2M[T2S[i+1]] = T2M[T2S[i]] = T2S[i]; }
 function normText(s){
   return String(s||"")
     .replace(/[\s\u3000（）()【】\[\]《》「」『』，,。.、；;：:！!？?\-—…·＝=\u2018\u2019\u201c\u201d'"]/g,"")
@@ -156,14 +157,34 @@ function keysOf(seg){
   });
   return [...new Set(tokens)];
 }
-function judgeFill(q,val){
-  if(!normText(val)) return {score:0,hits:0,total:0,empty:true,detail:"尚未輸入答案。"};
-  const stdKeys=keysOf(q.standard_answer), usrKeys=keysOf(val);
-  const hit=stdKeys.filter(k=>usrKeys.some(uk=> uk===k || (k.length>=2&&uk.includes(k)) || (uk.length>=2&&k.includes(uk)))).length;
-  const ratio=stdKeys.length?hit/stdKeys.length:0;
-  return {score: ratio>=0.8?1:ratio>=0.4?0.5:0, hits:hit, total:stdKeys.length,
-          detail:`關鍵詞命中 ${hit}/${stdKeys.length}`};
-}
+  function keyHit(stdKeys, usrKeys){
+    const hit=stdKeys.filter(k=>usrKeys.some(uk=> uk===k || (k.length>=2&&uk.includes(k)) || (uk.length>=2&&k.includes(uk)))).length;
+    return {hit, ratio:stdKeys.length?hit/stdKeys.length:0};
+  }
+  function judgeFill(q,val){
+    if(!normText(val)) return {score:0,hits:0,total:0,empty:true,detail:"尚未輸入答案。"};
+    const usrKeys=keysOf(val), u=normText(val);
+    const stdKeys=keysOf(q.standard_answer);
+    const base=keyHit(stdKeys,usrKeys);
+    /* 若解析含「詞＝釋義」采分點，抽出釋義詞加權 */
+    const exp=q.explanation||"";
+    const defs=[];
+    (exp.match(/[＝=]([^；;，,。]+)/g)||[]).forEach(m=>{
+      const d=m.replace(/^[＝=]/,"").trim();
+      if(d) defs.push(...keysOf(d));
+    });
+    let score, detail;
+    if(defs.length){
+      const core=keyHit([...new Set(defs)],usrKeys);
+      const combined=core.ratio*0.6+base.ratio*0.4;
+      score=combined>=0.75?1:combined>=0.35?0.5:0;
+      detail=`采分點 ${core.hit}/${[...new Set(defs)].length}　·　參考詞 ${base.hit}/${stdKeys.length}`;
+    } else {
+      score=base.ratio>=0.8?1:base.ratio>=0.4?0.5:0;
+      detail=`關鍵詞命中 ${base.hit}/${stdKeys.length}`;
+    }
+    return {score, hits:base.hit, total:stdKeys.length, detail};
+  }
 function judgeSort(q,val){
   const std=(q.standard_answer.match(/[甲乙丙丁]/g)||[]).join("");
   const u=(val.match(/[甲乙丙丁]/g)||[]).join("");
