@@ -108,10 +108,29 @@ const OBJ = new Set(["選","判"]);
 const SELF = new Set(["填","排序"]);
 const root = document.getElementById("root");
 let current = [], idx = 0, results = [];
-let cfg = {mode:"random", difficulty:"全部", type:"全部", kp:"全部", count:10};
+let cfg = {mode:"random", difficulty:"均衡混合", type:"均衡混合", kp:"全部", count:10};
 
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 function uniq(arr){ return [...new Set(arr)]; }
+/* 均衡混卷：按难度与题型分层轮流抽题，保证覆盖面；桶内仍随机 */
+function mixedSample(pool, n, byDiff, byType){
+  const dKeys = byDiff ? ["淺易","中等","挑戰"] : [null];
+  const tKeys = byType ? uniq(pool.map(q=>q.type)) : [null];
+  const buckets = [];
+  for(const d of dKeys) for(const t of tKeys){
+    const arr = pool.filter(q=>(!d||q.difficulty===d)&&(!t||q.type===t));
+    if(arr.length) buckets.push(shuffle(arr));
+  }
+  const out = [];
+  let guard = 0;
+  while(out.length < n && guard < 500){
+    let added = false;
+    for(const b of buckets){ if(b.length && out.length < n){ out.push(b.pop()); added = true; } }
+    if(!added) break;
+    guard++;
+  }
+  return shuffle(out);
+}
 function stat(){ return {auto:QS.filter(q=>OBJ.has(q.type)).length, self:QS.filter(q=>SELF.has(q.type)).length, sub:QS.filter(q=>!OBJ.has(q.type)&&!SELF.has(q.type)).length, kp:uniq(QS.map(q=>q.knowledge_point)).length}; }
 
 function renderHome(){
@@ -127,7 +146,7 @@ function renderHome(){
       <div class="stat"><b>${s.sub}</b><span>主觀題</span></div>
       <div class="stat"><b>${s.kp}</b><span>知識點</span></div>
     </div>
-    <p class="panel-desc">「選」「判」即時自動批改；「填」「排序」輸入後核對答案自評；「譯／短／長／賞／比」先自行作答，再顯示參考答案與評分指引自評。</p>
+    <p class="panel-desc">「選」「判」即時自動批改；「填」「排序」輸入後核對答案自評；「譯／短／長／賞／比」先自行作答，再顯示參考答案與評分指引自評。<b>「均衡混合」</b>會平均分佈三個難度與多種題型；「全部」則是完全隨機抽取。</p>
   </div>
   <div class="panel">
     <div class="panel-title">選擇練習方式</div>
@@ -140,12 +159,12 @@ function renderHome(){
     </div>
     <div class="field"><label>難度</label>
       <div class="chips" id="diffChips">
-        ${["全部","淺易","中等","挑戰"].map(d=>`<button class="chip${d==="全部"?" is-on":""}" type="button" data-diff="${d}">${d}</button>`).join("")}
+        ${["均衡混合","全部","淺易","中等","挑戰"].map(d=>`<button class="chip${d==="均衡混合"?" is-on":""}" type="button" data-diff="${d}">${d}</button>`).join("")}
       </div>
     </div>
     <div class="field"><label>題型</label>
       <div class="chips" id="typeChips">
-        ${["全部","選","判","填","排序","譯","短","長","賞","比"].map(t=>`<button class="chip${t==="全部"?" is-on":""}" type="button" data-type="${t}">${t==="全部"?"全部":t}</button>`).join("")}
+        ${["均衡混合","全部","選","判","填","排序","譯","短","長","賞","比"].map(t=>`<button class="chip${t==="均衡混合"?" is-on":""}" type="button" data-type="${t}">${t}</button>`).join("")}
       </div>
     </div>
     <div class="field" id="kpField" style="display:none"><label>知識點</label>
@@ -174,7 +193,7 @@ function renderHome(){
 }
 
 function filtered(){
-  let pool = QS.filter(q=>(cfg.difficulty==="全部"||q.difficulty===cfg.difficulty) && (cfg.type==="全部"||q.type===cfg.type));
+  let pool = QS.filter(q=>(cfg.difficulty==="全部"||cfg.difficulty==="均衡混合"||q.difficulty===cfg.difficulty) && (cfg.type==="全部"||cfg.type==="均衡混合"||q.type===cfg.type));
   if(cfg.mode==="kp") pool = pool.filter(q=>q.knowledge_point===root.querySelector("#kpSel").value);
   return pool;
 }
@@ -184,7 +203,9 @@ function startQuiz(){
   if(cfg.mode==="all") current = pool.slice();
   else {
     const n = Math.max(1, Math.min(81, parseInt(root.querySelector("#countInput").value)||10));
-    current = shuffle(pool).slice(0,n);
+    current = (cfg.difficulty==="均衡混合"||cfg.type==="均衡混合")
+      ? mixedSample(pool, n, cfg.difficulty==="均衡混合", cfg.type==="均衡混合")
+      : shuffle(pool).slice(0,n);
   }
   idx=0; results=[]; renderQuestion(); window.scrollTo(0,0);
 }
