@@ -1760,17 +1760,23 @@
     padding:8px 12px;margin:8px 0;color:#1e3a5f;
   }
   .text-para.ch-lead{color:#0f766e;font-weight:600}
-  /* 独立课本图库栏目 */
+  /* 独立课本图库栏目（可折叠） */
   .ch-gallery{margin:14px 0}
-  .ch-gallery__bar{
-    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-    font-size:13px;font-weight:800;color:#0e7490;margin-bottom:10px;
+  .ch-gallery__toggle{
+    display:flex;align-items:center;gap:8px;width:100%;
+    padding:10px 14px;margin:0;border:1px solid #bae6fd;border-radius:10px;
+    background:linear-gradient(135deg,#f0f9ff,#e0f2fe);
+    font-size:13px;font-weight:800;color:#0e7490;text-align:left;
+    cursor:pointer;transition:background .15s;
   }
-  .ch-gallery__bar .btn{margin:0;width:auto}
+  .ch-gallery__toggle:hover{background:#e0f2fe}
+  .ch-gallery__toggle::after{content:"▾";margin-left:auto;color:#0284c7;transition:transform .2s}
+  .ch-gallery__toggle[aria-expanded="true"]::after{transform:rotate(180deg)}
   .ch-gallery__grid{
     display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
-    gap:9px;
+    gap:9px;margin-top:10px;
   }
+  .ch-gallery__grid[hidden]{display:none}
   .ch-gallery__grid figure{
     margin:0;border:1px solid #dbeafe;border-radius:9px;overflow:hidden;
     background:#f8fbff;cursor:zoom-in;transition:transform .15s,box-shadow .15s;
@@ -4835,10 +4841,13 @@ function renderChinese(chinese, name) {
       const galleryImgs = (item.text || []).filter((s) => s && typeof s === "object" && s.img);
       const galleryBlock = galleryImgs.length
         ? `<div class="ch-gallery">
-             <div class="ch-gallery__bar">
-               <span>🖼️ 課本原頁圖庫（${galleryImgs.length} 張 · 點擊放大）</span>
-             </div>
-             <div class="ch-gallery__grid" data-gallery='${escapeHTML(JSON.stringify(galleryImgs.map((g) => ({ src: g.img, cap: g.cap || "" }))))}'>
+             <button class="btn--toggle-text ch-gallery__toggle" type="button"
+                     data-toggle="gallery-${key}" aria-expanded="false"
+                     data-expand="🖼️ 課本原頁圖庫（${galleryImgs.length} 張 · 點擊展開）"
+                     data-collapse="🖼️ 課本原頁圖庫（點擊收起）"
+             >🖼️ 課本原頁圖庫（${galleryImgs.length} 張 · 點擊展開）</button>
+             <div class="ch-gallery__grid" id="gallery-${key}" hidden
+                  data-gallery='${escapeHTML(JSON.stringify(galleryImgs.map((g) => ({ src: g.img, cap: g.cap || "" }))))}'>
                ${galleryImgs.map((g, gi) => `<figure data-lightbox="${escapeHTML(g.img)}" data-cap="${escapeHTML(g.cap || "")}" data-gi="${gi}">
                  <img src="${escapeHTML(g.img)}" alt="${escapeHTML(g.cap || "")}" loading="lazy">
                  <figcaption>${escapeHTML(g.cap || "")}</figcaption>
