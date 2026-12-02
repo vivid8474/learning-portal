@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 Science · 3.1 Living Things Question Bank</title>
+<style>
+:root{--ink:#1f2a3d;--mut:#66748a;--line:#e2e9f4;--bg:#f5f8fd;--card:#fff;--brand:#2f6fd0;--teal:#12a594;--red:#c0392b;--green:#0a8f5b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 90px}
+header.hero{background:linear-gradient(135deg,#2f6fd0,#12a594);color:#fff;padding:30px 16px 26px}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:0 0 6px;font-size:25px}
+.hero p{margin:3px 0;opacity:.95;font-size:14px}
+.hero .meta{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.18);padding:4px 11px;border-radius:20px;font-size:12.5px}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;border-bottom:2px solid var(--line)}
+.tab{cursor:pointer;padding:10px 18px;font-size:15px;font-weight:600;color:var(--mut);border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 10px rgba(30,60,120,.04)}
+.panel h3{margin:0 0 12px;font-size:16px}
+.notice{background:#fff8e6;border:1px solid #f5d98a;border-radius:12px;padding:13px 16px;margin:16px 0;font-size:13px}
+.notice b{color:#a8730a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;min-width:70px}
+.chip{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font-size:13px;user-select:none;white-space:nowrap}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:#e7efff;border-color:var(--brand);color:var(--brand);font-weight:600}
+.chip.chip-act{border-style:dashed;color:var(--mut)}
+.chip.chip-act:hover{border-color:var(--brand);color:var(--brand)}
+.chip-sep{color:var(--line);user-select:none;padding:0 2px}
+#chChips,#lvChips,#bChChips,#bLvChips{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.btn{cursor:pointer;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;color:#fff;background:var(--brand)}
+.btn:hover{filter:brightness(1.05)}
+.btn.teal{background:var(--teal)} .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.gray{background:#8b98ad}
+select,input[type=number]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;background:#fff;color:var(--ink)}
+.stat{font-size:13px;color:var(--mut)}
+.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px}
+.lv-easy{background:#e4f7ee;color:var(--green)}.lv-core{background:#e7efff;color:var(--brand)}.lv-hard{background:#ffe6e6;color:var(--red)}
+.ty-b{font-size:11px;color:var(--mut);background:#f0f3f9;padding:2px 9px;border-radius:10px}
+.kp-b{font-size:11px;color:#7a5cc9;background:#f1ecff;padding:2px 9px;border-radius:10px}
+/* Browse mode */
+.qlist{display:grid;gap:12px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qno{background:var(--brand);color:#fff;font-weight:700;font-size:12px;border-radius:7px;padding:2px 9px}
+.qtext{font-weight:600;font-size:14.5px;margin:4px 0 10px}
+.qfig{margin:8px 0;text-align:center}
+.qfig img{max-width:100%;max-height:210px;border-radius:9px;border:1px solid var(--line)}
+.qfig figcaption{font-size:11px;color:var(--mut);margin-top:4px}
+.opt{padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;font-size:13.5px;background:#fbfcfe}
+.opt.correct{background:#e6f7ee;border-color:#7dd3a8}
+.opt.wrong{background:#fdeaea;border-color:#f0a5a5}
+.ord{padding:6px 10px;border:1px dashed #cdd8ea;border-radius:8px;margin:5px 0;font-size:13.5px}
+.mt{padding:7px 10px;border-radius:8px;font-size:13px;border:1px solid var(--line);background:#fbfcfe;margin:5px 0}
+.match2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 9px}
+table.cmp th{background:#eef4fd}
+details.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.ans summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600;list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:"▸ "} details.ans[open] summary::before{content:"▾ "}
+.ansbody{margin-top:8px;background:#f8fbff;border-radius:9px;padding:10px 13px;font-size:13px}
+.ansbody ul{margin:6px 0;padding-left:20px}
+.why{color:#444;margin:6px 0}.pt{color:var(--teal);margin-top:6px}
+/* Exam paper */
+.paper-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:16px}
+.paper-head h2{margin:0;font-size:20px}
+.pq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.pq .stem{font-weight:600;font-size:14.5px;margin:8px 0}
+.answer-line{margin:8px 0}
+.optpick{cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;font-size:13.5px;background:#fbfcfe;display:flex;gap:8px;align-items:flex-start}
+.optpick:hover{border-color:var(--brand)}
+.optpick.sel{border-color:var(--brand);background:#eaf2ff}
+.optpick .rd{width:16px;height:16px;border:2px solid #c3ccd9;border-radius:50%;flex:none;margin-top:2px}
+.optpick.sel .rd{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 3px #fff}
+.optpick.mk-correct{background:#e6f7ee;border-color:#7dd3a8}
+.optpick.mk-wrong{background:#fdeaea;border-color:#f0a5a5}
+select.matchsel{border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:13px;margin-left:6px;max-width:100%}
+.orderbox{display:flex;flex-direction:column;gap:6px}
+.orderitem{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;background:#fbfcfe}
+.orderitem .ov{width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#eef4fd;color:var(--brand);font-size:12px;font-weight:700;flex:none}
+.orderitem .otxt{flex:1}
+.mvbtn{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;width:26px;height:26px;font-size:13px;color:var(--brand)}
+textarea.ans-ta{width:100%;min-height:84px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px;font-family:inherit;resize:vertical}
+.feedback{margin-top:10px;border-radius:9px;padding:9px 12px;font-size:13px}
+.fb-ok{background:#e6f7ee;color:#0a6b47}.fb-no{background:#fdeaea;color:#a03030}.fb-mid{background:#fff5db;color:#8a6100}
+.ref{margin-top:8px;background:#f8fbff;border-radius:8px;padding:9px 12px;font-size:12.5px}
+.ref ul{margin:5px 0;padding-left:18px}
+.scorebar{position:sticky;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 0;margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font-size:16px;font-weight:700;color:var(--brand)}
+.empty{text-align:center;color:var(--mut);padding:30px;font-size:14px}
+.kpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.kpitem{font-size:12.5px;background:#f7f9fd;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+@media(max-width:640px){
+ .hero h1{font-size:20px}.match2{grid-template-columns:1fr}.panel{padding:14px}
+ .tab{padding:9px 12px;font-size:14px}.paper-head h2{font-size:17px}
+}
+@media print{
+ header.hero,.tabs,.no-print,.scorebar,.filterbar{display:none!important}
+ body{background:#fff}.wrap{max-width:none;padding:0}
+ .panel,.q,.pq{border:1px solid #bbb;box-shadow:none;break-inside:avoid}
+ .feedback,.ref{display:none}
+}
+</style></head><body>
+<header class="hero"><div class="wrap">
+ <h1>S1 Science (S1) · 3.1 Living Things Question Bank</h1>
+ </p>
+ <div class="meta"><span>📚 85 questions</span><span>🎯 4 topics</span><span>📖 7 question types</span><span>🎲 Random / mixed papers</span><span>✅ Auto-grading (incl. written answers)</span></div>
+</div></header>
+<div class="wrap">
+ <div class="tabs no-print">
+   <button class="tab on" data-tab="generate">🎲 Generate Paper</button>
+   <button class="tab" data-tab="browse">📚 Browse by Chapter</button>
+   <button class="tab" data-tab="coverage">🎯 Coverage</button>
+ </div>
+
+ <!-- Random paper generation -->
+ <div id="view-generate">
+  <div class="panel no-print">
+   <h3>Paper Settings</h3>
+   <div class="row"><span class="lbl">Chapters:</span><span id="chChips"></span></div>
+   <div class="row"><span class="lbl">Difficulty:</span><span id="lvChips"></span></div>
+   <div class="row"><span class="lbl">Questions:</span>
+     <select id="numSel"><option value="10" selected>10 questions</option><option value="5">5 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="0">All</option></select>
+     <span class="lbl" style="min-width:auto">Difficulty Mix:</span><select id="modeSel"><option value="balanced">Balanced (easy / medium / hard)</option><option value="random">Fully Random</option><option value="easy">More Basic</option><option value="hard">More Challenging</option></select>
+   </div>
+   <div class="row">
+     <button class="btn" id="genBtn">🎲 Generate Paper</button>
+     <button class="btn ghost" id="regenBtn" style="display:none">🔄 Another Set</button>
+     <button class="btn gray" id="printBtn2" style="display:none">🖨️ Print</button>
+     <span class="stat" id="poolStat"></span>
+   </div>
+   <div class="notice" style="margin:10px 0 0">How to answer: click an option for MCQs, use the dropdown for matching questions, and the arrows to reorder. Objective questions are auto-graded on submission; source-based, short-answer and essay questions show reference answers for self-review.</div>
+  </div>
+  <div id="paper"></div>
+ </div>
+
+ <!-- Browse by chapter -->
+ <div id="view-browse" style="display:none">
+  <div class="panel no-print">
+   <div class="row"><span class="lbl">Chapters:</span><span id="bChChips"></span></div>
+   <div class="row"><span class="lbl">Difficulty:</span><span id="bLvChips"></span></div>
+   <div class="row"><span class="stat" id="bStat"></span></div>
+  </div>
+  <div id="browseList" class="qlist"></div>
+ </div>
+
+ <!-- Coverage -->
+ <div id="view-coverage" style="display:none">
+  <div class="panel"><h3>4 Topics × Knowledge Point Coverage</h3><div id="covChapters"></div></div>
+  <div class="panel"><h3>Difficulty Levels (Basic / Core / Challenge)</h3><div id="covSkills"></div></div>
+ </div>
+</div>
+
+<script>
+const DATA = {"chapters":[{"id":"sec1","ch":"1 · Living vs Non-living","title":"Definition of living things, vital functions overview, and non-living exceptions","pages":"","kps":{"k1":"Living vs non-living things — definition and identification","k2":"Seven vital functions — overview"},"qs":[{"id":"LT-K1-001","chId":"sec1","lv":"easy","ty":"mcq","pt":"Living vs non-living things — definition and identification","obj":true,"why":"Grass grows, feeds and carries out all vital functions, so it is living; the cooked fish, robot and wooden bench do not carry out vital functions.","kp":"k1","q":"Which of the following is a living thing?","opts":["Cooked fish on a plate","Grass","Human-like robot","Wooden bench"],"ans":1},{"id":"LT-K1-002","chId":"sec1","lv":"easy","ty":"mcq","pt":"Living vs non-living things — definition and identification","obj":true,"why":"A car does not carry out all vital functions; it is non-living.","kp":"k1","q":"Which of the following is a non-living thing?","opts":["Dog","Car","Tree","Amoeba"],"ans":1},{"id":"LT-K1-003","chId":"sec1","lv":"easy","ty":"tf","pt":"Living vs non-living things — definition and identification","obj":true,"why":"A cooked fish no longer carries out any vital function, so it is now non-living.","kp":"k1","q":"A cooked fish was once alive, but after cooking it becomes a non-living thing.","opts":[],"ans":["T"],"tfItems":["A cooked fish was once alive, but after cooking it becomes a non-living thing."]},{"id":"LT-K1-004","chId":"sec1","lv":"easy","ty":"tf","pt":"Living vs non-living things — definition and identification","obj":true,"why":"A robot carries out only some activities; it does not feed, breathe, grow, excrete or reproduce, so it is non-living.","kp":"k1","q":"A robot that can move and talk to people is a living thing.","opts":[],"ans":["F"],"tfItems":["A robot that can move and talk to people is a living thing."]},{"id":"LT-K1-005","chId":"sec1","lv":"easy","ty":"fib","pt":"Living vs non-living things — definition and identification","obj":false,"why":"The two basic categories in our surroundings are living things and non-living things.","kp":"k1","q":"Things that carry out the vital functions of life are called ____________ things; things that do not are called ____________ things.","opts":[],"ans":["living","non-living"],"rubKeys":[{"text":"living; non-living","keys":["living","living"]}]},{"id":"LT-K1-006","chId":"sec1","lv":"core","ty":"short","pt":"Living vs non-living things — definition and identification","obj":false,"why":"Link the decision to the seven vital functions.","kp":"k1","q":"State the main way scientists decide whether an object is a living thing.","opts":[],"ans":"They check whether it carries out the vital functions of life. A living thing carries out all seven vital functions, while a non-living thing does not.","rubKeys":[{"text":"They check whether it carries out the vital functions of life. A living thing carries out all seven vital functions, while a non-living thing does not.","keys":["they","check","whether","carries","vital","functions","life","living","thing","seven","while","does"]}],"rub":["They check whether it carries out the vital functions of life. A living thing carries out all seven vital functions, while a non-living thing does not."]},{"id":"LT-K1-007","chId":"sec1","lv":"core","ty":"short","pt":"Living vs non-living things — definition and identification","obj":false,"why":"Yeast and grass still carry out vital functions; the cooked fish no longer does.","kp":"k1","q":"The textbook exercise shows three items: yeast (x1400), grass, and cooked fish. Identify which one(s) are living things.","opts":[],"ans":"Yeast and grass are living things; the cooked fish is a non-living thing.","rubKeys":[{"text":"Yeast and grass are living things; the cooked fish is a non-living thing.","keys":["yeast","grass","living","things","cooked","fish","thing"]}],"rub":["Yeast and grass are living things","the cooked fish is a non-living thing."]},{"id":"LT-K2-001","chId":"sec1","lv":"easy","ty":"mcq","pt":"Seven vital functions — overview","obj":true,"why":"There are seven vital functions that maintain life.","kp":"k2","q":"How many vital functions do living things carry out to maintain life?","opts":["Three","Five","Seven","Ten"],"ans":2},{"id":"LT-K2-002","chId":"sec1","lv":"easy","ty":"mcq","pt":"Seven vital functions — overview","obj":true,"why":"Need food, need oxygen, move, grow, react to stimuli, excrete and reproduce are the seven vital functions.","kp":"k2","q":"Which set lists only vital functions of living things?","opts":["Need food, grow, excrete, reproduce","Be coloured, be large, be fast","Float in air, produce sound, shine","Made of metal, break down, rust"],"ans":0},{"id":"LT-K2-003","chId":"sec1","lv":"easy","ty":"tf","pt":"Seven vital functions — overview","obj":true,"why":"The seven vital functions together keep an organism alive.","kp":"k2","q":"All seven vital functions are necessary to maintain life.","opts":[],"ans":["T"],"tfItems":["All seven vital functions are necessary to maintain life."]},{"id":"LT-K2-004","chId":"sec1","lv":"easy","ty":"fib","pt":"Seven vital functions — overview","obj":false,"why":"Reproduction is the seventh vital function in the list.","kp":"k2","q":"The seven vital functions are: need food, need oxygen, move, grow, detect and react to stimuli, excrete, and ____________.","opts":[],"ans":["reproduce"],"rubKeys":[{"text":"reproduce","keys":["reproduce"]}]},{"id":"LT-K2-005","chId":"sec1","lv":"core","ty":"match","pt":"Seven vital functions — overview","obj":true,"why":"D. Obtain energy and materials for growth; E. Break down food to release energy; F. Remove waste substances from the body; G. Produce offspring.","kp":"k2","q":"Match each vital function to its meaning: 1 Need food; 2 Need oxygen; 3 Excrete; 4 Reproduce.","opts":[],"ans":[0,1,2,0],"R":["Obtain energy and materials for growth","Break down food to release energy","Remove waste substances from the body","G. Produce offspring"],"L":["Need food","Need oxygen","Excrete","Reproduce"]},{"id":"LT-K2-006","chId":"sec1","lv":"easy","ty":"short","pt":"Seven vital functions — overview","obj":false,"why":"One mark per correct function, max 7.","kp":"k2","q":"List all seven vital functions of living things.","opts":[],"ans":"Need food; need oxygen; move; grow; detect and react to stimuli; excrete; reproduce.","rubKeys":[{"text":"Need food; need oxygen; move; grow; detect and react to stimuli; excrete; reproduce.","keys":["need","food","oxygen","move","grow","detect","react","stimuli","excrete","reproduce"]}],"rub":["Need food","need oxygen","move","grow","detect and react to stimuli","excrete","reproduce."]},{"id":"LT-K2-007","chId":"sec1","lv":"core","ty":"short","pt":"Seven vital functions — overview","obj":false,"why":"One mark per correctly matched function and example (7 marks).","kp":"k2","q":"Complete the table: match each vital function with one textbook example. Functions: Need food; Need oxygen; Move; Grow; Detect and react to stimuli; Excrete; Reproduce. Examples: cow feeding on grass; whale breathing through a head hole; kangaroo jumping / seedling growing towards light; giraffe growing tall / bamboo growing; tortoise withdrawing its shell / Venus flytrap closing; dog passing urine / leaf fall; pig with piglets / lotus seeds.","opts":[],"ans":"Need food — cow feeding on grass. Need oxygen — whale breathing through a hole on its head. Move — kangaroo jumping; seedling growing towards light. Grow — giraffe growing tall; bamboo growing up to 1.2 m each day. Detect and react to stimuli — tortoise withdrawing into shell; Venus flytrap closing its trap. Excrete — dog removing waste in urine; tree leaf fall. Reproduce — pig with piglets; lotus pod seeds developing into new plants.","rubKeys":[{"text":"Need food — cow feeding on grass. Need oxygen — whale breathing through a hole on its head. Move — kangaroo jumping; seedling growing towards light. Grow — giraffe growing tall; bamboo growing up to 1.2 m each day. Detect and react to stimuli — tortoise withdrawing into shell; Venus flytrap closing its trap. Excrete — dog removing waste in urine; tree leaf fall. Reproduce — pig with piglets; lotus pod seeds developing into new plants.","keys":["need","food","feeding","grass","oxygen","whale","breathing","through","hole","head","move","kangaroo"]}],"rub":["Need food — cow feeding on grass. Need oxygen — whale breathing through a hole on its head. Move — kangaroo jumping","seedling growing towards light. Grow — giraffe growing tall","bamboo growing up to 1.2 m each day. Detect and react to stimuli — tortoise withdrawing into shell","Venus flytrap closing its trap. Excrete — dog removing waste in urine","tree leaf fall. Reproduce — pig with piglets","lotus pod seeds developing into new plants."]},{"id":"LT-K2-008","chId":"sec1","lv":"hard","ty":"short","pt":"Seven vital functions — overview","obj":false,"why":"One mark per correct vital function in (a)–(f), 1 mark for (g).","kp":"k2","q":"Study Daisy's diary about her pet cat Fluffy (Quick check, p.168). Entry 1 (16 Sep 2021): Fluffy's birthday, given her favourite food; her weight rose from 200 g last year to 3300 g now. Entry 2 (3 Oct 2021): Fluffy hears the door bell and runs to the door to welcome Daisy. Entry 3 (27 Oct 2021): Fluffy chases her toy and breathes fast when she plays. Entry 4 (3 Nov 2021): There is urine on the floor. Entry 5 (19 Jun 2022): Fluffy gave birth to four kittens, now one month old. (a) Which vital function is shown in Entry 1 by the food she is given? (b) Which vital function is shown by Fluffy growing from 200 g to 3300 g? (c) Which vital function is shown when Fluffy hears the door bell and runs to the door? (d) Which vital function is shown when she breathes fast while playing? (e) Which vital function is shown by the urine on the floor? (f) Which vital function is shown by the four kittens? (g) State one further vital function that every living cat must carry out but is not described in these entries.","opts":[],"ans":"(a) Need food. (b) Grow. (c) Detect and react to stimuli. (d) Need oxygen (respiration). (e) Excrete. (f) Reproduce. (g) Move — Fluffy chases her toy and runs to the door, which shows movement.","rubKeys":[{"text":"(a) Need food. (b) Grow. (c) Detect and react to stimuli. (d) Need oxygen (respiration). (e) Excrete. (f) Reproduce. (g) Move — Fluffy chases her toy and runs to the door, which shows movement.","keys":["need","food","grow","detect","react","stimuli","oxygen","respiration","excrete","reproduce","move","fluffy"]}],"rub":["(a) Need food. (b) Grow. (c) Detect and react to stimuli. (d) Need oxygen (respiration). (e) Excrete. (f) Reproduce. (g) Move — Fluffy chases her toy and runs to the door, which shows movement."]}]},{"id":"sec2","ch":"2 · Seven Vital Functions","title":"Need food, oxygen, movement, growth, stimuli, excretion and reproduction","pages":"","kps":{"k3":"Vital function: need food","k4":"Vital function: need oxygen","k5":"Vital function: movement","k6":"Vital function: growth","k7":"Vital function: detect and react to stimuli","k8":"Vital function: excretion","k9":"Vital function: reproduction"},"qs":[{"id":"LT-K3-001","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: need food","obj":true,"why":"Food provides energy for body activities and materials for growth.","kp":"k3","q":"Food provides living things with","opts":["energy for activities and materials for growth","oxygen for breathing","waste substances to be removed","offspring for reproduction"],"ans":0},{"id":"LT-K3-002","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: need food","obj":true,"why":"Green plants make their own food by photosynthesis.","kp":"k3","q":"Grasses make their own food by","opts":["respiration","excretion","photosynthesis","reproduction"],"ans":2},{"id":"LT-K3-003","chId":"sec2","lv":"easy","ty":"tf","pt":"Vital function: need food","obj":true,"why":"This is the role of food in living things.","kp":"k3","q":"Food provides energy for body activities and materials for growth.","opts":[],"ans":["T"],"tfItems":["Food provides energy for body activities and materials for growth."]},{"id":"LT-K3-004","chId":"sec2","lv":"easy","ty":"fib","pt":"Vital function: need food","obj":false,"why":"Green plants carry out photosynthesis to make food.","kp":"k3","q":"Cows feed on grasses; grasses make their own food by ____________.","opts":[],"ans":["photosynthesis"],"rubKeys":[{"text":"photosynthesis","keys":["photosynthesis"]}]},{"id":"LT-K3-005","chId":"sec2","lv":"core","ty":"short","pt":"Vital function: need food","obj":false,"why":"Give both the energy role and the growth-material role.","kp":"k3","q":"Explain why living things need food.","opts":[],"ans":"Food provides energy for body activities and provides the materials needed for growth.","rubKeys":[{"text":"Food provides energy for body activities and provides the materials needed for growth.","keys":["food","provides","energy","body","activities","materials","needed","growth"]}],"rub":["Food provides energy for body activities and provides the materials needed for growth."]},{"id":"LT-K3-006","chId":"sec2","lv":"hard","ty":"short","pt":"Vital function: need food","obj":false,"why":"Both show the need for food; animals obtain food by eating, whereas plants make food by photosynthesis.","kp":"k3","q":"A hen pecks at grains on the ground, while green grass grows in sunlight. Identify the vital function shown in each case, and state how the grass obtains its food.","opts":[],"ans":"Hen: need food. Grass: need food; the grass makes its own food by photosynthesis in sunlight.","rubKeys":[{"text":"Hen: need food. Grass: need food; the grass makes its own food by photosynthesis in sunlight.","keys":["need","food","grass","makes","photosynthesis","sunlight"]}],"rub":["Hen: need food. Grass: need food","the grass makes its own food by photosynthesis in sunlight."]},{"id":"LT-K4-001","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: need oxygen","obj":true,"why":"Oxygen breaks down food to release energy (respiration).","kp":"k4","q":"Living things use oxygen to break down food in order to","opts":["make food by photosynthesis","release energy","remove waste","produce seeds"],"ans":1},{"id":"LT-K4-002","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: need oxygen","obj":true,"why":"Air holes on the leaves allow gases to enter and leave a plant.","kp":"k4","q":"Gases (including oxygen) go into and out of a plant through","opts":["the roots only","the flowers only","air holes on the leaves","the stem"],"ans":2},{"id":"LT-K4-003","chId":"sec2","lv":"easy","ty":"tf","pt":"Vital function: need oxygen","obj":true,"why":"Whales breathe in air through the blowhole on top of the head.","kp":"k4","q":"Whales obtain oxygen from the air through a hole on the top of their head.","opts":[],"ans":["T"],"tfItems":["Whales obtain oxygen from the air through a hole on the top of their head."]},{"id":"LT-K4-004","chId":"sec2","lv":"easy","ty":"fib","pt":"Vital function: need oxygen","obj":false,"why":"Using oxygen to release energy from food is respiration.","kp":"k4","q":"Living things use oxygen to break down food for energy; this process is called ____________.","opts":[],"ans":["respiration"],"rubKeys":[{"text":"respiration","keys":["respiration"]}]},{"id":"LT-K4-005","chId":"sec2","lv":"core","ty":"short","pt":"Vital function: need oxygen","obj":false,"why":"Name the air holes on the leaves and their gas-exchange role.","kp":"k4","q":"Explain how a green plant takes in oxygen from the air.","opts":[],"ans":"Gases, including oxygen, enter and leave the plant through the air holes on its leaves.","rubKeys":[{"text":"Gases, including oxygen, enter and leave the plant through the air holes on its leaves.","keys":["gases","including","oxygen","enter","leave","plant","through","holes","leaves"]}],"rub":["Gases, including oxygen, enter and leave the plant through the air holes on its leaves."]},{"id":"LT-K5-001","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: movement","obj":true,"why":"Most animals move freely from place to place.","kp":"k5","q":"Most animals can","opts":["move freely from place to place","make their own food","stay fixed in one place forever","take in oxygen through leaves"],"ans":0},{"id":"LT-K5-002","chId":"sec2","lv":"core","ty":"mcq","pt":"Vital function: movement","obj":true,"why":"Plants show a limited degree of movement, such as bending towards light.","kp":"k5","q":"Seedlings grow towards a light source. This shows that plants","opts":["cannot move in any way","show a limited degree of movement","move freely from place to place","do not respond to light"],"ans":1},{"id":"LT-K5-003","chId":"sec2","lv":"easy","ty":"tf","pt":"Vital function: movement","obj":true,"why":"Plants show a limited degree of movement, for example seedlings grow towards light.","kp":"k5","q":"Plants cannot show any movement at all.","opts":[],"ans":["F"],"tfItems":["Plants cannot show any movement at all."]},{"id":"LT-K5-004","chId":"sec2","lv":"easy","ty":"fib","pt":"Vital function: movement","obj":false,"why":"Animal movement is generally free; plant movement is limited.","kp":"k5","q":"Most animals can move ____________ from place to place, while plants show a ____________ degree of movement.","opts":[],"ans":["freely","limited"],"rubKeys":[{"text":"freely; limited","keys":["freely","limited"]}]},{"id":"LT-K5-005","chId":"sec2","lv":"core","ty":"short","pt":"Vital function: movement","obj":false,"why":"Contrast free animal movement with limited plant movement, and give the plant example.","kp":"k5","q":"State the difference in movement between most animals and plants.","opts":[],"ans":"Most animals can move freely from place to place; plants show only a limited degree of movement, such as seedlings growing towards a light source.","rubKeys":[{"text":"Most animals can move freely from place to place; plants show only a limited degree of movement, such as seedlings growing towards a light source.","keys":["most","animals","move","freely","from","place","plants","show","only","limited","degree","movement"]}],"rub":["Most animals can move freely from place to place","plants show only a limited degree of movement, such as seedlings growing towards a light source."]},{"id":"LT-K6-001","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: growth","obj":true,"why":"Growth means an increase in body size and complexity.","kp":"k6","q":"When living things grow, they increase in","opts":["speed only","body size and complexity","number of wastes","number of predators"],"ans":1},{"id":"LT-K6-002","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: growth","obj":true,"why":"The textbook states bamboos can grow up to 1.2 m each day.","kp":"k6","q":"Bamboos can grow up to how much each day?","opts":["0.12 m","0.5 m","1.2 m","12 m"],"ans":2},{"id":"LT-K6-003","chId":"sec2","lv":"easy","ty":"tf","pt":"Vital function: growth","obj":true,"why":"An increase in body size during the animal's life is growth.","kp":"k6","q":"A giraffe growing up to 5 m tall shows the vital function of growth.","opts":[],"ans":["T"],"tfItems":["A giraffe growing up to 5 m tall shows the vital function of growth."]},{"id":"LT-K6-004","chId":"sec2","lv":"easy","ty":"fib","pt":"Vital function: growth","obj":false,"why":"Growth covers both larger size and greater complexity.","kp":"k6","q":"Living things grow by increasing in body ____________ and ____________.","opts":[],"ans":["size","complexity"],"rubKeys":[{"text":"size; complexity","keys":["size","complexity"]}]},{"id":"LT-K6-005","chId":"sec2","lv":"core","ty":"short","pt":"Vital function: growth","obj":false,"why":"State both size and complexity.","kp":"k6","q":"What does the vital function 'grow' mean for a living thing?","opts":[],"ans":"Growing means the living thing increases in body size and in complexity as it develops.","rubKeys":[{"text":"Growing means the living thing increases in body size and in complexity as it develops.","keys":["growing","means","living","thing","increases","body","size","complexity","develops"]}],"rub":["Growing means the living thing increases in body size and in complexity as it develops."]},{"id":"LT-K7-001","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: detect and react to stimuli","obj":true,"why":"Reacting to stimuli enables them to find food and escape from danger.","kp":"k7","q":"Detecting and reacting to stimuli helps living things to","opts":["find food and escape from danger","make their own food","remove waste","produce offspring"],"ans":0},{"id":"LT-K7-002","chId":"sec2","lv":"core","ty":"mcq","pt":"Vital function: detect and react to stimuli","obj":true,"why":"The tortoise reacts to the stimulus of being frightened for protection.","kp":"k7","q":"When frightened, a tortoise withdraws its head and limbs inside its shell. This shows","opts":["growth","detect and react to stimuli","excretion","reproduction"],"ans":1},{"id":"LT-K7-003","chId":"sec2","lv":"core","ty":"mcq","pt":"Vital function: detect and react to stimuli","obj":true,"why":"The prey is a stimulus that triggers the plant's reaction.","kp":"k7","q":"The Venus flytrap closes its trap in about 0.1 seconds when prey falls in it. The prey falling in acts as a","opts":["waste product","food made by photosynthesis","stimulus","offspring"],"ans":2},{"id":"LT-K7-004","chId":"sec2","lv":"easy","ty":"tf","pt":"Vital function: detect and react to stimuli","obj":true,"why":"Plants also react to stimuli, e.g. the Venus flytrap closes its trap when prey touches it.","kp":"k7","q":"Only animals react to stimuli; plants do not react to stimuli.","opts":[],"ans":["F"],"tfItems":["Only animals react to stimuli; plants do not react to stimuli."]},{"id":"LT-K7-005","chId":"sec2","lv":"easy","ty":"fib","pt":"Vital function: detect and react to stimuli","obj":false,"why":"Living things detect and react to stimuli.","kp":"k7","q":"A stimulus is something that causes a living thing to ____________.","opts":[],"ans":["react"],"rubKeys":[{"text":"react","keys":["react"]}]},{"id":"LT-K7-006","chId":"sec2","lv":"core","ty":"short","pt":"Vital function: detect and react to stimuli","obj":false,"why":"One valid animal example and one valid plant example.","kp":"k7","q":"Give one example of an animal reacting to a stimulus and one example of a plant reacting to a stimulus.","opts":[],"ans":"Animal: when frightened, a tortoise withdraws its head and limbs inside its shell. Plant: the Venus flytrap closes its trap quickly when prey falls into it.","rubKeys":[{"text":"Animal: when frightened, a tortoise withdraws its head and limbs inside its shell. Plant: the Venus flytrap closes its trap quickly when prey falls into it.","keys":["animal","when","frightened","tortoise","withdraws","head","limbs","inside","shell","plant","venus","flytrap"]}],"rub":["Animal: when frightened, a tortoise withdraws its head and limbs inside its shell. Plant: the Venus flytrap closes its trap quickly when prey falls into it."]},{"id":"LT-K7-007","chId":"sec2","lv":"hard","ty":"mcq","pt":"Vital function: detect and react to stimuli","obj":true,"why":"A detectable change such as footsteps is a stimulus; the deer's running away is its reaction.","kp":"k7","q":"A deer runs away when it hears the footsteps of a hunter. The footsteps act as a ____________ that triggers the reaction.","opts":["waste product","seed","stimulus","nutrient"],"ans":2},{"id":"LT-K8-001","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: excretion","obj":true,"why":"Excretion is the removal of waste substances from the body.","kp":"k8","q":"Excretion means","opts":["taking in food","removing waste substances from the body","producing offspring","increasing in size"],"ans":1},{"id":"LT-K8-002","chId":"sec2","lv":"core","ty":"mcq","pt":"Vital function: excretion","obj":true,"why":"Trees remove waste stored in leaves through leaf fall.","kp":"k8","q":"Trees remove waste stored in their leaves through","opts":["flowering","growing taller","leaf fall","seed dispersal"],"ans":2},{"id":"LT-K8-003","chId":"sec2","lv":"easy","ty":"tf","pt":"Vital function: excretion","obj":true,"why":"Accumulated waste can be harmful, so living things must excrete.","kp":"k8","q":"Waste substances may be harmful if they accumulate inside the body.","opts":[],"ans":["T"],"tfItems":["Waste substances may be harmful if they accumulate inside the body."]},{"id":"LT-K8-004","chId":"sec2","lv":"easy","ty":"fib","pt":"Vital function: excretion","obj":false,"why":"Animals excrete waste such as urine; plants excrete stored waste by leaf fall.","kp":"k8","q":"Dogs remove waste from their body in ____________; trees remove waste stored in leaves through ____________.","opts":[],"ans":["urine","leaf fall"],"rubKeys":[{"text":"urine; leaf fall","keys":["urine","leaf","fall"]}]},{"id":"LT-K8-005","chId":"sec2","lv":"core","ty":"short","pt":"Vital function: excretion","obj":false,"why":"Link accumulation of waste to harm, and excretion to removal.","kp":"k8","q":"Why must living things excrete waste?","opts":[],"ans":"Waste substances may be harmful if they accumulate inside the body, so they must be removed.","rubKeys":[{"text":"Waste substances may be harmful if they accumulate inside the body, so they must be removed.","keys":["waste","substances","harmful","they","accumulate","inside","body","must","removed"]}],"rub":["Waste substances may be harmful if they accumulate inside the body, so they must be removed."]},{"id":"LT-K9-001","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: reproduction","obj":true,"why":"Reproduction produces offspring so the same type can continue to survive.","kp":"k9","q":"Reproduction means living things","opts":["produce offspring","remove waste","take in oxygen","grow towards light"],"ans":0},{"id":"LT-K9-002","chId":"sec2","lv":"easy","ty":"mcq","pt":"Vital function: reproduction","obj":true,"why":"Seeds develop into new plants.","kp":"k9","q":"Many plants produce ____________ that develop into new plants.","opts":["urine","leaves","air holes","seeds"],"ans":3},{"id":"LT-K9-003","chId":"sec2","lv":"easy","ty":"tf","pt":"Vital function: reproduction","obj":true,"why":"Producing offspring keeps each type continuing over time.","kp":"k9","q":"Reproduction ensures that living things of the same type can continue to survive.","opts":[],"ans":["T"],"tfItems":["Reproduction ensures that living things of the same type can continue to survive."]},{"id":"LT-K9-004","chId":"sec2","lv":"easy","ty":"fib","pt":"Vital function: reproduction","obj":false,"why":"Reproduction produces offspring; plants use seeds.","kp":"k9","q":"Living things reproduce to produce ____________; many plants produce ____________ that develop into new plants.","opts":[],"ans":["offspring","seeds"],"rubKeys":[{"text":"offspring; seeds","keys":["offspring","seeds"]}]},{"id":"LT-K9-005","chId":"sec2","lv":"core","ty":"short","pt":"Vital function: reproduction","obj":false,"why":"Link offspring to continuation of the same type.","kp":"k9","q":"Explain why reproduction is necessary for living things.","opts":[],"ans":"Reproduction produces offspring, which ensures that living things of the same type can continue to survive over time.","rubKeys":[{"text":"Reproduction produces offspring, which ensures that living things of the same type can continue to survive over time.","keys":["reproduction","produces","offspring","which","ensures","that","living","things","same","type","continue","survive"]}],"rub":["Reproduction produces offspring, which ensures that living things of the same type can continue to survive over time."]},{"id":"LT-K9-006","chId":"sec2","lv":"hard","ty":"short","pt":"Vital function: reproduction","obj":false,"why":"Identify reproduction in both the animal and plant case, and link offspring/seeds to continuation.","kp":"k9","q":"In a park, a sow stays with her piglets, and balsam plants produce seed pods that burst open. Which vital function do both show? Explain how this function keeps each type continuing.","opts":[],"ans":"Reproduction. The sow produces offspring (piglets); the balsam produces seeds that grow into new plants. This ensures living things of the same type can continue to survive.","rubKeys":[{"text":"Reproduction. The sow produces offspring (piglets); the balsam produces seeds that grow into new plants. This ensures living things of the same type can continue to survive.","keys":["reproduction","produces","offspring","piglets","balsam","seeds","that","grow","into","plants","this","ensures"]}],"rub":["Reproduction. The sow produces offspring (piglets)","the balsam produces seeds that grow into new plants. This ensures living things of the same type can continue to survive."]}]},{"id":"sec3","ch":"3 · Groups & Microorganisms","title":"Non-living exceptions, main groups of living things, Amoeba and yeast","pages":"","kps":{"k10":"Non-living things may show some but not all vital functions","k11":"Main groups of living things and biodiversity","k12":"Microorganisms — Amoeba and yeast"},"qs":[{"id":"LT-K10-001","chId":"sec3","lv":"core","ty":"mcq","pt":"Non-living things may show some but not all vital functions","obj":true,"why":"Showing one vital function (movement) is not enough; the car is non-living.","kp":"k10","q":"A car can move but cannot reproduce. The car is","opts":["a living thing","a non-living thing","a microorganism","a plant"],"ans":1},{"id":"LT-K10-002","chId":"sec3","lv":"core","ty":"mcq","pt":"Non-living things may show some but not all vital functions","obj":true,"why":"A car cannot reproduce, excrete or detect stimuli; among the choices reproduction is the correct answer.","kp":"k10","q":"Which vital function can a car NOT carry out?","opts":["Move along the road","Use fuel","Sound its horn","Reproduce"],"ans":3},{"id":"LT-K10-003","chId":"sec3","lv":"easy","ty":"tf","pt":"Non-living things may show some but not all vital functions","obj":true,"why":"Non-living things may show some functions similar to vital functions, but not all of them.","kp":"k10","q":"If an object shows one vital function, it must be a living thing.","opts":[],"ans":["F"],"tfItems":["If an object shows one vital function, it must be a living thing."]},{"id":"LT-K10-004","chId":"sec3","lv":"hard","ty":"short","pt":"Non-living things may show some but not all vital functions","obj":false,"why":"State that movement/reaction alone is not enough; list the missing vital functions and conclude non-living.","kp":"k10","q":"Sophia is a human-like robot. She can move, recognize faces and communicate with people, but she is not a living thing. Explain why.","opts":[],"ans":"Although she can move and react to stimuli like a living thing, she does not carry out the other vital functions: she does not need food or oxygen, does not grow, does not excrete waste and cannot reproduce. Since she does not carry out all vital functions, she is non-living.","rubKeys":[{"text":"Although she can move and react to stimuli like a living thing, she does not carry out the other vital functions: she does not need food or oxygen, does not grow, does not excrete waste and cannot reproduce. Since she does not carry out all vital functions, she is non-living.","keys":["although","move","react","stimuli","like","living","thing","does","carry","other","vital","functions"]}],"rub":["Although she can move and react to stimuli like a living thing, she does not carry out the other vital functions: she does not need food or oxygen, does not grow, does not excrete waste and cannot reproduce. Since she does not carry out all vital functions, she is non-living."]},{"id":"LT-K11-001","chId":"sec3","lv":"easy","ty":"mcq","pt":"Main groups of living things and biodiversity","obj":true,"why":"Living things include various types of animals, plants and microorganisms.","kp":"k11","q":"The three main groups of living things are","opts":["rocks, water and air","birds, fish and insects only","animals, plants and microorganisms","land, sea and sky"],"ans":2},{"id":"LT-K11-002","chId":"sec3","lv":"easy","ty":"mcq","pt":"Main groups of living things and biodiversity","obj":true,"why":"The wide variety of living things is biodiversity.","kp":"k11","q":"The wide variety of living things is called","opts":["respiration","biodiversity","photosynthesis","excretion"],"ans":1},{"id":"LT-K11-003","chId":"sec3","lv":"core","ty":"mcq","pt":"Main groups of living things and biodiversity","obj":true,"why":"The textbook states as many as 100 million kinds of living things on Earth.","kp":"k11","q":"Scientists estimate that there are as many as how many kinds of living things on Earth?","opts":["10 thousand","1 million","10 million","100 million"],"ans":3},{"id":"LT-K11-004","chId":"sec3","lv":"easy","ty":"tf","pt":"Main groups of living things and biodiversity","obj":true,"why":"These are the three main groups of living things.","kp":"k11","q":"Living things include animals, plants and microorganisms.","opts":[],"ans":["T"],"tfItems":["Living things include animals, plants and microorganisms."]},{"id":"LT-K11-005","chId":"sec3","lv":"easy","ty":"fib","pt":"Main groups of living things and biodiversity","obj":false,"why":"Biodiversity means the wide variety of living things.","kp":"k11","q":"The wide variety of living things is called ____________.","opts":[],"ans":["biodiversity"],"rubKeys":[{"text":"biodiversity","keys":["biodiversity"]}]},{"id":"LT-K11-006","chId":"sec3","lv":"core","ty":"short","pt":"Main groups of living things and biodiversity","obj":false,"why":"One mark per correct group with a matching example.","kp":"k11","q":"Name the three main groups of living things and give one example of each.","opts":[],"ans":"Animals (e.g. American flamingo, meerkat, common mime butterfly, spurred tortoise, toco toucan, emperor tamarin); plants (e.g. Hong Kong orchid tree, ylang ylang); microorganisms (e.g. Amoeba, yeast).","rubKeys":[{"text":"Animals (e.g. American flamingo, meerkat, common mime butterfly, spurred tortoise, toco toucan, emperor tamarin); plants (e.g. Hong Kong orchid tree, ylang ylang); microorganisms (e.g. Amoeba, yeast).","keys":["animals","american","flamingo","meerkat","common","mime","butterfly","spurred","tortoise","toco","toucan","emperor"]}],"rub":["Animals (e.g. American flamingo, meerkat, common mime butterfly, spurred tortoise, toco toucan, emperor tamarin)","plants (e.g. Hong Kong orchid tree, ylang ylang)","microorganisms (e.g. Amoeba, yeast)."]},{"id":"LT-K11-007","chId":"sec3","lv":"hard","ty":"short","pt":"Main groups of living things and biodiversity","obj":false,"why":"Two marks for correct grouping; one mark deducted for each misclassified item.","kp":"k11","q":"Classify the following into animals, plants and microorganisms: American flamingo, Hong Kong orchid tree, Amoeba, yeast, common mime butterfly, ylang ylang.","opts":[],"ans":"Animals: American flamingo, common mime butterfly. Plants: Hong Kong orchid tree, ylang ylang. Microorganisms: Amoeba, yeast.","rubKeys":[{"text":"Animals: American flamingo, common mime butterfly. Plants: Hong Kong orchid tree, ylang ylang. Microorganisms: Amoeba, yeast.","keys":["animals","american","flamingo","common","mime","butterfly","plants","hong","kong","orchid","tree","ylang"]}],"rub":["Animals: American flamingo, common mime butterfly. Plants: Hong Kong orchid tree, ylang ylang. Microorganisms: Amoeba, yeast."]},{"id":"LT-K12-001","chId":"sec3","lv":"easy","ty":"mcq","pt":"Microorganisms — Amoeba and yeast","obj":true,"why":"Amoeba and yeast are microorganisms visible only under a microscope.","kp":"k12","q":"Which living thing can only be seen under a microscope?","opts":["Amoeba","Blue whale","Oak tree","Sparrow"],"ans":0},{"id":"LT-K12-002","chId":"sec3","lv":"easy","ty":"mcq","pt":"Microorganisms — Amoeba and yeast","obj":true,"why":"They are microorganisms — living things very small in size.","kp":"k12","q":"Amoeba and yeast are examples of","opts":["large plants","large animals","microorganisms","non-living things"],"ans":2},{"id":"LT-K12-003","chId":"sec3","lv":"easy","ty":"tf","pt":"Microorganisms — Amoeba and yeast","obj":true,"why":"Yeast is a microorganism; it can only be seen under a microscope.","kp":"k12","q":"Yeast can be seen clearly with the naked eye.","opts":[],"ans":["F"],"tfItems":["Yeast can be seen clearly with the naked eye."]},{"id":"LT-K12-004","chId":"sec3","lv":"easy","ty":"fib","pt":"Microorganisms — Amoeba and yeast","obj":false,"why":"Microorganisms like Amoeba and yeast need a microscope.","kp":"k12","q":"Some living things can only be seen under a ____________, such as Amoeba and ____________.","opts":[],"ans":["microscope","yeast"],"rubKeys":[{"text":"microscope; yeast","keys":["microscope","yeast"]}]},{"id":"LT-K12-005","chId":"sec3","lv":"easy","ty":"short","pt":"Microorganisms — Amoeba and yeast","obj":false,"why":"Both are microorganisms visible only under a microscope.","kp":"k12","q":"Name the two microorganisms given as examples in the textbook.","opts":[],"ans":"Amoeba and yeast.","rubKeys":[{"text":"Amoeba and yeast.","keys":["amoeba","yeast"]}],"rub":["Amoeba and yeast."]},{"id":"LT-K12-006","chId":"sec3","lv":"hard","ty":"short","pt":"Microorganisms — Amoeba and yeast","obj":false,"why":"Link the small size to naked-eye invisibility, and name the microscope.","kp":"k12","q":"A student looks at a drop of pond water with her naked eye and sees nothing living. Explain why she may still miss Amoeba, and state what she should use to observe it.","opts":[],"ans":"Amoeba is a microorganism that is too small to be seen with the naked eye; she should use a microscope to observe it.","rubKeys":[{"text":"Amoeba is a microorganism that is too small to be seen with the naked eye; she should use a microscope to observe it.","keys":["amoeba","microorganism","that","small","seen","with","naked","should","microscope","observe"]}],"rub":["Amoeba is a microorganism that is too small to be seen with the naked eye","she should use a microscope to observe it."]}]},{"id":"sec4","ch":"4 · Variety & Biodiversity","title":"Variation in shape/size, biodiversity in Hong Kong and scientific terms","pages":"","kps":{"k13":"Variation in shape, structure and size","k14":"Biodiversity in Hong Kong","k15":"Scientific terms: organisms, micro-, microorganism"},"qs":[{"id":"LT-K13-001","chId":"sec4","lv":"easy","ty":"mcq","pt":"Variation in shape, structure and size","obj":true,"why":"The blue whale, about 30 m long, is the largest in the figure.","kp":"k13","q":"According to Fig 3.16, which living thing is the largest?","opts":["Blue whale","Oak tree","Adult human","Sparrow"],"ans":0},{"id":"LT-K13-002","chId":"sec4","lv":"core","ty":"mcq","pt":"Variation in shape, structure and size","obj":true,"why":"The textbook figure shows yeast at about 0.01 mm.","kp":"k13","q":"The size of yeast is about","opts":["2 mm","0.01 mm","9 cm","1.7 m"],"ans":1},{"id":"LT-K13-003","chId":"sec4","lv":"easy","ty":"tf","pt":"Variation in shape, structure and size","obj":true,"why":"The textbook states variation in shape, structure and size.","kp":"k13","q":"Living things vary in shape and structure, and they also vary greatly in size.","opts":[],"ans":["T"],"tfItems":["Living things vary in shape and structure, and they also vary greatly in size."]},{"id":"LT-K13-004","chId":"sec4","lv":"core","ty":"short","pt":"Variation in shape, structure and size","obj":false,"why":"One mark per correct size entry and one mark per correct visibility entry (8 cells).","kp":"k13","q":"Complete the size table using the textbook figures: blue whale, sparrow, ant, yeast. Fill in the approximate size and whether it can be seen with the naked eye.","opts":[],"ans":"Blue whale: about 30 m, visible to the naked eye. Sparrow: about 9 cm, visible to the naked eye. Ant: about 2 mm, visible to the naked eye (but small). Yeast: about 0.01 mm, visible only under a microscope.","rubKeys":[{"text":"Blue whale: about 30 m, visible to the naked eye. Sparrow: about 9 cm, visible to the naked eye. Ant: about 2 mm, visible to the naked eye (but small). Yeast: about 0.01 mm, visible only under a microscope.","keys":["blue","whale","about","visible","naked","sparrow","small","yeast","only","under","microscope"]}],"rub":["Blue whale: about 30 m, visible to the naked eye. Sparrow: about 9 cm, visible to the naked eye. Ant: about 2 mm, visible to the naked eye (but small). Yeast: about 0.01 mm, visible only under a microscope."]},{"id":"LT-K13-005","chId":"sec4","lv":"core","ty":"short","pt":"Variation in shape, structure and size","obj":false,"why":"Name two of shape, structure and size.","kp":"k13","q":"State two ways in which living things vary from one another.","opts":[],"ans":"They vary in shape, in structure and in size (any two). Examples range from a 30 m blue whale to 0.01 mm yeast.","rubKeys":[{"text":"They vary in shape, in structure and in size (any two). Examples range from a 30 m blue whale to 0.01 mm yeast.","keys":["they","vary","shape","structure","size","examples","range","from","blue","whale","yeast"]}],"rub":["They vary in shape, in structure and in size (any two). Examples range from a 30 m blue whale to 0.01 mm yeast."]},{"id":"LT-K13-006","chId":"sec4","lv":"hard","ty":"mcq","pt":"Variation in shape, structure and size","obj":true,"why":"The blue whale (about 30 m) is far larger than an ant (about 2 mm); the other pairs are in the wrong order.","kp":"k13","q":"Which pair correctly orders two living things by size, from larger to smaller?","opts":["Yeast → blue whale","Blue whale → ant","Sparrow → oak tree","Ant → human"],"ans":1},{"id":"LT-K14-001","chId":"sec4","lv":"core","ty":"mcq","pt":"Biodiversity in Hong Kong","obj":true,"why":"Fig 3.17 shows more than 3300 kinds of plants.","kp":"k14","q":"Hong Kong has more than how many kinds of plants?","opts":["560","3300","1000","240"],"ans":1},{"id":"LT-K14-002","chId":"sec4","lv":"core","ty":"mcq","pt":"Biodiversity in Hong Kong","obj":true,"why":"Fig 3.17 shows 90 kinds of corals.","kp":"k14","q":"How many kinds of corals are recorded in Hong Kong?","opts":["240","560","90","1000"],"ans":2},{"id":"LT-K14-003","chId":"sec4","lv":"easy","ty":"tf","pt":"Biodiversity in Hong Kong","obj":true,"why":"The 'Did you know?' box states Hong Kong has a rich biodiversity despite its small size.","kp":"k14","q":"Although Hong Kong is a small city, it has a rich biodiversity.","opts":[],"ans":["T"],"tfItems":["Although Hong Kong is a small city, it has a rich biodiversity."]},{"id":"LT-K14-004","chId":"sec4","lv":"hard","ty":"short","pt":"Biodiversity in Hong Kong","obj":false,"why":"(a) 1 mark; (b) 1 mark; (c) 1 mark for the judgement and 1 mark for using the data.","kp":"k14","q":"Study Fig 3.17 'Biodiversity in Hong Kong': Plants >3300 kinds; Fish >1000 kinds; Birds >560 kinds; Butterflies >240 kinds; Corals 90 kinds. (a) Which group has the largest number of kinds? (b) Which group has the smallest number of kinds? (c) State whether Hong Kong is rich or poor in biodiversity, and give one piece of evidence from the data.","opts":[],"ans":"(a) Plants (>3300 kinds). (b) Corals (90 kinds). (c) Rich in biodiversity; evidence: it has thousands of kinds of plants, more than 1000 kinds of fish, and many kinds of birds, butterflies and corals.","rubKeys":[{"text":"(a) Plants (>3300 kinds). (b) Corals (90 kinds). (c) Rich in biodiversity; evidence: it has thousands of kinds of plants, more than 1000 kinds of fish, and many kinds of birds, butterflies and corals.","keys":["plants","kinds","corals","rich","biodiversity","evidence","thousands","more","than","fish","many","birds"]}],"rub":["(a) Plants (>3300 kinds). (b) Corals (90 kinds). (c) Rich in biodiversity","evidence: it has thousands of kinds of plants, more than 1000 kinds of fish, and many kinds of birds, butterflies and corals."]},{"id":"LT-K15-001","chId":"sec4","lv":"easy","ty":"mcq","pt":"Scientific terms: organisms, micro-, microorganism","obj":true,"why":"The Language tips note that living things are also called organisms.","kp":"k15","q":"Living things are also called","opts":["non-living things","organisms","wastes","stimuli"],"ans":1},{"id":"LT-K15-002","chId":"sec4","lv":"easy","ty":"fib","pt":"Scientific terms: organisms, micro-, microorganism","obj":false,"why":"'Micro-' means very small, so a microorganism is a very small living thing.","kp":"k15","q":"The prefix 'micro-' means very ____________; a microorganism is a living thing that is very ____________ in size.","opts":[],"ans":["small","small"],"rubKeys":[{"text":"small; small","keys":["small","small"]}]},{"id":"LT-K15-003","chId":"sec4","lv":"core","ty":"match","pt":"Scientific terms: organisms, micro-, microorganism","obj":true,"why":"D. Another name for a living thing; E. A living thing that is very small in size; F. The wide variety of living things; G. Something that causes a living thing to react.","kp":"k15","q":"Match each term to its definition: 1 Organism; 2 Microorganism; 3 Biodiversity; 4 Stimulus.","opts":[],"ans":[0,1,2,0],"R":["Another name for a living thing","A living thing that is very small in size","The wide variety of living things","G. Something that causes a living thing to react"],"L":["Organism","Microorganism","Biodiversity","Stimulus"]},{"id":"LT-K13-007","chId":"sec4","lv":"hard","ty":"short","pt":"Variation in shape, structure and size","obj":false,"why":"(a) 1 mark for the correct order; (b) 1 mark; (c) 1 mark for the judgement and 1 mark for the example.","kp":"k13","q":"Study Fig 3.16 'Relative size of some living things': blue whale 30 m, oak tree, adult human 1.7 m, cat, sparrow, ant 2 mm, Amoeba and yeast 0.01 mm. (a) Arrange the following from largest to smallest: ant, yeast, sparrow, blue whale. (b) Which of these can only be seen under a microscope? (c) A student says 'all living things can be seen with the naked eye'. Explain whether this statement is correct, using one example from the figure.","opts":[],"ans":"(a) Blue whale → sparrow → ant → yeast. (b) Amoeba and yeast (about 0.01 mm). (c) The statement is incorrect; microorganisms such as Amoeba and yeast are too small to be seen with the naked eye and need a microscope.","rubKeys":[{"text":"(a) Blue whale → sparrow → ant → yeast. (b) Amoeba and yeast (about 0.01 mm). (c) The statement is incorrect; microorganisms such as Amoeba and yeast are too small to be seen with the naked eye and need a microscope.","keys":["blue","whale","sparrow","yeast","amoeba","about","statement","incorrect","microorganisms","such","small","seen"]}],"rub":["(a) Blue whale → sparrow → ant → yeast. (b) Amoeba and yeast (about 0.01 mm). (c) The statement is incorrect","microorganisms such as Amoeba and yeast are too small to be seen with the naked eye and need a microscope."]}]}],"skillNames":[["E","Level 1 · Basic recall"],["M","Level 2 · Understanding & application"],["C","Level 3 · Analysis & problem solving"]]};
+const ALLQ = DATA.chapters.flatMap(c=>c.qs.map(q=>({...q})));
+const LVN = {easy:"Basic",core:"Core",hard:"Challenge"};
+const TYN = {mcq:"MCQ",fib:"Fill-in",tf:"True / False",match:"Matching",source:"Source-based (DBQ)",short:"Short answer",essay:"Essay (SEQ)"};
+
+// ---------- tabs ----------
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  const v=t.dataset.tab;
+  ['generate','browse','coverage'].forEach(x=>document.getElementById('view-'+x).style.display=(x===v?'':'none'));
+}));
+window.addEventListener('beforeprint',()=>{});
+const printBtn=document.getElementById('printBtn2');
+if(printBtn)printBtn.addEventListener('click',()=>window.print());
+
+// ---------- chip groups ----------
+// opts: { initial:[keys], minOne:bool, actions:bool }
+//   initial  — 默认选中的 key（不传=全选）
+//   minOne   — 是否至少保留一个（章节可清空，故传 false）
+//   actions  — 是否显示 All / Reset 快捷按钮
+function makeChips(container, items, opts, onChange){
+  opts = opts || {};
+  const allKeys = items.map(i=>i.key);
+  const state = new Set(opts.initial !== undefined ? opts.initial : allKeys);
+  const minOne = opts.minOne !== false;
+  function render(){
+    container.innerHTML='';
+    items.forEach(it=>{
+      const b=document.createElement('span');
+      b.className='chip'+(state.has(it.key)?' on':'');
+      b.textContent=it.label;
+      if(it.title) b.title=it.title;
+      b.addEventListener('click',()=>{
+        if(state.has(it.key)){ if(!minOne || state.size>1) state.delete(it.key); }
+        else state.add(it.key);
+        render(); onChange([...state]);
+      });
+      container.appendChild(b);
+    });
+    if(opts.actions){
+      const sep=document.createElement('span'); sep.className='chip-sep'; sep.textContent='|'; container.appendChild(sep);
+      const all=document.createElement('span'); all.className='chip chip-act'; all.textContent='All Chapters';
+      all.title='Select every chapter';
+      all.addEventListener('click',()=>{ allKeys.forEach(k=>state.add(k)); render(); onChange([...state]); });
+      container.appendChild(all);
+      const rst=document.createElement('span'); rst.className='chip chip-act'; rst.textContent='Reset';
+      rst.title='Clear all selected chapters';
+      rst.addEventListener('click',()=>{ state.clear(); render(); onChange([...state]); });
+      container.appendChild(rst);
+    }
+  }
+  render();
+  return state;
+}
+function makeLvChips(container,onChange,initial){
+  const state=new Set(initial || ['easy','core','hard']);
+  function render(){
+    container.innerHTML='';
+    [['easy','🌱 Basic'],['core','📘 Core'],['hard','🏔️ Challenge']].forEach(([k,l])=>{
+      const b=document.createElement('span');
+      b.className='chip'+(state.has(k)?' on':'');
+      b.textContent=l;
+      b.addEventListener('click',()=>{
+        if(state.has(k)){ if(state.size>1)state.delete(k);} else state.add(k);
+        render();onChange([...state]);
+      });
+      container.appendChild(b);
+    });
+  }
+  render();return state;
+}
+
+// ---------- Random paper generation ----------
+// 章节默认一个都不选（用户需点选或 All Chapters）；难度默认只选 Basic
+let genState={ch:new Set(),lv:new Set(['easy'])};
+const chChips=makeChips(document.getElementById('chChips'),DATA.chapters.map(c=>({key:c.id,label:c.ch,title:c.title})),
+  {initial:[], minOne:false, actions:true}, s=>{genState.ch=new Set(s);updPool();});
+const lvChips=makeLvChips(document.getElementById('lvChips'),s=>{genState.lv=new Set(s);updPool();},['easy']);
+function pool(){return ALLQ.filter(q=>genState.ch.has(q.chId)&&genState.lv.has(q.lv));}
+function updPool(){
+  const el=document.getElementById('poolStat');
+  if(!genState.ch.size){ el.textContent='No chapters selected — choose one or press All Chapters'; return; }
+  el.textContent='Questions available: '+pool().length;
+}
+updPool();
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function pickQuestions(){
+  const p=pool(); const num=parseInt(document.getElementById('numSel').value);
+  const mode=document.getElementById('modeSel').value;
+  let chosen;
+  if(mode==='balanced'&&num>0){
+    // Split evenly across the three levels
+    const groups={easy:shuffle(p.filter(q=>q.lv==='easy')),core:shuffle(p.filter(q=>q.lv==='core')),hard:shuffle(p.filter(q=>q.lv==='hard'))};
+    const per=Math.floor(num/3),rem=num-per*3;
+    chosen=[...groups.easy.splice(0,per),...groups.core.splice(0,per),...groups.hard.splice(0,per)];
+    for(const k of ['easy','core','hard']){while(chosen.length<num&&groups[k].length)chosen.push(groups[k].shift());}
+    chosen=shuffle(chosen);
+  } else if(mode==='easy'){chosen=shuffle(p.filter(q=>q.lv==='easy')).slice(0,num||999);}
+  else if(mode==='hard'){chosen=shuffle(p.filter(q=>q.lv==='hard')).slice(0,num||999);}
+  else {chosen=shuffle(p).slice(0,num||p.length);}
+  return chosen;
+}
+
+function imgHtml(q){
+  if(!q.imgData)return '';
+  return `<figure class="qfig"><img src="${q.imgData}" alt=""><figcaption>${esc(q.cap||'')}</figcaption></figure>`;
+}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function qMeta(q){
+  return `<span class="qno">Q__N__</span><span class="badge lv-${q.lv}">${LVN[q.lv]}</span><span class="ty-b">${TYN[q.ty]}</span><span class="kp-b">${esc(q.ch)} · ${esc(DATA.chapters.find(c=>c.id===q.chId).kps[q.kp]||q.kp)}</span>`;
+}
+
+function renderPaperQuestion(q,idx){
+  let body='';
+  if(q.ty==='mcq'){
+    const L='ABCDEFGH';
+    body=q.opts.map((o,i)=>`<div class="optpick" data-i="${i}"><span class="rd"></span><span>${L[i]}. ${esc(o)}</span></div>`).join('');
+  }else if(q.ty==='fib'){
+    body=`<input class="fib-in" type="text" placeholder="Fill each blank, separated by / " style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px">`;
+  }else if(q.ty==='tf'){
+    body=`<div class="tf-box">`+(q.tfItems||q.ans.map((_,i)=>'Item '+(i+1))).map((it,i)=>`<div class="tf-row">${i+1}. ${esc(it)} <label><input type="radio" name="tf_${q.id}_${i}" value="T"> True</label> &nbsp; <label><input type="radio" name="tf_${q.id}_${i}" value="F"> False</label></div>`).join('')+`</div>`;
+  }else if(q.ty==='match'){
+    const opts=q.R.map((r,i)=>`<option value="${i}">${esc(r)}</option>`).join('');
+    body=`<div class="match2">`+q.L.map((l,i)=>`<div class="mt">${esc(l)}<select class="matchsel" data-i="${i}"><option value="-1">— Select —</option>${opts}</select></div>`).join('')+`</div>`;
+  }else if(q.ty==='order'){
+    const items=shuffle(q.items.map((t,i)=>({t,orig:i})));
+    body=`<div class="orderbox" data-answer='${JSON.stringify(q.ans)}'>`+items.map(it=>`<div class="orderitem" data-orig="${it.orig}"><span class="ov"></span><span class="otxt">${esc(it.t)}</span><button class="mvbtn" data-dir="-1">↑</button><button class="mvbtn" data-dir="1">↓</button></div>`).join('')+`</div>`;
+  }else if(q.ty==='source'){
+    body=q.sub.map((s,i)=>`<div class="stem">${esc(s.q)}</div><textarea class="ans-ta" data-sub="${i}" placeholder="Write your answer..."></textarea>`).join('');
+  }else if(q.ty==='short'){
+    body=`<textarea class="ans-ta" placeholder="Write 1–2 points..."></textarea>`;
+  }else if(q.ty==='essay'){
+    body=`<textarea class="ans-ta" style="min-height:130px" placeholder="Write a short essay (2–3 paragraphs)..."></textarea>`;
+  }else if(q.ty==='compare'){
+    body=`<table class="cmp"><thead><tr>${q.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="ref">(Reference comparison table for review; use it as a framework when answering.)</div>`;
+  }
+  const meta=qMeta(q).replace('__N__',idx+1);
+  return `<div class="pq" data-id="${q.id}" data-ty="${q.ty}">
+    <div class="qtop">${meta}</div>
+    <div class="stem">${esc(q.q)}</div>
+    ${imgHtml(q)}
+    <div class="answer-line">${body}</div>
+    <div class="fb-slot"></div>
+  </div>`;
+}
+
+function genPaper(){
+  const chosen=pickQuestions();
+  if(!chosen.length){
+    const msg = !genState.ch.size
+      ? 'No chapters selected. Please choose at least one chapter above, or press <b>All Chapters</b>.'
+      : 'No questions match the current filters. Please broaden the criteria.';
+    document.getElementById('paper').innerHTML='<div class="panel empty">'+msg+'</div>';
+    return;
+  }
+  const now=new Date();
+  const html=`<div class="panel" id="paperHead"><div class="paper-head">
+     <div><h2>Living Things · Random Quiz</h2><div class="stat">${chosen.length} questions · generated on ${now.toLocaleString('en-GB')}</div></div>
+     <div class="no-print"><button class="btn gray" id="printBtn">🖨️ Print</button></div>
+   </div><div class="row"><span class="lbl">Name:</span><span style="border-bottom:1px solid #ccc;min-width:160px">&nbsp;</span><span class="lbl" style="min-width:auto">Date:</span><span style="border-bottom:1px solid #ccc;min-width:120px">&nbsp;</span></div></div>
+   <div id="paperQs">${chosen.map((q,i)=>renderPaperQuestion(q,i)).join('')}</div>
+   <div class="scorebar no-print"><span class="stat">Objective questions are auto-graded; reference answers for subjective questions appear after submission</span><button class="btn teal" id="submitBtn">✅ Submit & Grade</button><span class="score" id="scoreText"></span></div>`;
+  document.getElementById('paper').innerHTML=html;
+  document.getElementById('regenBtn').style.display='';
+  document.getElementById('printBtn2').style.display='';
+  document.getElementById('submitBtn').addEventListener('click',gradePaper);
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+  bindPaperEvents();
+  document.getElementById('paperHead').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('genBtn').addEventListener('click',genPaper);
+document.getElementById('regenBtn').addEventListener('click',genPaper);
+
+function bindPaperEvents(){
+  document.querySelectorAll('.pq').forEach(pq=>{
+    const ty=pq.dataset.ty;
+    if(ty==='mcq'){
+      pq.querySelectorAll('.optpick').forEach(op=>op.addEventListener('click',()=>{
+        pq.querySelectorAll('.optpick').forEach(x=>x.classList.remove('sel'));
+        op.classList.add('sel');
+      }));
+    }else if(ty==='order'){
+      pq.querySelectorAll('.mvbtn').forEach(b=>b.addEventListener('click',()=>{
+        const it=b.closest('.orderitem'); const box=it.parentElement;
+        const dir=parseInt(b.dataset.dir);
+        if(dir<0&&it.previousElementSibling)box.insertBefore(it,it.previousElementSibling);
+        else if(dir>0&&it.nextElementSibling)box.insertBefore(it.nextElementSibling,it);
+        renumberOrder(box);
+      }));
+      renumberOrder(pq.querySelector('.orderbox'));
+    }
+  });
+}
+function renumberOrder(box){
+  [...box.querySelectorAll('.orderitem')].forEach((it,i)=>it.querySelector('.ov').textContent=i+1);
+}
+
+
+/* ===== Subjective auto-grading (SAQ / DBQ / SEQ) ===== */
+function enNorm(s){
+  return String(s||'').toLowerCase()
+    .replace(/[^a-z0-9\s]/g,' ')
+    .split(/\s+/).filter(Boolean)
+    .map(w=>{ for(const suf of ['ies','ing','ed','es','s']) if(w.length-suf.length>=4 && w.endsWith(suf)) return w.slice(0,-suf.length); return w; })
+    .filter(w=>w.length>=4);
+}
+function gradeSubjective(ansText, points){
+  const u = enNorm(ansText);
+  if(!u.length) return {score:0, verdict:'No answer', ratio:0, hit:[], miss:[]};
+  const us = new Set(u);
+  const hit=[], miss=[];
+  points.forEach(p=>{
+    const ks=p.keys||[];
+    const m=ks.filter(k=>us.has(k) || u.some(x=>x===k || (k.length>=5&&x.startsWith(k.slice(0,Math.max(5,k.length-1)))))).length;
+    const hitPt = ks.length? (m/ks.length) : 0;
+    (hitPt>=0.34?hit:miss).push(p);
+  });
+  const ratio = points.length ? hit.length/points.length : 0;
+  const verdict = ratio>=0.75?'Fully covered' : ratio>=0.4?'Partly covered' : 'Needs review';
+  return {score: ratio>=0.75?1:ratio>=0.4?0.5:0, verdict, ratio, hit, miss};
+}
+function gradePaper(){
+  let score=0,total=0,details=[];
+  document.querySelectorAll('.pq').forEach(pq=>{
+    const q=ALLQ.find(x=>x.id===pq.dataset.id); const ty=pq.dataset.ty;
+    const slot=pq.querySelector('.fb-slot');
+    let ok=null,msg='';
+    if(ty==='mcq'){
+      total++;
+      const sel=pq.querySelector('.optpick.sel');
+      const got=sel?parseInt(sel.dataset.i):-1;
+      ok=(got===q.ans);
+      if(ok)score++;
+      pq.querySelectorAll('.optpick').forEach(op=>{
+        const i=parseInt(op.dataset.i);
+        if(i===q.ans)op.classList.add('mk-correct');
+        else if(i===got)op.classList.add('mk-wrong');
+      });
+      const L='ABCDEFGH';
+      msg=`Correct answer: ${L[q.ans]}. ${esc(q.opts[q.ans])}`;
+    }else if(ty==='fib'){
+      total++;
+      const val=pq.querySelector('.fib-in').value||'';
+      const got=val.split(/[\/；;]/).map(s=>s.trim().toLowerCase()).filter(Boolean);
+      const std=q.ans.map(s=>s.trim().toLowerCase());
+      ok=got.length===std.length && std.every((s,i)=>got[i]===s || (s.length>3&&got[i].includes(s)) || (got[i].length>3&&s.includes(got[i])));
+      if(ok)score++;
+      msg='Answer: '+q.ans.join(' / ');
+    }else if(ty==='tf'){
+      total++;
+      const got=q.ans.map((_,i)=>{const r=pq.querySelector(`input[name="tf_${q.id}_${i}"]:checked`);return r?r.value:'';});
+      ok=JSON.stringify(got)===JSON.stringify(q.ans);
+      if(ok)score++;
+      msg='Answers: '+q.ans.join(', ');
+    }else if(ty==='match'){
+      total++;
+      const sels=[...pq.querySelectorAll('.matchsel')];
+      const got=sels.map(s=>parseInt(s.value));
+      ok=JSON.stringify(got)===JSON.stringify(q.ans);
+      if(ok)score++;
+      msg='Correct matches: '+q.L.map((l,i)=>`${esc(l)} → ${esc(q.R[q.ans[i]])}`).join('; ');
+    }else if(ty==='order'){
+      total++;
+      const got=[...pq.querySelectorAll('.orderitem')].map(it=>parseInt(it.dataset.orig));
+      ok=JSON.stringify(got)===JSON.stringify(q.ans);
+      if(ok)score++;
+      msg='Correct order: '+q.ans.map((o,i)=>`${i+1}. ${esc(q.items[o])}`).join(' → ');
+    }else if(!q.obj){
+      // subjective: auto-grade by marking-point keyword coverage
+      total++;
+      const boxes=pq.querySelectorAll('.ans-ta');
+      const ansText=[...boxes].map(t=>t.value||'').join(' ');
+      const g=gradeSubjective(ansText, q.rubKeys||[]);
+      ok = g.score===1 ? true : g.score===0 ? false : null;
+      if(g.score>0) score+=g.score;
+      const pts=q.rubKeys||[];
+      const cover=pts.length? `${g.hit.length}/${pts.length} marking points covered` : 'reference only';
+      msg = cover;
+      if(g.miss.length){ msg += ' · Missing: '+g.miss.map(p=>p.text).join(' | '); }
+      else if(g.hit.length){ msg += ' · Good coverage of the key points.'; }
+      // stash for a friendly 3-state feedback below
+      pq._sub=g;
+    }
+    // Feedback and references
+    let html='';
+    if(pq._sub){
+      const g=pq._sub;
+      const cls=g.score===1?'fb-ok':g.score===0.5?'fb-mid':'fb-no';
+      const icon=g.score===1?'✅':g.score===0.5?'◐':'❌';
+      html+=`<div class="feedback ${cls}">${icon} ${esc(g.verdict)} · ${esc(msg)}</div>`;
+      html+=`<div class="ref" style="margin-top:6px"><b>Auto-check (reference only):</b> keyword-based guide — your teacher's judgement or the marking points below are final.</div>`;
+    }else if(ok===true)html+=`<div class="feedback fb-ok">✅ Correct</div>`;
+    else if(ok===false)html+=`<div class="feedback fb-no">❌ Incorrect · ${msg}</div>`;
+    // Subjective questions and references
+    if(!q.obj){
+      html+=`<div class="ref"><b>Reference answer: </b>${q.sub?('<ul>'+q.sub.map(s=>`<li><b>${esc(s.q)}</b> ${esc(s.a)}</li>`).join('')+'</ul>'):''}${q.pts?('<ul>'+q.pts.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>'):''}${q.rub?('<b>Marking points: </b><ul>'+q.rub.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>'):''}</div>`;
+    }
+    html+=`<div class="ref"><b>Explanation: </b>${esc(q.why)}　<b>Topic: </b>${esc(q.pt)}</div>`;
+    slot.innerHTML=html;
+  });
+  document.getElementById('scoreText').textContent=`Score: ${score}/${total}`+(total?` (${Math.round(score/total*100)}%)`:'');
+  document.getElementById('paperHead').scrollIntoView({behavior:'smooth'});
+}
+
+// ---------- Browse by chapter ----------
+let bState={ch:new Set(DATA.chapters.map(c=>c.id)),lv:new Set(['easy','core','hard'])};
+makeChips(document.getElementById('bChChips'),DATA.chapters.map(c=>({key:c.id,label:c.ch,title:c.title})),{actions:true},s=>{bState.ch=new Set(s);renderBrowse();});
+makeLvChips(document.getElementById('bLvChips'),s=>{bState.lv=new Set(s);renderBrowse();});
+function renderBrowse(){
+  const list=ALLQ.filter(q=>bState.ch.has(q.chId)&&bState.lv.has(q.lv));
+  document.getElementById('bStat').textContent='Showing '+list.length+' questions';
+  document.getElementById('browseList').innerHTML=list.map((q,i)=>{
+    let body='';
+    if(q.ty==='mcq'){
+      const L='ABCDEFGH';
+      body=q.opts.map((o,j)=>`<div class="opt${j===q.ans?' correct':''}">${L[j]}. ${esc(o)}</div>`).join('');
+    }else if(q.ty==='match'){
+      body=`<div class="match2">`+q.L.map((l,i)=>`<div class="mt">${esc(l)} <b>→</b> ${esc(q.R[q.ans[i]])}</div>`).join('')+`</div>`;
+    }else if(q.ty==='fib'){
+      body=`<div class="ansbody"><b>Answer:</b> ${esc(q.ans.join(' / '))}</div>`;
+    }else if(q.ty==='tf'){
+      body=`<div class="ansbody"><b>Answers:</b> ${esc(q.ans.join(', '))}</div>`;
+    }else if(q.ty==='order'){
+      body=q.ans.map((o,i)=>`<div class="ord">${i+1}. ${esc(q.items[o])}</div>`).join('');
+    }else if(q.ty==='source'||q.ty==='short'||q.ty==='essay'){
+      body=q.sub?q.sub.map(s=>`<div class="stem">${esc(s.q)}</div><div class="ansbody">${esc(s.a)}</div>`).join('')
+        :q.pts?('<ul>'+q.pts.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>')
+        :('<b>Marking points: </b><ul>'+q.rub.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>');
+    }else if(q.ty==='compare'){
+      body=`<table class="cmp"><thead><tr>${q.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    const meta=qMeta(q).replace('__N__',i+1);
+    return `<div class="q"><div class="qtop">${meta}</div><div class="qtext">${esc(q.q)}</div>${imgHtml(q)}${body}
+      <details class="ans"><summary>View explanation & topic</summary><div class="ansbody"><div class="why">${esc(q.why)}</div><div class="pt">Topic: ${esc(q.pt)}</div></div></details></div>`;
+  }).join('');
+}
+renderBrowse();
+
+// ---------- Coverage ----------
+function renderCoverage(){
+  document.getElementById('covChapters').innerHTML=DATA.chapters.map(c=>{
+    const ts={};c.qs.forEach(q=>(ts[q.ty]=ts[q.ty]||0,ts[q.ty]++));
+    return `<div style="margin:10px 0"><b>${c.ch} · ${esc(c.title)}</b> <span class="stat">(${c.qs.length} questions)</span>
+      <div class="kpgrid" style="margin-top:6px">${Object.entries(c.kps).map(([k,v])=>{
+        const types=[...new Set(c.qs.filter(q=>q.kp===k).map(q=>TYN[q.ty]))];
+        return `<div class="kpitem">${esc(v)}<br><span class="stat">Question types: ${types.join(', ')}</span></div>`;
+      }).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('covSkills').innerHTML='<div class="kpgrid">'+DATA.skillNames.map(([k,n])=>`<div class="kpitem"><b>${n}</b><br><span class="stat">${k}</span></div>`).join('')+'</div>'
+    +'<p class="stat" style="margin-top:10px">Every question is tagged with its question type and topic. Random papers draw from the whole bank, so repeated practice covers different topics.</p>';
+}
+renderCoverage();
+
+// ---------- iframe auto-height (no-op when opened standalone) ----------
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function report(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h && Math.abs(h - last) > 2){
+      last = h;
+      try { window.parent.postMessage({type:'histQBHeight', height:h}, '*'); } catch(e){}
+    }
+  }
+  window.addEventListener('load', function(){ setTimeout(report, 60); });
+  window.addEventListener('resize', report);
+  if (window.ResizeObserver){ try { new ResizeObserver(report).observe(document.documentElement); } catch(e){} }
+  ['click','input','change'].forEach(function(ev){ document.addEventListener(ev, function(){ setTimeout(report, 80); }, true); });
+  setInterval(report, 500);
+})();
+</script>
+</body></html>
