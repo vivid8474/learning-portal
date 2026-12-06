@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 Maths · 9.1 Areas of Polygons Question Bank</title>
+<style>
+:root{--ink:#1f2a3d;--mut:#66748a;--line:#e2e9f4;--bg:#f5f8fd;--card:#fff;--brand:#2f6fd0;--teal:#12a594;--red:#c0392b;--green:#0a8f5b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 90px}
+header.hero{background:linear-gradient(135deg,#2f6fd0,#12a594);color:#fff;padding:30px 16px 26px}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:0 0 6px;font-size:25px}
+.hero p{margin:3px 0;opacity:.95;font-size:14px}
+.hero .meta{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.18);padding:4px 11px;border-radius:20px;font-size:12.5px}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;border-bottom:2px solid var(--line)}
+.tab{cursor:pointer;padding:10px 18px;font-size:15px;font-weight:600;color:var(--mut);border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 10px rgba(30,60,120,.04)}
+.panel h3{margin:0 0 12px;font-size:16px}
+.notice{background:#fff8e6;border:1px solid #f5d98a;border-radius:12px;padding:13px 16px;margin:16px 0;font-size:13px}
+.notice b{color:#a8730a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;min-width:70px}
+.chip{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font-size:13px;user-select:none;white-space:nowrap}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:#e7efff;border-color:var(--brand);color:var(--brand);font-weight:600}
+.chip.chip-act{border-style:dashed;color:var(--mut)}
+.chip.chip-act:hover{border-color:var(--brand);color:var(--brand)}
+.chip-sep{color:var(--line);user-select:none;padding:0 2px}
+#chChips,#lvChips,#bChChips,#bLvChips{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.btn{cursor:pointer;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;color:#fff;background:var(--brand)}
+.btn:hover{filter:brightness(1.05)}
+.btn.teal{background:var(--teal)} .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.gray{background:#8b98ad}
+select,input[type=number]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;background:#fff;color:var(--ink)}
+.stat{font-size:13px;color:var(--mut)}
+.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px}
+.lv-easy{background:#e4f7ee;color:var(--green)}.lv-core{background:#e7efff;color:var(--brand)}.lv-hard{background:#ffe6e6;color:var(--red)}
+.ty-b{font-size:11px;color:var(--mut);background:#f0f3f9;padding:2px 9px;border-radius:10px}
+.kp-b{font-size:11px;color:#7a5cc9;background:#f1ecff;padding:2px 9px;border-radius:10px}
+/* Browse mode */
+.qlist{display:grid;gap:12px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qno{background:var(--brand);color:#fff;font-weight:700;font-size:12px;border-radius:7px;padding:2px 9px}
+.qtext{font-weight:600;font-size:14.5px;margin:4px 0 10px}
+.qfig{margin:8px 0;text-align:center}
+.qfig img{max-width:100%;max-height:210px;border-radius:9px;border:1px solid var(--line)}
+.qfig figcaption{font-size:11px;color:var(--mut);margin-top:4px}
+.opt{padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;font-size:13.5px;background:#fbfcfe}
+.opt.correct{background:#e6f7ee;border-color:#7dd3a8}
+.opt.wrong{background:#fdeaea;border-color:#f0a5a5}
+.ord{padding:6px 10px;border:1px dashed #cdd8ea;border-radius:8px;margin:5px 0;font-size:13.5px}
+.mt{padding:7px 10px;border-radius:8px;font-size:13px;border:1px solid var(--line);background:#fbfcfe;margin:5px 0}
+.match2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 9px}
+table.cmp th{background:#eef4fd}
+details.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.ans summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600;list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:"▸ "} details.ans[open] summary::before{content:"▾ "}
+.ansbody{margin-top:8px;background:#f8fbff;border-radius:9px;padding:10px 13px;font-size:13px}
+.ansbody ul{margin:6px 0;padding-left:20px}
+.why{color:#444;margin:6px 0}.pt{color:var(--teal);margin-top:6px}
+/* Exam paper */
+.paper-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:16px}
+.paper-head h2{margin:0;font-size:20px}
+.pq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.pq .stem{font-weight:600;font-size:14.5px;margin:8px 0}
+.answer-line{margin:8px 0}
+.optpick{cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;font-size:13.5px;background:#fbfcfe;display:flex;gap:8px;align-items:flex-start}
+.optpick:hover{border-color:var(--brand)}
+.optpick.sel{border-color:var(--brand);background:#eaf2ff}
+.optpick .rd{width:16px;height:16px;border:2px solid #c3ccd9;border-radius:50%;flex:none;margin-top:2px}
+.optpick.sel .rd{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 3px #fff}
+.optpick.mk-correct{background:#e6f7ee;border-color:#7dd3a8}
+.optpick.mk-wrong{background:#fdeaea;border-color:#f0a5a5}
+select.matchsel{border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:13px;margin-left:6px;max-width:100%}
+.orderbox{display:flex;flex-direction:column;gap:6px}
+.orderitem{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;background:#fbfcfe}
+.orderitem .ov{width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#eef4fd;color:var(--brand);font-size:12px;font-weight:700;flex:none}
+.orderitem .otxt{flex:1}
+.mvbtn{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;width:26px;height:26px;font-size:13px;color:var(--brand)}
+textarea.ans-ta{width:100%;min-height:84px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px;font-family:inherit;resize:vertical}
+.feedback{margin-top:10px;border-radius:9px;padding:9px 12px;font-size:13px}
+.fb-ok{background:#e6f7ee;color:#0a6b47}.fb-no{background:#fdeaea;color:#a03030}.fb-mid{background:#fff5db;color:#8a6100}
+.ref{margin-top:8px;background:#f8fbff;border-radius:8px;padding:9px 12px;font-size:12.5px}
+.ref ul{margin:5px 0;padding-left:18px}
+.scorebar{position:sticky;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 0;margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font-size:16px;font-weight:700;color:var(--brand)}
+.empty{text-align:center;color:var(--mut);padding:30px;font-size:14px}
+.kpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.kpitem{font-size:12.5px;background:#f7f9fd;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+@media(max-width:640px){
+ .hero h1{font-size:20px}.match2{grid-template-columns:1fr}.panel{padding:14px}
+ .tab{padding:9px 12px;font-size:14px}.paper-head h2{font-size:17px}
+}
+@media print{
+ header.hero,.tabs,.no-print,.scorebar,.filterbar{display:none!important}
+ body{background:#fff}.wrap{max-width:none;padding:0}
+ .panel,.q,.pq{border:1px solid #bbb;box-shadow:none;break-inside:avoid}
+ .feedback,.ref{display:none}
+}
+</style></head><body>
+<header class="hero"><div class="wrap">
+ <h1>S1 Maths · 9.1 Areas of Polygons Question Bank</h1>
+ </p>
+ <div class="meta"><span>📚 22 questions</span><span>🎯 4 topics</span><span>📖 6 question types</span><span>🎲 Random / mixed papers</span><span>✅ Auto-grading (incl. written answers)</span></div>
+</div></header>
+<div class="wrap">
+ <div class="tabs no-print">
+   <button class="tab on" data-tab="generate">🎲 Generate Paper</button>
+   <button class="tab" data-tab="browse">📚 Browse by Chapter</button>
+   <button class="tab" data-tab="coverage">🎯 Coverage</button>
+ </div>
+
+ <!-- Random paper generation -->
+ <div id="view-generate">
+  <div class="panel no-print">
+   <h3>Paper Settings</h3>
+   <div class="row"><span class="lbl">Chapters:</span><span id="chChips"></span></div>
+   <div class="row"><span class="lbl">Difficulty:</span><span id="lvChips"></span></div>
+   <div class="row"><span class="lbl">Questions:</span>
+     <select id="numSel"><option value="10" selected>10 questions</option><option value="5">5 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="0">All</option></select>
+     <span class="lbl" style="min-width:auto">Difficulty Mix:</span><select id="modeSel"><option value="balanced">Balanced (easy / medium / hard)</option><option value="random">Fully Random</option><option value="easy">More Basic</option><option value="hard">More Challenging</option></select>
+   </div>
+   <div class="row">
+     <button class="btn" id="genBtn">🎲 Generate Paper</button>
+     <button class="btn ghost" id="regenBtn" style="display:none">🔄 Another Set</button>
+     <button class="btn gray" id="printBtn2" style="display:none">🖨️ Print</button>
+     <span class="stat" id="poolStat"></span>
+   </div>
+   <div class="notice" style="margin:10px 0 0">How to answer: click an option for MCQs, use the dropdown for matching questions, and the arrows to reorder. Objective questions are auto-graded on submission; source-based, short-answer and essay questions show reference answers for self-review.</div>
+  </div>
+  <div id="paper"></div>
+ </div>
+
+ <!-- Browse by chapter -->
+ <div id="view-browse" style="display:none">
+  <div class="panel no-print">
+   <div class="row"><span class="lbl">Chapters:</span><span id="bChChips"></span></div>
+   <div class="row"><span class="lbl">Difficulty:</span><span id="bLvChips"></span></div>
+   <div class="row"><span class="stat" id="bStat"></span></div>
+  </div>
+  <div id="browseList" class="qlist"></div>
+ </div>
+
+ <!-- Coverage -->
+ <div id="view-coverage" style="display:none">
+  <div class="panel"><h3>4 Topics × Knowledge Point Coverage</h3><div id="covChapters"></div></div>
+  <div class="panel"><h3>Difficulty Levels (Basic / Core / Challenge)</h3><div id="covSkills"></div></div>
+ </div>
+</div>
+
+<script>
+const DATA = {"chapters": [{"id": "secA", "ch": "Quick Review · Basic areas", "title": "Areas of basic plane figures and unit conversion", "pages": "p.9.3–9.4", "kps": {"k1": "Area formulas of basic plane figures", "k2": "Unit conversion for area"}, "qs": [{"id": "M9-A-001", "chId": "secA", "lv": "easy", "ty": "mcq", "pt": "", "obj": true, "why": "Area of triangle = 1/2 x base x height = 1/2 x 12 x 5 = 30 cm^2. The height must be perpendicular to the base.", "kp": "k1", "q": "The area of a triangle with base 12 cm and perpendicular height 5 cm is:", "opts": ["60 cm^2", "30 cm^2", "17 cm^2", "34 cm^2"], "ans": 1, "ch": "Quick Review"}, {"id": "M9-A-002", "chId": "secA", "lv": "easy", "ty": "mcq", "pt": "", "obj": true, "why": "Area of parallelogram = base x height = 9 x 4 = 36 m^2. Do not halve (that is only for triangles).", "kp": "k1", "q": "A parallelogram has base 9 m and perpendicular height 4 m. Its area is:", "opts": ["13 m^2", "18 m^2", "36 m^2", "26 m^2"], "ans": 2, "ch": "Quick Review"}, {"id": "M9-A-003", "chId": "secA", "lv": "core", "ty": "mcq", "pt": "", "obj": true, "why": "Area = 1/2 x (a + b) x h = 1/2 x (6 + 10) x 4 = 32 cm^2.", "kp": "k1", "q": "A trapezium has parallel sides 6 cm and 10 cm, and height 4 cm. Its area is:", "opts": ["32 cm^2", "64 cm^2", "40 cm^2", "24 cm^2"], "ans": 0, "ch": "Quick Review"}, {"id": "M9-A-004", "chId": "secA", "lv": "core", "ty": "fib", "pt": "", "obj": true, "why": "Use the perpendicular height 8 m, not the slant side 10 m: 1/2 x 6 x 8 = 24 m^2. This matches Quick Review Let's Try 1(a).", "kp": "k1", "q": "A triangle has base 6 m and perpendicular height 8 m. Its area = ______ m^2 (the 10 m side is a slant edge, not the height).", "ans": ["24"], "ch": "Quick Review"}, {"id": "M9-A-005", "chId": "secA", "lv": "core", "ty": "fib", "pt": "", "obj": true, "why": "Use the two perpendicular sides as base and height: 1/2 x 9 x 12 = 54 cm^2. The 15 cm hypotenuse is a distractor.", "kp": "k1", "q": "A right-angled triangle has perpendicular sides 9 cm and 12 cm (hypotenuse 15 cm). Its area = ______ cm^2.", "ans": ["54"], "ch": "Quick Review"}, {"id": "M9-A-006", "chId": "secA", "lv": "easy", "ty": "mcq", "pt": "", "obj": true, "why": "1 m^2 = 100 cm x 100 cm = 10 000 cm^2.", "kp": "k2", "q": "1 m^2 is equal to:", "opts": ["100 cm^2", "1 000 cm^2", "10 000 cm^2", "1 000 000 cm^2"], "ans": 2, "ch": "Quick Review"}, {"id": "M9-A-007", "chId": "secA", "lv": "core", "ty": "fib", "pt": "", "obj": true, "why": "Divide by 10 000: 30 / 10 000 = 0.003 m^2.", "kp": "k2", "q": "Convert 30 cm^2 to m^2. Answer = ______ m^2.", "ans": ["0.003"], "ch": "Quick Review"}, {"id": "M9-A-008", "chId": "secA", "lv": "easy", "ty": "tf", "pt": "", "obj": true, "why": "False. The height is the perpendicular distance from a vertex to the opposite side (or its extension); it need not be a side.", "kp": "k1", "q": "The perpendicular height of a triangle is always one of its sides.", "tfItems": ["The perpendicular height of a triangle is always one of its sides."], "ans": ["F"], "ch": "Quick Review"}, {"id": "M9-A-009", "chId": "secA", "lv": "easy", "ty": "mcq", "pt": "", "obj": true, "why": "A basketball court is about 450 m^2, so m^2 is suitable; cm^2 would give an unwieldy number.", "kp": "k1", "q": "Which unit is most suitable for the area of a basketball court?", "opts": ["mm^2", "cm^2", "m^2", "km^2"], "ans": 2, "ch": "Quick Review"}, {"id": "M9-A-010", "chId": "secA", "lv": "hard", "ty": "short", "pt": "", "obj": false, "why": "Only the perpendicular distance from the base to the opposite vertex gives the height in the area formula. A slanted side is longer and would overestimate the area.", "kp": "k1", "q": "Explain why two different heights are being considered for the triangle: one is 8 m (perpendicular) and one is 10 m (slanted). Which should be used to find area, and why?", "rubKeys": [{"text": "perpendicular", "keys": ["perpendicular", "height", "8"]}, {"text": "slant not height", "keys": ["slant", "10", "not", "side"]}, {"text": "area overestimated", "keys": ["over", "larger", "bigger", "wrong"]}], "rub": ["perpendicular", "slant not height", "area overestimated"], "ch": "Quick Review"}]}, {"id": "secB", "ch": "9.1 · Areas of Polygons", "title": "Splitting, filling, overlapping and finding an unknown", "pages": "p.9.5–9.15", "kps": {"k1": "Splitting method", "k2": "Filling method", "k3": "Overlapping figures & finding an unknown"}, "qs": [{"id": "M9-B-011", "chId": "secB", "lv": "core", "ty": "mcq", "pt": "", "obj": true, "why": "Splitting method: divide a polygon into two or more simple figures, then add their areas.", "kp": "k1", "q": "In the splitting method, a polygon is:", "opts": ["enlarged to a bigger figure", "divided into simpler figures and their areas added", "removed from a rectangle only", "measured directly with a ruler"], "ans": 1, "ch": "9.1 Areas"}, {"id": "M9-B-012", "chId": "secB", "lv": "core", "ty": "mcq", "pt": "", "obj": true, "why": "Filling method: add figures to form a larger simple figure, then subtract the added parts from the whole.", "kp": "k2", "q": "In the filling method, the area of the polygon is found by:", "opts": ["adding all parts", "subtracting added parts from the whole figure", "doubling the result", "taking the average"], "ans": 1, "ch": "9.1 Areas"}, {"id": "M9-B-013", "chId": "secB", "lv": "core", "ty": "fib", "pt": "", "obj": true, "why": "Rectangle = 9x3 = 27; trapezium = 1/2x(5+9)x6 = 42; total = 27+42 = 69 cm^2.", "kp": "k1", "q": "A polygon is split into a rectangle 9 cm by 3 cm and a trapezium with parallel sides 5 cm and 9 cm, height 6 cm. Total area = ______ cm^2. (Textbook Example 9.1)", "ans": ["69"], "ch": "9.1 Areas"}, {"id": "M9-B-014", "chId": "secB", "lv": "core", "ty": "fib", "pt": "", "obj": true, "why": "Filling method: square = 8x8 = 64; triangle = 1/2x8x5 = 20; remaining = 64-20 = 44 cm^2.", "kp": "k2", "q": "A square of side 8 cm has a triangle of base 8 cm and height 5 cm cut off. The remaining polygon area = ______ cm^2. (Textbook Quick Practice 9.2)", "ans": ["44"], "ch": "9.1 Areas"}, {"id": "M9-B-015", "chId": "secB", "lv": "hard", "ty": "fib", "pt": "", "obj": true, "why": "24 = 30 - 3h/2 => 3h/2 = 6 => h = 4.", "kp": "k2", "q": "In the figure, BCEF is a straight line and the shaded region is 24 cm^2. Trapezium ABFG = 1/2 x (3+2+3+2) x 6 = 30 cm^2, and triangle CDE = 1/2 x 3 x h. Find h. (Textbook Example 9.4)", "imgData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTg1IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4NSIgc3R5bGU9Im1heC13aWR0aDoxMDAlO2hlaWdodDphdXRvIj48ZyBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxZjI5MzciPgogICAgPHBvbHlnb24gcG9pbnRzPSI0MCwxNTAgMjYwLDE1MCAxOTAsNTAgMTEwLDUwIiBmaWxsPSIjZmNhNWE1IiBzdHJva2U9IiNiOTFjMWMiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIxMzAsMTUwIDE2MCwxNTAgMTYwLDk1IiBmaWxsPSIjN2RkM2ZjIiBzdHJva2U9IiMwMzY5YTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8bGluZSB4MT0iMTEwIiB5MT0iNTAiIHgyPSIxMTAiIHkyPSIxNTAiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMyIvPgogICAgPHRleHQgeD0iMTUwIiB5PSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QUcgPSAzIGNtPC90ZXh0PgogICAgPHRleHQgeD0iMTUwIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJGID0gMiszKzIgPSA3IGNtPC90ZXh0PgogICAgPHRleHQgeD0iODUiIHk9IjEwMiIgZmlsbD0iIzE2YTM0YSI+NiBjbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE3MiIgeT0iMTMwIiBmaWxsPSIjMDM2OWExIj7ilrNDREU6IGJhc2UgMywgaGVpZ2h0IGg8L3RleHQ+CiAgICA8L2c+PC9zdmc+", "cap": "Filling method: shaded = trapezium - triangle", "ans": ["4"], "ch": "9.1 Areas"}, {"id": "M9-B-016", "chId": "secB", "lv": "easy", "ty": "fib", "pt": "", "obj": true, "why": "Parallelogram = 10x5 = 50; triangle = 1/2x3x4 = 6; total = 56 m^2.", "kp": "k1", "q": "A floor plan is split into a parallelogram 10 m by 5 m and a triangle of base 3 m and height 4 m. The area = ______ m^2. (Textbook classroom example)", "ans": ["56"], "ch": "9.1 Areas"}, {"id": "M9-B-017", "chId": "secB", "lv": "core", "ty": "mcq", "pt": "", "obj": true, "why": "For Quick Practice 9.3 the area is 40 m^2; the method is whole minus cut-out.", "kp": "k2", "q": "A shop floor plan can be found by the filling method: a big trapezium minus a small triangle. This means the floor area is:", "opts": ["sum of two rectangles", "big figure minus the added part", "half of the enclosing rectangle", "perimeter times height"], "ans": 1, "ch": "9.1 Areas"}, {"id": "M9-B-018", "chId": "secB", "lv": "core", "ty": "fib", "pt": "", "obj": true, "why": "Area = 13.5 + 15 - 6 = 22.5 cm^2 (subtract overlap once).", "kp": "k3", "q": "In the figure, two triangles overlap on a smaller triangle. Areas are 13.5 cm^2 and 15 cm^2, and the overlap is 6 cm^2. Area of the whole polygon = ______ cm^2. (Textbook overlap example)", "ans": ["22.5"], "ch": "9.1 Areas"}, {"id": "M9-B-019", "chId": "secB", "lv": "easy", "ty": "fib", "pt": "", "obj": true, "why": "10x8 - 6x4 = 80 - 24 = 56 cm^2.", "kp": "k1", "q": "Find the area of an L-shaped polygon: a 10 cm by 8 cm rectangle with a 6 cm by 4 cm corner removed. Area = ______ cm^2.", "imgData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzAgMTk1IiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjE5NSIgc3R5bGU9Im1heC13aWR0aDoxMDAlO2hlaWdodDphdXRvIj48ZyBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxZjI5MzciPgogICAgPHBvbHlnb24gcG9pbnRzPSIzMCwzMCAxNTAsMzAgMTUwLDkwIDIzMCw5MCAyMzAsMTcwIDMwLDE3MCIgZmlsbD0iI2M0YjVmZCIgc3Ryb2tlPSIjNmQyOGQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxsaW5lIHgxPSIxNTAiIHkxPSI5MCIgeDI9IjIzMCIgeTI9IjkwIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz4KICAgIDx0ZXh0IHg9IjkwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NiBjbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjEzMCIgeT0iNjAiIGZpbGw9IiNkYzI2MjYiPjQgY208L3RleHQ+CiAgICA8dGV4dCB4PSIxMzAiIHk9IjE4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTAgY208L3RleHQ+CiAgICA8dGV4dCB4PSIyMCIgeT0iMTA1IiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMjAgMTA1KSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OCBjbTwvdGV4dD4KICAgIDwvZz48L3N2Zz4=", "cap": "L-shaped polygon (splitting / filling)", "ans": ["56"], "ch": "9.1 Areas"}, {"id": "M9-B-020", "chId": "secB", "lv": "core", "ty": "short", "pt": "", "obj": false, "why": "Splitting: divide into simple figures and add. Filling: add parts to make a larger simple figure and subtract the added parts.", "kp": "k1", "q": "Describe the splitting method and the filling method for finding the area of an irregular polygon.", "rubKeys": [{"text": "splitting", "keys": ["split", "divide", "simple", "add"]}, {"text": "filling", "keys": ["fill", "add", "subtract", "whole"]}], "rub": ["splitting", "filling"], "ch": "9.1 Areas"}, {"id": "M9-B-021", "chId": "secB", "lv": "hard", "ty": "fib", "pt": "", "obj": true, "why": "Trapezium = 1/2x(3+11)x6 = 42; minus 12 = 30 cm^2.", "kp": "k3", "q": "If a trapezium with parallel sides 3 cm and 11 cm and height 6 cm has a triangle of area 12 cm^2 removed, the remaining area = ______ cm^2.", "ans": ["30"], "ch": "9.1 Areas"}, {"id": "M9-B-022", "chId": "secB", "lv": "hard", "ty": "short", "pt": "", "obj": false, "why": "Because the triangle is a hole inside the parallelogram; the shaded part is what remains after removing it.", "kp": "k3", "q": "A shaded region equals a parallelogram minus a triangle. Explain in one step why subtracting (not adding) is correct.", "rubKeys": [{"text": "hole/removed", "keys": ["hole", "remove", "cut", "inside", "remains"]}], "rub": ["hole/removed"], "ch": "9.1 Areas"}]}], "skillNames": [["A1", "Area of triangle = 1/2 x base x height"], ["A2", "Area of parallelogram = base x height"], ["A3", "Area of trapezium = 1/2 x (a+b) x h"], ["A4", "Splitting & filling methods"], ["A5", "Unit conversion (cm2 / m2 / m3)"]]};
+const ALLQ = DATA.chapters.flatMap(c=>c.qs.map(q=>({...q})));
+const LVN = {easy:"Basic",core:"Core",hard:"Challenge"};
+const TYN = {mcq:"MCQ",fib:"Fill-in",tf:"True / False",match:"Matching",source:"Source-based (DBQ)",short:"Short answer",essay:"Essay (SEQ)"};
+
+// ---------- tabs ----------
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  const v=t.dataset.tab;
+  ['generate','browse','coverage'].forEach(x=>document.getElementById('view-'+x).style.display=(x===v?'':'none'));
+}));
+window.addEventListener('beforeprint',()=>{});
+const printBtn=document.getElementById('printBtn2');
+if(printBtn)printBtn.addEventListener('click',()=>window.print());
+
+// ---------- chip groups ----------
+// opts: { initial:[keys], minOne:bool, actions:bool }
+//   initial  — 默认选中的 key（不传=全选）
+//   minOne   — 是否至少保留一个（章节可清空，故传 false）
+//   actions  — 是否显示 All / Reset 快捷按钮
+function makeChips(container, items, opts, onChange){
+  opts = opts || {};
+  const allKeys = items.map(i=>i.key);
+  const state = new Set(opts.initial !== undefined ? opts.initial : allKeys);
+  const minOne = opts.minOne !== false;
+  function render(){
+    container.innerHTML='';
+    items.forEach(it=>{
+      const b=document.createElement('span');
+      b.className='chip'+(state.has(it.key)?' on':'');
+      b.textContent=it.label;
+      if(it.title) b.title=it.title;
+      b.addEventListener('click',()=>{
+        if(state.has(it.key)){ if(!minOne || state.size>1) state.delete(it.key); }
+        else state.add(it.key);
+        render(); onChange([...state]);
+      });
+      container.appendChild(b);
+    });
+    if(opts.actions){
+      const sep=document.createElement('span'); sep.className='chip-sep'; sep.textContent='|'; container.appendChild(sep);
+      const all=document.createElement('span'); all.className='chip chip-act'; all.textContent='All Chapters';
+      all.title='Select every chapter';
+      all.addEventListener('click',()=>{ allKeys.forEach(k=>state.add(k)); render(); onChange([...state]); });
+      container.appendChild(all);
+      const rst=document.createElement('span'); rst.className='chip chip-act'; rst.textContent='Reset';
+      rst.title='Clear all selected chapters';
+      rst.addEventListener('click',()=>{ state.clear(); render(); onChange([...state]); });
+      container.appendChild(rst);
+    }
+  }
+  render();
+  return state;
+}
+function makeLvChips(container,onChange,initial){
+  const state=new Set(initial || ['easy','core','hard']);
+  function render(){
+    container.innerHTML='';
+    [['easy','🌱 Basic'],['core','📘 Core'],['hard','🏔️ Challenge']].forEach(([k,l])=>{
+      const b=document.createElement('span');
+      b.className='chip'+(state.has(k)?' on':'');
+      b.textContent=l;
+      b.addEventListener('click',()=>{
+        if(state.has(k)){ if(state.size>1)state.delete(k);} else state.add(k);
+        render();onChange([...state]);
+      });
+      container.appendChild(b);
+    });
+  }
+  render();return state;
+}
+
+// ---------- Random paper generation ----------
+// 章节默认一个都不选（用户需点选或 All Chapters）；难度默认只选 Basic
+let genState={ch:new Set(),lv:new Set(['easy','core','hard'])};
+const chChips=makeChips(document.getElementById('chChips'),DATA.chapters.map(c=>({key:c.id,label:c.ch,title:c.title})),
+  {initial:[], minOne:false, actions:true}, s=>{genState.ch=new Set(s);updPool();});
+const lvChips=makeLvChips(document.getElementById('lvChips'),s=>{genState.lv=new Set(s);updPool();},['easy','core','hard']);
+function pool(){return ALLQ.filter(q=>genState.ch.has(q.chId)&&genState.lv.has(q.lv));}
+function updPool(){
+  const el=document.getElementById('poolStat');
+  if(!genState.ch.size){ el.textContent='No chapters selected — choose one or press All Chapters'; return; }
+  el.textContent='Questions available: '+pool().length;
+}
+updPool();
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function pickQuestions(){
+  const p=pool(); const num=parseInt(document.getElementById('numSel').value);
+  const mode=document.getElementById('modeSel').value;
+  let chosen;
+  if(mode==='balanced'&&num>0){
+    // Split evenly across the three levels
+    const groups={easy:shuffle(p.filter(q=>q.lv==='easy')),core:shuffle(p.filter(q=>q.lv==='core')),hard:shuffle(p.filter(q=>q.lv==='hard'))};
+    const per=Math.floor(num/3),rem=num-per*3;
+    chosen=[...groups.easy.splice(0,per),...groups.core.splice(0,per),...groups.hard.splice(0,per)];
+    for(const k of ['easy','core','hard']){while(chosen.length<num&&groups[k].length)chosen.push(groups[k].shift());}
+    chosen=shuffle(chosen);
+  } else if(mode==='easy'){chosen=shuffle(p.filter(q=>q.lv==='easy')).slice(0,num||999);}
+  else if(mode==='hard'){chosen=shuffle(p.filter(q=>q.lv==='hard')).slice(0,num||999);}
+  else {chosen=shuffle(p).slice(0,num||p.length);}
+  return chosen;
+}
+
+function imgHtml(q){
+  if(!q.imgData)return '';
+  return `<figure class="qfig"><img src="${q.imgData}" alt=""><figcaption>${esc(q.cap||'')}</figcaption></figure>`;
+}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function qMeta(q){
+  return `<span class="qno">Q__N__</span><span class="badge lv-${q.lv}">${LVN[q.lv]}</span><span class="ty-b">${TYN[q.ty]}</span><span class="kp-b">${esc(q.ch)} · ${esc(DATA.chapters.find(c=>c.id===q.chId).kps[q.kp]||q.kp)}</span>`;
+}
+
+function renderPaperQuestion(q,idx){
+  let body='';
+  if(q.ty==='mcq'){
+    const L='ABCDEFGH';
+    body=q.opts.map((o,i)=>`<div class="optpick" data-i="${i}"><span class="rd"></span><span>${L[i]}. ${esc(o)}</span></div>`).join('');
+  }else if(q.ty==='fib'){
+    body=`<input class="fib-in" type="text" placeholder="Fill each blank, separated by / " style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px">`;
+  }else if(q.ty==='tf'){
+    body=`<div class="tf-box">`+(q.tfItems||q.ans.map((_,i)=>'Item '+(i+1))).map((it,i)=>`<div class="tf-row">${i+1}. ${esc(it)} <label><input type="radio" name="tf_${q.id}_${i}" value="T"> True</label> &nbsp; <label><input type="radio" name="tf_${q.id}_${i}" value="F"> False</label></div>`).join('')+`</div>`;
+  }else if(q.ty==='match'){
+    const opts=q.R.map((r,i)=>`<option value="${i}">${esc(r)}</option>`).join('');
+    body=`<div class="match2">`+q.L.map((l,i)=>`<div class="mt">${esc(l)}<select class="matchsel" data-i="${i}"><option value="-1">— Select —</option>${opts}</select></div>`).join('')+`</div>`;
+  }else if(q.ty==='order'){
+    const items=shuffle(q.items.map((t,i)=>({t,orig:i})));
+    body=`<div class="orderbox" data-answer='${JSON.stringify(q.ans)}'>`+items.map(it=>`<div class="orderitem" data-orig="${it.orig}"><span class="ov"></span><span class="otxt">${esc(it.t)}</span><button class="mvbtn" data-dir="-1">↑</button><button class="mvbtn" data-dir="1">↓</button></div>`).join('')+`</div>`;
+  }else if(q.ty==='source'){
+    body=q.sub.map((s,i)=>`<div class="stem">${esc(s.q)}</div><textarea class="ans-ta" data-sub="${i}" placeholder="Write your answer..."></textarea>`).join('');
+  }else if(q.ty==='short'){
+    body=`<textarea class="ans-ta" placeholder="Write 1–2 points..."></textarea>`;
+  }else if(q.ty==='essay'){
+    body=`<textarea class="ans-ta" style="min-height:130px" placeholder="Write a short essay (2–3 paragraphs)..."></textarea>`;
+  }else if(q.ty==='compare'){
+    body=`<table class="cmp"><thead><tr>${q.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="ref">(Reference comparison table for review; use it as a framework when answering.)</div>`;
+  }
+  const meta=qMeta(q).replace('__N__',idx+1);
+  return `<div class="pq" data-id="${q.id}" data-ty="${q.ty}">
+    <div class="qtop">${meta}</div>
+    <div class="stem">${esc(q.q)}</div>
+    ${imgHtml(q)}
+    <div class="answer-line">${body}</div>
+    <div class="fb-slot"></div>
+  </div>`;
+}
+
+function genPaper(){
+  const chosen=pickQuestions();
+  if(!chosen.length){
+    const msg = !genState.ch.size
+      ? 'No chapters selected. Please choose at least one chapter above, or press <b>All Chapters</b>.'
+      : 'No questions match the current filters. Please broaden the criteria.';
+    document.getElementById('paper').innerHTML='<div class="panel empty">'+msg+'</div>';
+    return;
+  }
+  const now=new Date();
+  const html=`<div class="panel" id="paperHead"><div class="paper-head">
+     <div><h2>9.1 Areas · Random Quiz</h2><div class="stat">${chosen.length} questions · generated on ${now.toLocaleString('en-GB')}</div></div>
+     <div class="no-print"><button class="btn gray" id="printBtn">🖨️ Print</button></div>
+   </div><div class="row"><span class="lbl">Name:</span><span style="border-bottom:1px solid #ccc;min-width:160px">&nbsp;</span><span class="lbl" style="min-width:auto">Date:</span><span style="border-bottom:1px solid #ccc;min-width:120px">&nbsp;</span></div></div>
+   <div id="paperQs">${chosen.map((q,i)=>renderPaperQuestion(q,i)).join('')}</div>
+   <div class="scorebar no-print"><span class="stat">Objective questions are auto-graded; reference answers for subjective questions appear after submission</span><button class="btn teal" id="submitBtn">✅ Submit & Grade</button><span class="score" id="scoreText"></span></div>`;
+  document.getElementById('paper').innerHTML=html;
+  document.getElementById('regenBtn').style.display='';
+  document.getElementById('printBtn2').style.display='';
+  document.getElementById('submitBtn').addEventListener('click',gradePaper);
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+  bindPaperEvents();
+  document.getElementById('paperHead').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('genBtn').addEventListener('click',genPaper);
+document.getElementById('regenBtn').addEventListener('click',genPaper);
+
+function bindPaperEvents(){
+  document.querySelectorAll('.pq').forEach(pq=>{
+    const ty=pq.dataset.ty;
+    if(ty==='mcq'){
+      pq.querySelectorAll('.optpick').forEach(op=>op.addEventListener('click',()=>{
+        pq.querySelectorAll('.optpick').forEach(x=>x.classList.remove('sel'));
+        op.classList.add('sel');
+      }));
+    }else if(ty==='order'){
+      pq.querySelectorAll('.mvbtn').forEach(b=>b.addEventListener('click',()=>{
+        const it=b.closest('.orderitem'); const box=it.parentElement;
+        const dir=parseInt(b.dataset.dir);
+        if(dir<0&&it.previousElementSibling)box.insertBefore(it,it.previousElementSibling);
+        else if(dir>0&&it.nextElementSibling)box.insertBefore(it.nextElementSibling,it);
+        renumberOrder(box);
+      }));
+      renumberOrder(pq.querySelector('.orderbox'));
+    }
+  });
+}
+function renumberOrder(box){
+  [...box.querySelectorAll('.orderitem')].forEach((it,i)=>it.querySelector('.ov').textContent=i+1);
+}
+
+
+/* ===== Subjective auto-grading (SAQ / DBQ / SEQ) ===== */
+function enNorm(s){
+  return String(s||'').toLowerCase()
+    .replace(/[^a-z0-9\s]/g,' ')
+    .split(/\s+/).filter(Boolean)
+    .map(w=>{ for(const suf of ['ies','ing','ed','es','s']) if(w.length-suf.length>=4 && w.endsWith(suf)) return w.slice(0,-suf.length); return w; })
+    .filter(w=>w.length>=4);
+}
+function gradeSubjective(ansText, points){
+  const u = enNorm(ansText);
+  if(!u.length) return {score:0, verdict:'No answer', ratio:0, hit:[], miss:[]};
+  const us = new Set(u);
+  const hit=[], miss=[];
+  points.forEach(p=>{
+    const ks=p.keys||[];
+    const m=ks.filter(k=>us.has(k) || u.some(x=>x===k || (k.length>=5&&x.startsWith(k.slice(0,Math.max(5,k.length-1)))))).length;
+    const hitPt = ks.length? (m/ks.length) : 0;
+    (hitPt>=0.34?hit:miss).push(p);
+  });
+  const ratio = points.length ? hit.length/points.length : 0;
+  const verdict = ratio>=0.75?'Fully covered' : ratio>=0.4?'Partly covered' : 'Needs review';
+  return {score: ratio>=0.75?1:ratio>=0.4?0.5:0, verdict, ratio, hit, miss};
+}
+function gradePaper(){
+  let score=0,total=0,details=[];
+  document.querySelectorAll('.pq').forEach(pq=>{
+    const q=ALLQ.find(x=>x.id===pq.dataset.id); const ty=pq.dataset.ty;
+    const slot=pq.querySelector('.fb-slot');
+    let ok=null,msg='';
+    if(ty==='mcq'){
+      total++;
+      const sel=pq.querySelector('.optpick.sel');
+      const got=sel?parseInt(sel.dataset.i):-1;
+      ok=(got===q.ans);
+      if(ok)score++;
+      pq.querySelectorAll('.optpick').forEach(op=>{
+        const i=parseInt(op.dataset.i);
+        if(i===q.ans)op.classList.add('mk-correct');
+        else if(i===got)op.classList.add('mk-wrong');
+      });
+      const L='ABCDEFGH';
+      msg=`Correct answer: ${L[q.ans]}. ${esc(q.opts[q.ans])}`;
+    }else if(ty==='fib'){
+      total++;
+      const val=pq.querySelector('.fib-in').value||'';
+      const got=val.split(/[\/；;]/).map(s=>s.trim().toLowerCase()).filter(Boolean);
+      const std=q.ans.map(s=>s.trim().toLowerCase());
+      ok=got.length===std.length && std.every((s,i)=>got[i]===s || (s.length>3&&got[i].includes(s)) || (got[i].length>3&&s.includes(got[i])));
+      if(ok)score++;
+      msg='Answer: '+q.ans.join(' / ');
+    }else if(ty==='tf'){
+      total++;
+      const got=q.ans.map((_,i)=>{const r=pq.querySelector(`input[name="tf_${q.id}_${i}"]:checked`);return r?r.value:'';});
+      ok=JSON.stringify(got)===JSON.stringify(q.ans);
+      if(ok)score++;
+      msg='Answers: '+q.ans.join(', ');
+    }else if(ty==='match'){
+      total++;
+      const sels=[...pq.querySelectorAll('.matchsel')];
+      const got=sels.map(s=>parseInt(s.value));
+      ok=JSON.stringify(got)===JSON.stringify(q.ans);
+      if(ok)score++;
+      msg='Correct matches: '+q.L.map((l,i)=>`${esc(l)} → ${esc(q.R[q.ans[i]])}`).join('; ');
+    }else if(ty==='order'){
+      total++;
+      const got=[...pq.querySelectorAll('.orderitem')].map(it=>parseInt(it.dataset.orig));
+      ok=JSON.stringify(got)===JSON.stringify(q.ans);
+      if(ok)score++;
+      msg='Correct order: '+q.ans.map((o,i)=>`${i+1}. ${esc(q.items[o])}`).join(' → ');
+    }else if(!q.obj){
+      // subjective: auto-grade by marking-point keyword coverage
+      total++;
+      const boxes=pq.querySelectorAll('.ans-ta');
+      const ansText=[...boxes].map(t=>t.value||'').join(' ');
+      const g=gradeSubjective(ansText, q.rubKeys||[]);
+      ok = g.score===1 ? true : g.score===0 ? false : null;
+      if(g.score>0) score+=g.score;
+      const pts=q.rubKeys||[];
+      const cover=pts.length? `${g.hit.length}/${pts.length} marking points covered` : 'reference only';
+      msg = cover;
+      if(g.miss.length){ msg += ' · Missing: '+g.miss.map(p=>p.text).join(' | '); }
+      else if(g.hit.length){ msg += ' · Good coverage of the key points.'; }
+      // stash for a friendly 3-state feedback below
+      pq._sub=g;
+    }
+    // Feedback and references
+    let html='';
+    if(pq._sub){
+      const g=pq._sub;
+      const cls=g.score===1?'fb-ok':g.score===0.5?'fb-mid':'fb-no';
+      const icon=g.score===1?'✅':g.score===0.5?'◐':'❌';
+      html+=`<div class="feedback ${cls}">${icon} ${esc(g.verdict)} · ${esc(msg)}</div>`;
+      html+=`<div class="ref" style="margin-top:6px"><b>Auto-check (reference only):</b> keyword-based guide — your teacher's judgement or the marking points below are final.</div>`;
+    }else if(ok===true)html+=`<div class="feedback fb-ok">✅ Correct</div>`;
+    else if(ok===false)html+=`<div class="feedback fb-no">❌ Incorrect · ${msg}</div>`;
+    // Subjective questions and references
+    if(!q.obj){
+      html+=`<div class="ref"><b>Reference answer: </b>${q.sub?('<ul>'+q.sub.map(s=>`<li><b>${esc(s.q)}</b> ${esc(s.a)}</li>`).join('')+'</ul>'):''}${q.pts?('<ul>'+q.pts.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>'):''}${q.rub?('<b>Marking points: </b><ul>'+q.rub.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>'):''}</div>`;
+    }
+    html+=`<div class="ref"><b>Explanation: </b>${esc(q.why)}　<b>Topic: </b>${esc(q.pt)}</div>`;
+    slot.innerHTML=html;
+  });
+  document.getElementById('scoreText').textContent=`Score: ${score}/${total}`+(total?` (${Math.round(score/total*100)}%)`:'');
+  document.getElementById('paperHead').scrollIntoView({behavior:'smooth'});
+}
+
+// ---------- Browse by chapter ----------
+let bState={ch:new Set(DATA.chapters.map(c=>c.id)),lv:new Set(['easy','core','hard'])};
+makeChips(document.getElementById('bChChips'),DATA.chapters.map(c=>({key:c.id,label:c.ch,title:c.title})),{actions:true},s=>{bState.ch=new Set(s);renderBrowse();});
+makeLvChips(document.getElementById('bLvChips'),s=>{bState.lv=new Set(s);renderBrowse();});
+function renderBrowse(){
+  const list=ALLQ.filter(q=>bState.ch.has(q.chId)&&bState.lv.has(q.lv));
+  document.getElementById('bStat').textContent='Showing '+list.length+' questions';
+  document.getElementById('browseList').innerHTML=list.map((q,i)=>{
+    let body='';
+    if(q.ty==='mcq'){
+      const L='ABCDEFGH';
+      body=q.opts.map((o,j)=>`<div class="opt${j===q.ans?' correct':''}">${L[j]}. ${esc(o)}</div>`).join('');
+    }else if(q.ty==='match'){
+      body=`<div class="match2">`+q.L.map((l,i)=>`<div class="mt">${esc(l)} <b>→</b> ${esc(q.R[q.ans[i]])}</div>`).join('')+`</div>`;
+    }else if(q.ty==='fib'){
+      body=`<div class="ansbody"><b>Answer:</b> ${esc(q.ans.join(' / '))}</div>`;
+    }else if(q.ty==='tf'){
+      body=`<div class="ansbody"><b>Answers:</b> ${esc(q.ans.join(', '))}</div>`;
+    }else if(q.ty==='order'){
+      body=q.ans.map((o,i)=>`<div class="ord">${i+1}. ${esc(q.items[o])}</div>`).join('');
+    }else if(q.ty==='source'||q.ty==='short'||q.ty==='essay'){
+      body=q.sub?q.sub.map(s=>`<div class="stem">${esc(s.q)}</div><div class="ansbody">${esc(s.a)}</div>`).join('')
+        :q.pts?('<ul>'+q.pts.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>')
+        :('<b>Marking points: </b><ul>'+q.rub.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>');
+    }else if(q.ty==='compare'){
+      body=`<table class="cmp"><thead><tr>${q.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    const meta=qMeta(q).replace('__N__',i+1);
+    return `<div class="q"><div class="qtop">${meta}</div><div class="qtext">${esc(q.q)}</div>${imgHtml(q)}${body}
+      <details class="ans"><summary>View explanation & topic</summary><div class="ansbody"><div class="why">${esc(q.why)}</div><div class="pt">Topic: ${esc(q.pt)}</div></div></details></div>`;
+  }).join('');
+}
+renderBrowse();
+
+// ---------- Coverage ----------
+function renderCoverage(){
+  document.getElementById('covChapters').innerHTML=DATA.chapters.map(c=>{
+    const ts={};c.qs.forEach(q=>(ts[q.ty]=ts[q.ty]||0,ts[q.ty]++));
+    return `<div style="margin:10px 0"><b>${c.ch} · ${esc(c.title)}</b> <span class="stat">(${c.qs.length} questions)</span>
+      <div class="kpgrid" style="margin-top:6px">${Object.entries(c.kps).map(([k,v])=>{
+        const types=[...new Set(c.qs.filter(q=>q.kp===k).map(q=>TYN[q.ty]))];
+        return `<div class="kpitem">${esc(v)}<br><span class="stat">Question types: ${types.join(', ')}</span></div>`;
+      }).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('covSkills').innerHTML='<div class="kpgrid">'+DATA.skillNames.map(([k,n])=>`<div class="kpitem"><b>${n}</b><br><span class="stat">${k}</span></div>`).join('')+'</div>'
+    +'<p class="stat" style="margin-top:10px">Every question is tagged with its question type and topic. Random papers draw from the whole bank, so repeated practice covers different topics.</p>';
+}
+renderCoverage();
+
+// ---------- iframe auto-height (no-op when opened standalone) ----------
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function report(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h && Math.abs(h - last) > 2){
+      last = h;
+      try { window.parent.postMessage({type:'histQBHeight', height:h}, '*'); } catch(e){}
+    }
+  }
+  window.addEventListener('load', function(){ setTimeout(report, 60); });
+  window.addEventListener('resize', report);
+  if (window.ResizeObserver){ try { new ResizeObserver(report).observe(document.documentElement); } catch(e){} }
+  ['click','input','change'].forEach(function(ev){ document.addEventListener(ev, function(){ setTimeout(report, 80); }, true); });
+  setInterval(report, 500);
+})();
+</script>
+</body></html>
