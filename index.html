@@ -3252,6 +3252,23 @@ const CONFIG = {
         }
       ]
     }
+  },
+
+  // —— Maths 科内容（按年级区分）——
+  mathsByGrade: {
+    S1: {
+      title: "Maths Revision (S1) · Chapter 9",
+      chapters: [
+        {
+          id: "ch9",
+          title: "Chapter 9 · Areas and Volumes (I)",
+          sections: [
+            { id: "9.1", title: "9.1 Areas of Polygons", pages: "p.9.5–9.15", link: "s1-maths-notes-9.html", quiz: "s1-maths-quiz-9.html", blocks: [] },
+            { id: "9.2", title: "9.2 Volumes & Total Surface Areas of Prisms", pages: "p.9.16–9.38", link: "s1-maths-notes-9.html", quiz: "s1-maths-quiz-9.html", blocks: [] }
+          ]
+        }
+      ]
+    }
   }
 };
 
@@ -3473,6 +3490,13 @@ function renderMain() {
   const sci = CONFIG.scienceByGrade[state.grade];
   if (state.subject === "science" && sci) {
     main.innerHTML = renderScience(sci, name);
+    bindCommonEvents();
+    return;
+  }
+
+  const maths = CONFIG.mathsByGrade && CONFIG.mathsByGrade[state.grade];
+  if (state.subject === "maths" && maths) {
+    main.innerHTML = renderScience(maths, name);
     bindCommonEvents();
     return;
   }
