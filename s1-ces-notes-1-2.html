@@ -108,6 +108,12 @@ details.gal .gbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat
 .banklink .bl-ico{font-size:32px}.banklink b{font-size:17px}.banklink small{opacity:.9;font-size:13px;display:block;margin-top:2px}
 .banklink .go{margin-left:auto;background:#fff;color:var(--brandInk);font-weight:700;padding:9px 16px;border-radius:10px;font-size:14px}
 @media(max-width:820px){.svgbox{flex:1 1 100%}.wrap{padding:0 14px 60px}.card{padding:18px}}
+.notes-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.notes-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--brandInk);background:#eef4ff;border:1px solid var(--brandSoft);border-radius:999px;padding:7px 14px;text-decoration:none;transition:.15s;white-space:nowrap}
+.notes-nav a:hover{background:#dbe7ff}
+.notes-nav a.go-quiz{color:#fff;background:#2f6bff;border-color:#2f6bff}
+.notes-nav a.go-quiz:hover{background:#1f4fd8}
+@media(max-width:560px){.notes-nav{justify-content:center}}
 </style>
 </head>
 <body>
@@ -115,7 +121,10 @@ details.gal .gbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat
   <div class="logo">CES</div>
   <div><div class="btitle">S1 CES · Module 1.2</div><div class="bsub">Interpersonal Relationships &amp; Social Inclusiveness</div></div>
   <div class="spacer"></div>
-  <a class="back" href="index.html#S1/ces">← Back to portal</a>
+  <nav class="notes-nav">
+    <a href="index.html#S1/ces" data-keep-share>🏠 Home</a>
+    <a class="go-quiz" href="s1-ces-bank-1-2.html" data-keep-share>✍️ Take Quiz</a>
+  </nav>
 </div></div>
 <div class="hero"><div class="hero__in">
   <h1>Module 1.2 · Interpersonal Relationships &amp; Social Inclusiveness</h1>
@@ -327,9 +336,9 @@ details.gal .gbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat
     </div></details>
   </section>
 
-  <a class="banklink" href="s1-ces-quiz-1-2.html">
+  <a class="banklink" href="s1-ces-bank-1-2.html">
     <div class="bl-ico">✏️</div>
-    <div><b>Ready to practise?</b><small>Open the 1.2 question bank — MCQ, true/false, fill-in and short answers.</small></div>
+    <div><b>Ready to practise?</b><small>Open the 1.2 question bank — 188 questions, 10 types, 5 cognitive levels, with auto-grading.</small></div>
     <div class="go">Go to quiz →</div>
   </a>
 </div>
