@@ -3291,7 +3291,8 @@ const CONFIG = {
           title: "Module 1.2 · Interpersonal Relationships and Social Inclusiveness",
           sections: [
             { id: "1.2", title: "1.2 Interpersonal Relationships & Social Inclusiveness",
-              pages: "p.1–36", link: "s1-ces-notes-1-2.html", quiz: "s1-ces-quiz-1-2.html", blocks: [] }
+              pages: "p.1–36", link: "s1-ces-notes-1-2.html", quiz: "s1-ces-quiz-1-2.html", quizLabel: "Quick Quiz",
+              quiz2: "s1-ces-bank-1-2.html", quiz2Label: "Full Bank (188 Q)", blocks: [] }
           ]
         },
         {
@@ -4840,7 +4841,8 @@ function renderScience(sci, name) {
           </div>
           <div class="sci-link-actions">
             <a class="sci-link-btn" href="${escapeHTML(sec.link)}" data-keep-share>📖 Notes</a>
-            ${sec.quiz ? `<a class="sci-link-btn sci-link-btn--quiz" href="${escapeHTML(sec.quiz)}" data-keep-share>✍️ Quiz</a>` : ""}
+            ${sec.quiz ? `<a class="sci-link-btn sci-link-btn--quiz" href="${escapeHTML(sec.quiz)}" data-keep-share>✍️ ${escapeHTML(sec.quizLabel || "Quiz")}</a>` : ""}
+            ${sec.quiz2 ? `<a class="sci-link-btn sci-link-btn--quiz" href="${escapeHTML(sec.quiz2)}" data-keep-share>📚 ${escapeHTML(sec.quiz2Label || "Question Bank")}</a>` : ""}
           </div>
         </div>
       </div>`;
