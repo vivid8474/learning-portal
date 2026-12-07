@@ -3270,8 +3270,56 @@ const CONFIG = {
       ]
     }
   }
-};
+,
 
+  /* ===== CES ( Citizenship, Economics and Society ) · S1
+         按 module 分册：1.1 / 1.2 / 1.3 / 1.4 / 1.5，每册独立笔记+题库。
+         目前只有 1.2 落地，其余册保留占位入口。 ===== */
+  cesByGrade: {
+    S1: {
+      title: "CES Revision (S1) · Interpersonal Relationships & Social Inclusiveness",
+      chapters: [
+        {
+          id: "m1-1",
+          title: "Module 1.1 · Self-understanding and Life Skills",
+          sections: [
+            { id: "1.1", title: "1.1 Self-understanding and Life Skills", pages: "whole module", blocks: [] }
+          ]
+        },
+        {
+          id: "m1-2",
+          title: "Module 1.2 · Interpersonal Relationships and Social Inclusiveness",
+          sections: [
+            { id: "1.2", title: "1.2 Interpersonal Relationships & Social Inclusiveness",
+              pages: "p.1–36", link: "s1-ces-notes-1-2.html", quiz: "s1-ces-quiz-1-2.html", blocks: [] }
+          ]
+        },
+        {
+          id: "m1-3",
+          title: "Module 1.3 · Financial Education",
+          sections: [
+            { id: "1.3", title: "1.3 Financial Education", pages: "whole module", blocks: [] }
+          ]
+        },
+        {
+          id: "m1-4",
+          title: "Module 1.4 · Rights and Duties",
+          sections: [
+            { id: "1.4", title: "1.4 Rights and Duties", pages: "whole module", blocks: [] }
+          ]
+        },
+        {
+          id: "m1-5",
+          title: "Module 1.5 · (reserved)",
+          sections: [
+            { id: "1.5", title: "1.5 Further module (reserved)", pages: "", blocks: [] }
+          ]
+        }
+      ]
+    }
+  }
+
+};
 /* 讲课 / 阅卷指令模板（{title} 自动替换篇名，{question} 自动替换该篇长题目） */
 const PROMPT_TEMPLATE = {
   teach:
@@ -3497,6 +3545,13 @@ function renderMain() {
   const maths = CONFIG.mathsByGrade && CONFIG.mathsByGrade[state.grade];
   if (state.subject === "maths" && maths) {
     main.innerHTML = renderScience(maths, name);
+    bindCommonEvents();
+    return;
+  }
+
+  const ces = CONFIG.cesByGrade && CONFIG.cesByGrade[state.grade];
+  if (state.subject === "ces" && ces) {
+    main.innerHTML = renderScience(ces, name);
     bindCommonEvents();
     return;
   }
