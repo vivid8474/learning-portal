@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S1 CES · Module 1.3 Financial Education — Interactive Notes</title>
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--ink:#16202e;--ink2:#404f63;--mut:#77879c;--line:#e6ecf5;
+--brand:#0d9488;--brandInk:#0f766e;--brandSoft:#ccfbf1;--teal:#65a30d;--amber:#f59e0b;--red:#dc2626;--green:#059669;
+--purple:#b45309;--pink:#db2777;--radius:16px;--shadow:0 6px 20px rgba(22,32,46,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar__in{max-width:1180px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,#0f766e,#0d9488 55%,#65a30d);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 6px 14px rgba(13,148,136,.25)}
+.btitle{font-weight:700;font-size:16.5px}.bsub{font-size:12px;color:var(--mut);margin-top:-2px}
+.spacer{flex:1}
+.back{font-size:13px;color:var(--brandInk);text-decoration:none;font-weight:600;padding:7px 13px;border:1px solid var(--brandSoft);border-radius:9px;background:#fff}
+.back:hover{background:var(--brandSoft)}
+.hero{background:linear-gradient(135deg,#0f766e,#0d9488 55%,#65a30d)}
+.hero__in{max-width:1180px;margin:0 auto;padding:26px 22px 22px}
+.hero h1{margin:0 0 4px;font-size:25px;color:#fff}.hero p{margin:3px 0;opacity:.95;font-size:14px;color:#fff}
+.hero .meta{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.18);padding:4px 11px;border-radius:20px;font-size:12.5px;color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+.secnav a{font-size:13px;font-weight:600;color:var(--brandInk);text-decoration:none;padding:7px 13px;border:1px solid var(--brandSoft);background:#fff;border-radius:20px}
+.secnav a:hover{background:var(--brandSoft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-top:18px}
+h2{margin:0 0 6px;font-size:21px;color:var(--brandInk);display:flex;align-items:center;gap:9px}
+h2 .secno{font-size:12px;background:var(--brandSoft);color:var(--brandInk);padding:3px 9px;border-radius:7px;font-weight:700}
+h3{margin:24px 0 9px;font-size:16.5px;padding-left:11px;border-left:4px solid var(--brand)}
+p{margin:9px 0;color:var(--ink2)}
+.pgbadge{font-size:11px;color:#7a5cc9;background:#f1ecff;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.kp{background:#eef7ff;border:1px solid #bfdbfe;border-left:4px solid var(--brand);border-radius:11px;padding:12px 15px;margin:14px 0;font-size:14px;color:#0c4a6e}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid var(--amber);border-radius:11px;padding:12px 15px;margin:14px 0;font-size:14px;color:#7c2d12}
+.mini{background:#f0fdf9;border:1px solid #a7f3d0;border-left:4px solid var(--teal);border-radius:11px;padding:11px 15px;margin:14px 0;font-size:13.5px;color:#065f46}
+.valuebox{background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid var(--purple);border-radius:11px;padding:11px 15px;margin:14px 0;font-size:13.5px;color:#5b21b6}
+.bigformula{text-align:center;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f766e,#0d9488);border-radius:14px;padding:15px;margin:16px 0;box-shadow:0 6px 18px rgba(13,148,136,.22)}
+.widget{background:linear-gradient(160deg,#f7fefc,#eefbf7);border:1px solid #e0d9f5;border-radius:16px;padding:18px 20px;margin:18px 0}
+.widget h4{margin:0 0 4px;font-size:16px;color:var(--brandInk)}
+.widget .hint{font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.wgrid{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.svgbox{flex:0 0 400px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.svgbox svg{width:100%;display:block;touch-action:none}
+.ctrl{flex:1;min-width:230px}
+.slider-row{margin:12px 0}
+.slider-row label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+.slider-row label b{color:var(--brandInk)}
+input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer}
+.calcbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.calcbox .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.calcbox .row:last-child{border-bottom:0}
+.calcbox .row .v{font-weight:700;color:var(--brandInk)}
+.calcbox .row.final{background:var(--brandSoft);margin:6px -14px -12px;padding:10px 14px;border-radius:0 0 12px 12px;font-size:15px}
+.shape-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.shape-btn{font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border:1px solid var(--brandSoft);background:#fff;color:var(--brandInk);border-radius:9px;cursor:pointer;transition:.15s}
+.shape-btn:hover{background:var(--brandSoft)}
+.shape-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.legend{font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cardrow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tile{flex:1;min-width:140px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;transition:.15s}
+.tile:hover{border-color:var(--brand);transform:translateY(-1px)}
+.tile.on{border-color:var(--brand);background:var(--brandSoft);box-shadow:0 4px 12px rgba(13,148,136,.14)}
+.tile b{font-size:14px;color:var(--brandInk)}
+.tile p{font-size:12.5px;margin:4px 0 0;color:var(--ink2)}
+.explain{min-height:70px;background:#fff;border:1px dashed #cbd5e1;border-radius:11px;padding:11px 14px;font-size:13.5px;color:var(--ink2);margin-top:10px}
+.explain b{color:var(--brandInk)}
+/* concept map */
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto}
+.mapbox svg{width:100%;min-width:640px;display:block}
+.mapnode{cursor:pointer;transition:.18s}
+.mapnode rect,.mapnode ellipse{transition:.18s}
+.mapnode:hover rect,.mapnode:hover ellipse{filter:brightness(1.06)}
+.mapnode.sel rect,.mapnode.sel ellipse{stroke-width:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+.maptext{font-size:12.5px;font-weight:700;fill:#fff;pointer-events:none}
+.maptxt2{font-size:11.5px;font-weight:600;fill:#334155;pointer-events:none}
+/* value chips */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+/* mistake cards */
+.mistake-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:14px 0}
+.mistake-card .hd{background:#fef2f2;color:#b91c1c;font-weight:700;font-size:14px;padding:9px 14px;border-bottom:1px solid #fecaca}
+.mistake-card .bd{display:flex;flex-wrap:wrap}
+.mistake-card .bd>div{flex:1;min-width:240px;padding:13px 15px;font-size:14px}
+.mistake-card .wrong{color:#991b1b;background:#fff}.mistake-card .right{color:#065f46;background:#f0fdf4;border-left:1px solid #d1fae5}
+/* quiz mini */
+.qbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.qbox .q{font-weight:700;font-size:14px;margin-bottom:9px}
+.qbox .opts{display:flex;flex-direction:column;gap:7px}
+.qbox .opt{padding:8px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:13.5px;transition:.15s}
+.qbox .opt:hover{border-color:var(--brand);background:var(--brandSoft)}
+.qbox .opt.right{background:#dcfce7;border-color:#86efac;color:#14532d;font-weight:700}
+.qbox .opt.wrong{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.qbox .fb{font-size:12.5px;margin-top:9px;color:var(--ink2)}
+/* reference + lightbox */
+details.gal{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+details.gal summary{cursor:pointer;padding:13px 16px;font-weight:700;color:var(--brandInk);font-size:15px}
+details.gal .gbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bookfig{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.bookfig img{width:100%;display:block}
+.bookfig figcaption{padding:8px 12px;font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#lb{position:fixed;inset:0;background:rgba(6,12,24,.9);z-index:100;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:92vh;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.banklink{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#065f46,#0d9488 55%,#0f766e);color:#fff;border-radius:16px;padding:20px 24px;margin-top:26px;text-decoration:none;box-shadow:0 8px 22px rgba(13,148,136,.25)}
+.banklink:hover{filter:brightness(1.05)}
+.banklink .bl-ico{font-size:32px}.banklink b{font-size:17px}.banklink small{opacity:.9;font-size:13px;display:block;margin-top:2px}
+.banklink .go{margin-left:auto;background:#fff;color:var(--brandInk);font-weight:700;padding:9px 16px;border-radius:10px;font-size:14px}
+@media(max-width:820px){.svgbox{flex:1 1 100%}.wrap{padding:0 14px 60px}.card{padding:18px}}
+.notes-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.notes-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--brandInk);background:#eef4ff;border:1px solid var(--brandSoft);border-radius:999px;padding:7px 14px;text-decoration:none;transition:.15s;white-space:nowrap}
+.notes-nav a:hover{background:#dbe7ff}
+.notes-nav a.go-quiz{color:#fff;background:#0d9488;border-color:#0d9488}
+.notes-nav a.go-quiz:hover{background:#0f766e}
+@media(max-width:560px){.notes-nav{justify-content:center}}
+
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:20px;background:#ccfbf1;color:#0f766e;border:1px solid #99f6e4}
+.ttab{font:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border:1px solid #99f6e4;background:#fff;color:#0f766e;border-radius:9px;cursor:pointer;transition:.15s}
+.ttab:hover{background:#ccfbf1}.ttab.on{background:#0d9488;color:#fff;border-color:#0d9488}
+.ansline{font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;margin-top:9px;display:none}
+.ansline.show{display:block}.ansline.ok{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.ansline.no{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.judgebtn{font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;margin-left:6px}
+.judgebtn.yes{border-color:#6ee7b7;color:#065f46}.judgebtn.no{border-color:#fca5a5;color:#991b1b}
+.riskrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.riskcard{flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;transition:.15s}
+.riskcard:hover{border-color:#0d9488;transform:translateY(-1px)}
+.riskcard.on{border-color:#0d9488;background:#ccfbf1;box-shadow:0 4px 12px rgba(13,148,136,.14)}
+.riskcard b{font-size:14px;color:#0f766e}.riskcard p{font-size:12.5px;margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar__in">
+  <div class="logo">CES</div>
+  <div><div class="btitle">S1 CES · Module 1.3</div><div class="bsub">Financial Education</div></div>
+  <div class="spacer"></div>
+  <nav class="notes-nav">
+    <a href="index.html#S1/ces" data-keep-share>🏠 Home</a>
+    <a class="go-quiz" href="#quickcheck">✍️ Quick Check</a>
+  </nav>
+</div></div>
+<div class="hero"><div class="hero__in">
+  <h1>Module 1.3 · Financial Education</h1>
+  <p>Wise money management, safe online shopping and green consumption — explore every idea with hands-on models.</p>
+  <div class="meta"><span>7 interactive models</span><span>3 chapters</span><span>Textbook p.1–49</span><span>Values education</span></div>
+</div></div>
+<div class="wrap">
+  <div class="secnav">
+    <a href="#uses">① Money &amp; uses</a>
+    <a href="#principles">② Spending principles</a>
+    <a href="#borrow">③ Borrowing &amp; interest</a>
+    <a href="#services">④ Financial services</a>
+    <a href="#online">⑤ Online shopping</a>
+    <a href="#green">⑥ Green consumption</a>
+    <a href="#map">⑦ Concept map</a>
+    <a href="#quickcheck">⑧ Quick check</a>
+  </div>
+
+  <!-- 1 MONEY & USES -->
+  <section class="card" id="uses">
+    <h2><span class="secno">1</span> What is money &amp; its primary uses</h2>
+    <p><b>Money</b> is a tool to measure the value of goods and services, and a medium of exchange. Besides notes and coins, we use <b>credit cards</b>, <b>Octopus</b> and <b>electronic currency</b> for transactions.</p>
+    <div class="valuebox"><b>Values:</b> Rationality · Self-discipline · Simplicity · Responsibility · Sharing</div>
+    <h3>Four primary uses — tap a tile</h3>
+    <div class="cardrow" id="useTiles">
+      <div class="tile on" data-use="cons"><b>Consumption</b></div>
+      <div class="tile" data-use="save"><b>Saving</b></div>
+      <div class="tile" data-use="invest"><b>Investment</b></div>
+      <div class="tile" data-use="donate"><b>Donation</b></div>
+    </div>
+    <div class="explain" id="useExplain"></div>
+    <div class="mini"><b>Key terms:</b> Interest is the reward a capital owner receives from a borrower. Saving money in a bank account earns interest income.</div>
+  </section>
+
+  <!-- 2 PRINCIPLES -->
+  <section class="card" id="principles">
+    <h2><span class="secno">2</span> Principles for using money</h2>
+    <p>Before buying anything, tell <b>needs</b> (basic necessities of daily life) from <b>wants</b> (things we desire). Prioritise essential items before non-essential ones.</p>
+    <div class="widget">
+      <h4>Needs or wants? — decide each case</h4>
+      <div class="hint">Tap the correct answer. Getting them right helps you spend on what truly matters.</div>
+      <div id="nwList"></div>
+    </div>
+    <h3>The four spending principles</h3>
+    <div class="cardrow" id="prinTiles">
+      <div class="tile on" data-prin="needs"><b>① Needs vs wants</b></div>
+      <div class="tile" data-prin="income"><b>② Spend by income</b></div>
+      <div class="tile" data-prin="necessary"><b>③ Use when necessary</b></div>
+      <div class="tile" data-prin="saving"><b>④ Habit of saving</b></div>
+    </div>
+    <div class="explain" id="prinExplain"></div>
+    <div class="warn"><b>Over-consumption</b> = spending beyond one's economic capacity. It causes debt, resource waste and pollution. Three types: <b>impulse</b> (buying on the spur of the moment), <b>vanity</b> (luxury goods to show off status) and <b>crazy</b> (unrestrained shopping). Don't be a slave to wealth — but don't be a miser either.</div>
+  </section>
+
+  <!-- 3 BORROW & INTEREST -->
+  <section class="card" id="borrow">
+    <h2><span class="secno">3</span> Borrowing &amp; interest <span class="pgbadge">p.8–12</span></h2>
+    <p><b>Borrowing</b> means a lender temporarily gives the right to use money to a borrower. The borrower repays the <b>principal</b> (original amount) plus <b>interest</b> as compensation.</p>
+    <div class="widget">
+      <h4>Interest Lab — simple vs compound</h4>
+      <div class="hint">Drag the sliders. See how the same loan grows very differently. Based on Charlie's case (borrow $10,000 for 10 years at 5% a year).</div>
+      <div class="wgrid">
+        <div class="svgbox"><svg id="intSvg" viewBox="0 0 440 300" role="img" aria-label="Simple versus compound interest curves"></svg></div>
+        <div class="ctrl">
+          <div class="slider-row"><label>Principal <b id="pv">$10,000</b></label><input type="range" id="pRange" min="1000" max="50000" step="1000" value="10000"></div>
+          <div class="slider-row"><label>Years <b id="yv">10</b></label><input type="range" id="yRange" min="1" max="30" step="1" value="10"></div>
+          <div class="slider-row"><label>Annual interest rate <b id="rv">5%</b></label><input type="range" id="rRange" min="1" max="20" step="1" value="5"></div>
+          <div class="calcbox" id="intInfo"></div>
+        </div>
+      </div>
+      <div class="legend"><i style="background:#0d9488"></i> Simple interest (fixed amount) &nbsp; <i style="background:#dc2626"></i> Compound interest (grows faster)</div>
+      <div class="mini" style="margin-top:12px"><b>Remember:</b> banks, financial institutions and credit card companies use <b>compound interest</b>. So compound interest ends up higher than simple interest at the same rate.</div>
+    </div>
+    <h3>Risks of borrowing &amp; what happens if you cannot repay</h3>
+    <div class="riskrow" id="riskTiles">
+      <div class="riskcard on" data-risk="interest"><b>① Paying high interest</b><p>Interest piles on top of the principal.</p></div>
+      <div class="riskcard" data-risk="stress"><b>② Bearing stress</b><p>Worry about income going to repayment.</p></div>
+      <div class="riskcard" data-risk="fail"><b>③ Failing to repay</b><p>Serious consequences follow.</p></div>
+    </div>
+    <div class="explain" id="riskExplain"></div>
+    <div class="warn"><b>Failing to repay:</b> collateral (e.g. property) may be seized or sold · the guarantor is liable · borrowing new loans to pay old ones only piles up debt · in the end you may file for <b>bankruptcy</b> — barred from jobs like accountant/lawyer, and blocked from credit cards and mortgages.</div>
+    <div class="kp"><b>Right attitude:</b> students with limited finances should avoid borrowing. Check whether the expense is truly necessary, and build a savings habit to reach big goals (further study, a home) without loans.</div>
+  </section>
+
+  <!-- 4 FINANCIAL SERVICES -->
+  <section class="card" id="services">
+    <h2><span class="secno">4</span> Financial services <span class="pgbadge">p.13–16</span></h2>
+    <p>Banks and other financial institutions help us manage money through four services: <b>deposits, insurance, loans and investment</b>.</p>
+    <div class="widget">
+      <h4>Investment spectrum — risk vs return</h4>
+      <div class="hint">Tap a product on the chart. High risk brings higher <i>potential</i> return AND higher potential loss; low risk is steadier but lower.</div>
+      <div class="wgrid">
+        <div class="svgbox"><svg id="invSvg" viewBox="0 0 440 300" role="img" aria-label="Investment risk and return spectrum"></svg></div>
+        <div class="ctrl"><div class="calcbox" id="invInfo" style="margin-top:0"></div></div>
+      </div>
+      <div class="mini" style="margin-top:12px"><b>Investing ≠ gambling.</b> Don't trust schemes promising "low risk, high return" — they are often traps. refuse all investment fraud.</div>
+    </div>
+    <div class="kp"><b>Bond</b> — a certificate issued by governments / institutions / firms that pays fixed interest and repays principal at maturity. <b>Stock</b> — a certificate proving ownership of a company; value rises and falls with the share price.</div>
+  </section>
+
+  <!-- 5 ONLINE SHOPPING -->
+  <section class="card" id="online">
+    <h2><span class="secno">5</span> Be cautious when shopping online <span class="pgbadge">p.20–31</span></h2>
+    <p><b>Online shopping</b> is a form of e-commerce — buying goods or services over the internet, free from time or location limits. But it carries risks.</p>
+    <div class="widget">
+      <h4>Five risks of online shopping — tap to see the fix</h4>
+      <div class="hint">Know the risk, then you can protect yourself.</div>
+      <div class="riskrow" id="shopTiles">
+        <div class="riskcard on" data-shop="over"><b>① Overspending</b></div>
+        <div class="riskcard" data-shop="mismatch"><b>② Mismatched goods</b></div>
+        <div class="riskcard" data-shop="nogoods"><b>③ Paid, no goods</b></div>
+        <div class="riskcard" data-shop="data"><b>④ Data misused</b></div>
+        <div class="riskcard" data-shop="pay"><b>⑤ Payment insecure</b></div>
+      </div>
+      <div class="explain" id="shopExplain"></div>
+    </div>
+    <h3>Shop safely — is this store credible?</h3>
+    <div class="widget">
+      <h4>Cyber detective</h4>
+      <div class="hint">For each sign, decide whether it shows a trustworthy online store. Tap Yes / No.</div>
+      <div id="credList"></div>
+    </div>
+    <div class="kp"><b>Safe payment:</b> look for the lock icon and "https", use prepaid cards or two-factor authentication (2FA), never save card details on websites, and never pay by direct bank transfer to strangers.</div>
+    <div class="warn"><b>Intellectual property rights</b> are the intangible rights of creators over their work (books, music, films, designs). Infringing them is both wrong and illegal. Under the <b>Basic Law Articles 139 &amp; 140</b>, Hong Kong protects IP rights; <b>Hong Kong Customs</b> enforces the criminal side.</div>
+  </section>
+
+  <!-- 6 GREEN -->
+  <section class="card" id="green">
+    <h2><span class="secno">6</span> Green consumption <span class="pgbadge">p.32–44</span></h2>
+    <p>Over-consumption wastes resources and worsens <b>global warming</b> (melting glaciers, floods, wildfires, species extinction). <b>Green consumption</b> means environmentally-friendly, economical and sustainable consumption — choosing goods that harm the environment less.</p>
+    <div class="widget">
+      <h4>The 5R wheel — tap a sector</h4>
+      <div class="hint">Reduce · Reuse · Recycle · Re-evaluate · Rescue — five ways to consume green.</div>
+      <div class="wgrid">
+        <div class="svgbox"><svg id="fiveRSvg" viewBox="0 0 440 340" role="img" aria-label="The 5R principles of green consumption"></svg></div>
+        <div class="ctrl"><div class="calcbox" id="rInfo" style="margin-top:0"></div></div>
+      </div>
+    </div>
+    <div class="kp"><b>Sustainable development</b> balances three pillars — the <b>environment, economy and society</b>. Sustainable consumption meets our needs and improves quality of life, while considering the needs of future generations. Everyone has equal access to limited natural resources.</div>
+  </section>
+
+  <!-- 7 CONCEPT MAP -->
+  <section class="card" id="map">
+    <h2><span class="secno">7</span> Chapter concept map</h2>
+    <p>Tap any box to highlight a topic and read its key idea. The whole module connects back to one goal: <b>smart, responsible consumption</b>.</p>
+    <div class="mapbox"><svg id="mapSvg" viewBox="0 0 960 620" role="img" aria-label="Interactive concept map of module 1.3"></svg></div>
+    <div class="explain" id="mapExplain" style="margin-top:12px">Tap a box in the map to see its key idea.</div>
+  </section>
+
+  <!-- 8 QUICK CHECK -->
+  <section class="card" id="quickcheck">
+    <h2><span class="secno">8</span> Quick check <span class="pgbadge">Based on textbook After Class Assessment</span></h2>
+    <p>Answer the questions and check yourself instantly. For the full 1.3 question bank, look out for a separate quiz page.</p>
+    <div id="qcList"></div>
+    <div class="calcbox" id="qcScore" style="margin-top:14px;font-weight:700">Your score: — </div>
+  </section>
+
+  <!-- reference -->
+  <details class="gal">
+    <summary>📖 Textbook reference pages (2 images) — click to expand</summary>
+    <div class="gbody">
+      <figure class="bookfig"><img src="assets/ref_objectives.webp" alt="Learning objectives page"><figcaption>Learning objectives overview <span>click to zoom</span></figcaption></figure>
+      <figure class="bookfig"><img src="assets/ref_summary.webp" alt="Chapter summary page"><figcaption>Chapter 1 summary <span>click to zoom</span></figcaption></figure>
+    </div>
+  </details>
+
+</div>
+<div id="lb"><img alt="Enlarged textbook page"></div>
+<script>
+
+/* ---------- lightbox ---------- */
+document.querySelectorAll('.bookfig').forEach(function(f){
+  f.addEventListener('click',function(){
+    var img=f.querySelector('img'); document.getElementById('lb').querySelector('img').src=img.src;
+    document.getElementById('lb').classList.add('on');
+  });
+});
+document.getElementById('lb').addEventListener('click',function(){this.classList.remove('on');});
+
+/* ---------- 1 money uses ---------- */
+var USE={
+  cons:{t:'Consumption',d:'Spending money to buy goods or services that fulfil our desires — e.g. lunch, stationery, a school bag.'},
+  save:{t:'Saving',d:'Reserving and accumulating money for future needs. Most people use a bank savings account to earn interest.'},
+  invest:{t:'Investment',d:'Putting money into things that can increase in value (property, antiques, foreign currency) to grow wealth.'},
+  donate:{t:'Donation',d:'Giving money to people in need — flag-selling, sponsoring orphans. Sharing wealth builds a caring, inclusive society.'}
+};
+function renderUse(k){document.getElementById('useExplain').innerHTML='<b>'+USE[k].t+':</b> '+USE[k].d;}
+renderUse('cons');
+document.querySelectorAll('#useTiles .tile').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('#useTiles .tile').forEach(function(x){x.classList.remove('on');});t.classList.add('on');renderUse(t.getAttribute('data-use'));
+});});
+
+/* ---------- 2 needs/wants ---------- */
+var NW=[
+  {q:'Rice and vegetables for daily meals',a:'need'},
+  {q:'A brand-new smartphone when the old one still works',a:'want'},
+  {q:'A uniform for school',a:'need'},
+  {q:'A video game console',a:'want'},
+  {q:'Medicine when you are ill',a:'need'},
+  {q:'Designer shoes to show off',a:'want'}
+];
+var nwWrap=document.getElementById('nwList');
+NW.forEach(function(it,i){
+  var row=document.createElement('div');row.className='qbox';
+  row.innerHTML='<div class="q">'+(i+1)+'. '+it.q+'</div>'+
+    '<button class="judgebtn yes" data-i="'+i+'" data-v="need">Need</button>'+
+    '<button class="judgebtn no" data-i="'+i+'" data-v="want">Want</button>'+
+    '<div class="ansline" id="nwf'+i+'"></div>';
+  nwWrap.appendChild(row);
+});
+nwWrap.addEventListener('click',function(e){
+  var b=e.target.closest('.judgebtn'); if(!b)return;
+  var i=+b.getAttribute('data-i'),v=b.getAttribute('data-v'),fb=document.getElementById('nwf'+i);
+  if(v===NW[i].a){fb.className='ansline show ok';fb.textContent='✓ Correct — this is a '+v+'.';}
+  else{fb.className='ansline show no';fb.textContent='✗ Not quite — this is a "'+NW[i].a+'".';}
+});
+
+/* ---------- spending principles ---------- */
+var PRIN={
+  needs:{t:'Needs vs wants',d:'Tell basic necessities from things you merely desire; spend on essentials first.'},
+  income:{t:'Spending based on income',d:'Arrange expenses according to your income level — balance income and spending, avoid over-spending.'},
+  necessary:{t:'Using money when necessary',d:'Use money wisely only when needed; make good use of resources and avoid being a slave to wealth (or a miser).'},
+  saving:{t:'Habit of saving',d:'Save first, spend later. Set aside a fixed amount monthly so you can handle emergencies and reach goals.'}
+};
+function renderPrin(k){document.getElementById('prinExplain').innerHTML='<b>'+PRIN[k].t+':</b> '+PRIN[k].d;}
+renderPrin('needs');
+document.querySelectorAll('#prinTiles .tile').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('#prinTiles .tile').forEach(function(x){x.classList.remove('on');});t.classList.add('on');renderPrin(t.getAttribute('data-prin'));
+});});
+
+/* ---------- 3 interest lab ---------- */
+function drawInterest(){
+  var P=+document.getElementById('pRange').value, Y=+document.getElementById('yRange').value, r=+document.getElementById('rRange').value/100;
+  document.getElementById('pv').textContent='$'+P.toLocaleString();
+  document.getElementById('yv').textContent=Y;
+  document.getElementById('rv').textContent=(r*100).toFixed(0)+'%';
+  var si=P*r*Y, comp=P*Math.pow(1+r,Y)-P;
+  var svg=document.getElementById('intSvg');
+  var W=440,H=300,L=52,B=250,T=24,R=425;
+  var maxV=Math.max(P+comp,P+si)*1.08;
+  var X=function(y){return L+(y/Y)*(R-L);}, Yv=function(v){return B-(v/maxV)*(B-T);};
+  var s='';
+  // axes
+  s+='<line x1="'+L+'" y1="'+B+'" x2="'+R+'" y2="'+B+'" stroke="#94a3b8" stroke-width="1.5"/>';
+  s+='<line x1="'+L+'" y1="'+B+'" x2="'+L+'" y2="'+T+'" stroke="#94a3b8" stroke-width="1.5"/>';
+  for(var g=0;g<=4;g++){var yy=B-(g/4)*(B-T);s+='<line x1="'+L+'" y1="'+yy+'" x2="'+R+'" y2="'+yy+'" stroke="#eef2f7" stroke-width="1"/>'+
+    '<text x="'+(L-6)+'" y="'+(yy+4)+'" font-size="9" fill="#94a3b8" text-anchor="end">$'+Math.round(maxV*g/4/1000)+'k</text>';}
+  for(var t=0;t<=Y;t+=Math.max(1,Math.round(Y/5))){s+='<text x="'+X(t)+'" y="'+(B+14)+'" font-size="9" fill="#94a3b8" text-anchor="middle">'+t+'</text>';}
+  s+='<text x="'+((L+R)/2)+'" y="'+(H-4)+'" font-size="10" fill="#64748b" text-anchor="middle">Years</text>';
+  // curves
+  var pts1=[],pts2=[];
+  for(var y=0;y<=Y;y+=0.25){
+    var a=P+P*r*y, b=P*Math.pow(1+r,y);
+    pts1.push(X(y)+','+Yv(a)); pts2.push(X(y)+','+Yv(b));
+  }
+  s+='<polyline points="'+pts2.join(' ')+'" fill="none" stroke="#dc2626" stroke-width="2.5"/>';
+  s+='<polyline points="'+pts1.join(' ')+'" fill="none" stroke="#0d9488" stroke-width="2.5"/>';
+  s+='<circle cx="'+X(Y)+'" cy="'+Yv(P+si)+'" r="3.5" fill="#0d9488"/>';
+  s+='<circle cx="'+X(Y)+'" cy="'+Yv(P+comp)+'" r="3.5" fill="#dc2626"/>';
+  svg.innerHTML=s;
+  document.getElementById('intInfo').innerHTML=
+    '<div class="row"><span>Simple interest paid</span><span class="v">$'+Math.round(si).toLocaleString()+'</span></div>'+
+    '<div class="row"><span>Compound interest paid</span><span class="v" style="color:#dc2626">$'+Math.round(comp).toLocaleString()+'</span></div>'+
+    '<div class="row"><span>Total repayment (simple)</span><span class="v">$'+Math.round(P+si).toLocaleString()+'</span></div>'+
+    '<div class="row final"><span>Extra cost of compound</span><span class="v">$'+Math.round(comp-si).toLocaleString()+'</span></div>';
+}
+['pRange','yRange','rRange'].forEach(function(id){document.getElementById(id).addEventListener('input',drawInterest);});
+drawInterest();
+
+/* ---------- 3 risks ---------- */
+var RISK={
+  interest:{t:'Paying high interest',d:'On top of the principal, the borrower pays interest. Banks and card companies use compound interest, so the amount grows fast.'},
+  stress:{t:'Bearing a lot of stress',d:'As debt and interest build up, you worry about spending income on repayment, may sell belongings, and strain family/friend relationships.'},
+  fail:{t:'Failing to repay debt',d:'Collateral may be seized, the guarantor is liable, new loans only add debt, and bankruptcy can bar you from certain careers and credit.'}
+};
+function renderRisk(k){document.getElementById('riskExplain').innerHTML='<b>'+RISK[k].t+':</b> '+RISK[k].d;}
+renderRisk('interest');
+document.querySelectorAll('#riskTiles .riskcard').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('#riskTiles .riskcard').forEach(function(x){x.classList.remove('on');});t.classList.add('on');renderRisk(t.getAttribute('data-risk'));
+});});
+
+/* ---------- 4 investment spectrum ---------- */
+var INV={
+  dep:{t:'Deposits',r:'Low risk · Low but stable interest',d:'Lowest risk; steady interest income. Best for safeguarding money rather than growing it fast.'},
+  fx:{t:'Foreign currency',r:'Medium risk · return if currency rises',d:'Earn interest; gains if the currency appreciates against HKD — but exchange rates can move both ways and cause losses.'},
+  bond:{t:'Bonds',r:'Low–medium risk · stable interest',d:'Fixed interest, repay principal at maturity. Less risky than stocks, though the full value is not always guaranteed.'},
+  stock:{t:'Stocks',r:'High risk · high potential return',d:'Ownership certificates; prices can swing sharply. Greatest risk, greatest potential gain — never put everything here.'}
+};
+var invSvg=document.getElementById('invSvg');
+(function(){
+  var W=440,H=300,L=52,B=252,T=22,R=424;var s='';
+  s+='<line x1="'+L+'" y1="'+B+'" x2="'+R+'" y2="'+B+'" stroke="#94a3b8" stroke-width="1.5"/>';
+  s+='<line x1="'+L+'" y1="'+B+'" x2="'+L+'" y2="'+T+'" stroke="#94a3b8" stroke-width="1.5"/>';
+  s+='<text x="'+((L+R)/2)+'" y="'+(H-4)+'" font-size="10" fill="#64748b" text-anchor="middle">Risk →</text>';
+  s+='<text x="14" y="'+((B+T)/2)+'" font-size="10" fill="#64748b" text-anchor="middle" transform="rotate(-90 14 '+((B+T)/2)+')">Return →</text>';
+  var pts=[['dep',90,205,'#0d9488'],['bond',175,150,'#65a30d'],['fx',262,120,'#d97706'],['stock',360,60,'#dc2626']];
+  pts.forEach(function(p){
+    s+='<g class="invnode" data-k="'+p[0]+'" style="cursor:pointer">'+
+       '<circle cx="'+p[1]+'" cy="'+p[2]+'" r="21" fill="'+p[3]+'" opacity=".9"/>'+
+       '<text x="'+p[1]+'" y="'+(p[2]+4)+'" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle" pointer-events="none">'+INV[p[0]].t.slice(0,4)+'</text></g>';
+  });
+  invSvg.innerHTML=s;
+  invSvg.querySelectorAll('.invnode').forEach(function(g){g.addEventListener('click',function(){selInv(g.getAttribute('data-k'));});});
+})();
+function selInv(k){
+  invSvg.querySelectorAll('.invnode circle').forEach(function(c){c.setAttribute('stroke','none');c.setAttribute('stroke-width','0');});
+  var g=invSvg.querySelector('.invnode[data-k="'+k+'"] circle');g.setAttribute('stroke','#0f766e');g.setAttribute('stroke-width','3');
+  document.getElementById('invInfo').innerHTML='<b style="color:#0f766e">'+INV[k].t+'</b><br><span style="color:#b45309;font-weight:700">'+INV[k].r+'</span><br>'+INV[k].d;
+}
+selInv('dep');
+
+/* ---------- 5 online shopping risks ---------- */
+var SHOP={
+  over:{t:'Overspending',d:'Easy payments, promotions and ads linked to wallets encourage impulsive buying. Set a budget, review order history monthly, and sort your cart into needs vs wants.'},
+  mismatch:{t:'Mismatched products',d:'You cannot check quality in person; you may get fake or pirated goods. Read descriptions and reviews carefully.'},
+  nogoods:{t:'Paid but no goods',d:'Scammers use fake sites or profiles and ask for transfer before delivery. Verify the seller and never pay strangers directly.'},
+  data:{t:'Personal data misused',d:'Sites collect name, birth date, phone, card details. Give only what is needed, read privacy policies, opt out of marketing.'},
+  pay:{t:'Insecure payment',d:'Check for https and a lock icon; use 2FA or prepaid cards; never save card details or email banking info.'}
+};
+function renderShop(k){document.getElementById('shopExplain').innerHTML='<b>'+SHOP[k].t+':</b> '+SHOP[k].d;}
+renderShop('over');
+document.querySelectorAll('#shopTiles .riskcard').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('#shopTiles .riskcard').forEach(function(x){x.classList.remove('on');});t.classList.add('on');renderShop(t.getAttribute('data-shop'));
+});});
+
+/* ---------- credible store detective ---------- */
+var CRED=[
+  {q:'The website looks simple and unprofessional.',a:'no',w:'An unprofessional look is a warning sign of an uncredible store.'},
+  {q:'It clearly states sales, return and privacy policies.',a:'yes',w:'Clear policies are a sign of a credible, trustworthy store.'},
+  {q:'It asks for credit card details outside of purchase.',a:'no',w:'Never give card details outside a normal, secure checkout.'},
+  {q:'It sells products at unreasonably low prices.',a:'no',w:'Unrealistically low prices are a common scam warning.'},
+  {q:'It provides no commercial address or phone number.',a:'no',w:'A real store gives contact details; missing ones are suspicious.'},
+  {q:'It sells products for a reasonable price with clear shipping costs.',a:'yes',w:'Transparent pricing and shipping are signs of credibility.'}
+];
+var cw=document.getElementById('credList');
+CRED.forEach(function(it,i){
+  var row=document.createElement('div');row.className='qbox';
+  row.innerHTML='<div class="q">'+(i+1)+'. '+it.q+'</div>'+
+    '<button class="judgebtn yes" data-i="'+i+'" data-v="yes">Yes, credible</button>'+
+    '<button class="judgebtn no" data-i="'+i+'" data-v="no">No, suspicious</button>'+
+    '<div class="ansline" id="crf'+i+'"></div>';
+  cw.appendChild(row);
+});
+cw.addEventListener('click',function(e){
+  var b=e.target.closest('.judgebtn');if(!b)return;
+  var i=+b.getAttribute('data-i'),v=b.getAttribute('data-v'),fb=document.getElementById('crf'+i);
+  if(v===CRED[i].a){fb.className='ansline show ok';fb.textContent='✓ '+CRED[i].w;}
+  else{fb.className='ansline show no';fb.textContent='✗ '+CRED[i].w;}
+});
+
+/* ---------- 6 5R wheel ---------- */
+var FIVER={
+  reduce:{t:'Reduce',d:'Avoid waste — use fewer resources. Buy only what you need; avoid unnecessary or excessive purchases.'},
+  reuse:{t:'Reuse',d:'Choose reusable products and avoid disposables. Repair instead of replacing — e.g. reuse any bag whenever possible.'},
+  recycle:{t:'Recycle',d:'Sort waste into recycling bins; choose easily recyclable or decomposable materials; support a circular economy.'},
+  reevaluate:{t:'Re-evaluate',d:'Consider materials, origin, production and disposal — not just price. Pick Grade 1 energy-efficiency appliances.'},
+  rescue:{t:'Rescue',d:'Protect nature and endangered species — refuse shark fin, avoid cosmetics tested on animals, choose sustainable seafood.'}
+};
+var frSvg=document.getElementById('fiveRSvg');
+(function(){
+  var cx=190,cy=168,R=140,r=58,s='';
+  var keys=['reduce','reuse','recycle','reevaluate','rescue'];
+  var colors=['#0d9488','#0891b2','#65a30d','#d97706','#dc2626'];
+  function pt(cx,cy,rad,ang){var a=(ang-90)*Math.PI/180;return [cx+rad*Math.cos(a),cy+rad*Math.sin(a)];}
+  keys.forEach(function(k,i){
+    var a1=i*72,a2=(i+1)*72;
+    var p1=pt(cx,cy,R,a1),p2=pt(cx,cy,R,a2),p3=pt(cx,cy,r,a2),p4=pt(cx,cy,r,a1);
+    var d='M'+p1[0]+' '+p1[1]+' A'+R+' '+R+' 0 0 1 '+p2[0]+' '+p2[1]+' L'+p3[0]+' '+p3[1]+' A'+r+' '+r+' 0 0 0 '+p4[0]+' '+p4[1]+' Z';
+    s+='<g class="rnode" data-k="'+k+'" style="cursor:pointer"><path d="'+d+'" fill="'+colors[i]+'" opacity=".88"/>'+
+       '<text x="'+pt(cx,cy,(R+r)/2,a1+36)[0]+'" y="'+pt(cx,cy,(R+r)/2,a1+36)[1]+'" font-size="12" fill="#fff" font-weight="700" text-anchor="middle" pointer-events="none">'+FIVER[k].t+'</text></g>';
+  });
+  s+='<text x="'+cx+'" y="'+(cy+5)+'" font-size="14" fill="#0f766e" font-weight="800" text-anchor="middle">5R</text>';
+  frSvg.innerHTML=s;
+  frSvg.querySelectorAll('.rnode').forEach(function(g){g.addEventListener('click',function(){selR(g.getAttribute('data-k'));});});
+})();
+function selR(k){
+  document.getElementById('rInfo').innerHTML='<b style="color:#0f766e">'+FIVER[k].t+'</b><br>'+FIVER[k].d;
+}
+selR('reduce');
+
+/* ---------- 7 concept map ---------- */
+var MAP=[
+  {id:'root',x:400,y:24,w:180,h:44,label:'Module 1.3',sub:'Financial education',color:'#065f46',txt:'Smart, responsible consumption',k:'root'},
+  {id:'c1',x:40,y:120,w:190,h:44,label:'Ch1 Wise money',sub:'management',color:'#0d9488',txt:'Uses of money, spending principles, borrowing, financial services',k:'c1'},
+  {id:'c2',x:385,y:120,w:190,h:44,label:'Ch2 Shop online',sub:'cautiously',color:'#b45309',txt:'Risks of online shopping, IP rights, cybersecurity',k:'c2'},
+  {id:'c3',x:730,y:120,w:190,h:44,label:'Ch3 Green',sub:'consumption',color:'#65a30d',txt:'Over-consumption, green consumption, 5R, sustainability',k:'c3'},
+  {id:'uses',x:20,y:230,w:150,h:40,label:'Uses of money',sub:'',color:'#14b8a6',txt:'Consumption, saving, investment, donation',k:'uses'},
+  {id:'prin',x:20,y:290,w:150,h:40,label:'Spending',sub:'principles',color:'#14b8a6',txt:'Needs vs wants, spend by income, save first',k:'prin'},
+  {id:'borrow',x:185,y:230,w:150,h:40,label:'Borrowing',sub:'& interest',color:'#14b8a6',txt:'Simple vs compound interest; risks of debt',k:'borrow'},
+  {id:'svc',x:185,y:290,w:150,h:40,label:'Financial',sub:'services',color:'#14b8a6',txt:'Deposits, insurance, loans, investment',k:'svc'},
+  {id:'risk',x:365,y:230,w:150,h:40,label:'5 online',sub:'risks',color:'#d97706',txt:'Overspending, mismatch, no goods, data, payment',k:'risk'},
+  {id:'prec',x:365,y:290,w:150,h:40,label:'Precautions',sub:'& safety',color:'#d97706',txt:'Careful attitude, IP rights, cybersecurity, 2FA',k:'prec'},
+  {id:'meaning',x:710,y:230,w:150,h:40,label:'Meaning of',sub:'green consume',color:'#84cc16',txt:'Eco-friendly, economical, sustainable',k:'meaning'},
+  {id:'5r',x:710,y:290,w:150,h:40,label:'5R',sub:'principle',color:'#84cc16',txt:'Reduce, reuse, recycle, re-evaluate, rescue',k:'5r'},
+  {id:'sus',x:875,y:230,w:0,h:0,label:'',sub:'',color:'#84cc16',txt:'',k:''}
+];
+var MAPDESC={
+  root:'Everything in this module teaches one habit: spend wisely, borrow carefully and consume sustainably.',
+  c1:'Chapter 1 — how money is used, how to spend it well, the costs of borrowing, and the services banks provide.',
+  c2:'Chapter 2 — online shopping is convenient but risky; protect your rights, your data and your money.',
+  c3:'Chapter 3 — our consumption affects the planet; choose green options and the 5R principles.',
+  uses:'Money is used for consumption, saving, investment and donation — each serves a different goal.',
+  prin:'Distinguish needs from wants, spend within your income, use money when necessary and save regularly.',
+  borrow:'Borrowing costs interest (simple vs compound). Failing to repay brings collateral loss, guarantor trouble and bankruptcy.',
+  svc:'Banks offer deposits, insurance, loans and investment; balance risk against return.',
+  risk:'Five risks: overspending, mismatched goods, unpaid goods, data misuse and insecure payment.',
+  prec:'Be careful, respect intellectual property rights, protect personal data and use secure payments.',
+  meaning:'Green consumption is environmentally-friendly, economical and sustainable — consider future generations.',
+  '5r':'Reduce, Reuse, Recycle, Re-evaluate, Rescue — five practical ways to be a green consumer.'
+};
+(function(){
+  var svg=document.getElementById('mapSvg');var s='';
+  function line(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+' C'+x1+' '+((y1+y2)/2)+' '+x2+' '+((y1+y2)/2)+' '+x2+' '+y2+'" fill="none" stroke="#cbd5e1" stroke-width="2"/>';}
+  var by={};MAP.forEach(function(n){by[n.id]=n;});
+  [['root','c1'],['root','c2'],['root','c3'],['c1','uses'],['c1','prin'],['c1','borrow'],['c1','svc'],['c2','risk'],['c2','prec'],['c3','meaning'],['c3','5r']].forEach(function(p){
+    var a=by[p[0]],b=by[p[1]];s+=line(a.x+a.w/2,a.y+a.h,b.x+b.w/2,b.y);
+  });
+  MAP.forEach(function(n){
+    if(!n.w)return;
+    s+='<g class="mapnode" data-k="'+n.k+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10" fill="'+n.color+'"/>'+
+       '<text x="'+(n.x+n.w/2)+'" y="'+(n.y+(n.sub?18:26))+'" text-anchor="middle" class="maptext">'+n.label+'</text>'+
+       (n.sub?'<text x="'+(n.x+n.w/2)+'" y="'+(n.y+32)+'" text-anchor="middle" class="maptext" opacity=".85">'+n.sub+'</text>':'')+'</g>';
+  });
+  svg.innerHTML=s;
+  svg.querySelectorAll('.mapnode').forEach(function(g){g.addEventListener('click',function(){
+    svg.querySelectorAll('.mapnode').forEach(function(x){x.classList.remove('sel');});g.classList.add('sel');
+    document.getElementById('mapExplain').innerHTML='<b>'+(MAPDESC[g.getAttribute('data-k')]?'Focus':'')+'</b> '+(MAPDESC[g.getAttribute('data-k')]||'');
+  });});
+})();
+
+/* ---------- 8 quick check ---------- */
+var QC=[
+  {q:'What is money?',o:['A tool to measure the value of goods and services','A life goal','A social norm','A source of food'],a:0},
+  {q:'Which of these is a "want" rather than a "need"?',o:['Basic food','A brand-new game console','Medicine when ill','A school uniform'],a:1},
+  {q:'Which are risks of borrowing? (i) high interest (ii) stress (iii) free money (iv) failing to repay',o:['(i)(ii)(iii)','(i)(ii)(iv)','(i)(iii)(iv)','(ii)(iii)(iv)'],a:1},
+  {q:'Which method of calculating interest makes a loan grow faster?',o:['Simple interest','Compound interest','No interest','Flat interest'],a:1},
+  {q:'The 5R principle does NOT include:',o:['Reduce','Reuse','Recycle','Restrain'],a:3},
+  {q:'Which is a risky online-shopping behaviour?',o:['Checking for https','Using 2FA','Paying by direct bank transfer to a stranger','Verifying the store'],a:2}
+];
+var qcWrap=document.getElementById('qcList');var qcState={};
+QC.forEach(function(it,i){
+  var box=document.createElement('div');box.className='qbox';
+  var opts=it.o.map(function(o,j){return '<div class="opt" data-i="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</div>';}).join('');
+  box.innerHTML='<div class="q">'+(i+1)+'. '+it.q+'</div><div class="opts">'+opts+'</div><div class="fb" id="qcf'+i+'"></div>';
+  qcWrap.appendChild(box);
+});
+qcWrap.addEventListener('click',function(e){
+  var o=e.target.closest('.opt');if(!o)return;
+  var i=+o.getAttribute('data-i'),j=+o.getAttribute('data-j');
+  if(qcState[i]!==undefined)return;
+  qcState[i]=j;
+  var opts=qcWrap.querySelectorAll('.opt[data-i="'+i+'"]');
+  opts.forEach(function(x){x.style.pointerEvents='none';});
+  if(j===QC[i].a){o.classList.add('right');document.getElementById('qcf'+i).textContent='✓ Correct!';}
+  else{o.classList.add('wrong');opts[QC[i].a].classList.add('right');document.getElementById('qcf'+i).textContent='✗ The answer is '+String.fromCharCode(65+QC[i].a)+'.';}
+  var sc=0;QC.forEach(function(_,k){if(qcState[k]===QC[k].a)sc++;});
+  document.getElementById('qcScore').textContent='Your score: '+sc+' / '+QC.length;
+});
+
+</script>
+</body>
+</html>
