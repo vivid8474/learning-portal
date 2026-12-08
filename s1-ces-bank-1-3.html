@@ -330,7 +330,7 @@ function genPaper(){
   }
   const now=new Date();
   const html=`<div class="panel" id="paperHead"><div class="paper-head">
-     <div><h2>CES 1.2 · Question Bank — Random Paper</h2><div class="stat">${chosen.length} questions · generated on ${now.toLocaleString('en-GB')}</div></div>
+     <div><h2>CES 1.3 · Question Bank — Random Paper</h2><div class="stat">${chosen.length} questions · generated on ${now.toLocaleString('en-GB')}</div></div>
      <div class="no-print"><button class="btn gray" id="printBtn">🖨️ Print</button></div>
    </div><div class="row"><span class="lbl">Name:</span><span style="border-bottom:1px solid #ccc;min-width:160px">&nbsp;</span><span class="lbl" style="min-width:auto">Date:</span><span style="border-bottom:1px solid #ccc;min-width:120px">&nbsp;</span></div></div>
    <div id="paperQs">${chosen.map((q,i)=>renderPaperQuestion(q,i)).join('')}</div>
