@@ -129,6 +129,21 @@ details.gal .gbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat
 .riskcard:hover{border-color:#0d9488;transform:translateY(-1px)}
 .riskcard.on{border-color:#0d9488;background:#ccfbf1;box-shadow:0 4px 12px rgba(13,148,136,.14)}
 .riskcard b{font-size:14px;color:#0f766e}.riskcard p{font-size:12.5px;margin:4px 0 0}
+/* --- concept map rework --- */
+.mapbox{position:relative;padding:10px 8px 6px;overflow:visible}
+.mapbox svg{width:100%;min-width:0;height:auto;display:block}
+.maplink{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .18s,stroke-width .18s,opacity .18s}
+.maplink.dim{opacity:.2}
+.maplink.hl{stroke-width:4.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+.mapnode.sel rect{stroke:#fff;stroke-width:3.5;filter:drop-shadow(0 4px 9px rgba(0,0,0,.3))}
+.map-detail{position:relative;margin-top:10px;border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:13px;background:#fff;padding:15px 18px;min-height:104px;transition:box-shadow .2s,background .2s}
+.map-detail.flash{animation:mapFlash .8s ease}
+@keyframes mapFlash{0%{background:#f0fdfa;box-shadow:0 0 0 0 rgba(13,148,136,.45)}100%{background:#fff;box-shadow:0 0 0 18px rgba(13,148,136,0)}}
+.map-detail__badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--brand);border-radius:20px;padding:3px 11px;margin-bottom:9px}
+.map-detail h3{font-size:18px;font-weight:800;color:var(--brandInk);margin:0 0 7px;line-height:1.3}
+.map-detail p{font-size:15px;line-height:1.65;color:var(--ink2);margin:0}
+.map-tip{position:absolute;z-index:5;display:none;pointer-events:none;background:#0f172a;color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.22);transform:translate(-50%,6px)}
+.map-tip.show{display:block}
 </style>
 </head>
 <body>
@@ -284,9 +299,16 @@ details.gal .gbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat
   <!-- 7 CONCEPT MAP -->
   <section class="card" id="map">
     <h2><span class="secno">7</span> Chapter concept map</h2>
-    <p>Tap any box to highlight a topic and read its key idea. The whole module connects back to one goal: <b>smart, responsible consumption</b>.</p>
-    <div class="mapbox"><svg id="mapSvg" viewBox="0 0 960 620" role="img" aria-label="Interactive concept map of module 1.3"></svg></div>
-    <div class="explain" id="mapExplain" style="margin-top:12px">Tap a box in the map to see its key idea.</div>
+    <p>Tap any box to highlight a topic — its links light up and the key idea appears in the card right below the map.</p>
+    <div class="mapbox">
+      <div class="map-tip" id="mapTip"></div>
+      <svg id="mapSvg" viewBox="0 0 1020 356" role="img" aria-label="Interactive concept map of module 1.3"></svg>
+    </div>
+    <div class="map-detail" id="mapDetail">
+      <span class="map-detail__badge" id="mapBadge">Concept map</span>
+      <h3 id="mapTitle">Module 1.3 · Financial education</h3>
+      <p id="mapText">Tap any box above to see its key idea here.</p>
+    </div>
   </section>
 
   <!-- 8 QUICK CHECK -->
@@ -521,21 +543,29 @@ function selR(k){
 selR('reduce');
 
 /* ---------- 7 concept map ---------- */
+/* Layout: 3 tidy columns. Leaf centres are all different, so elbow links never
+   stack on top of each other; row-2 links drop below row-1 boxes. */
 var MAP=[
-  {id:'root',x:400,y:24,w:180,h:44,label:'Module 1.3',sub:'Financial education',color:'#065f46',txt:'Smart, responsible consumption',k:'root'},
-  {id:'c1',x:40,y:120,w:190,h:44,label:'Ch1 Wise money',sub:'management',color:'#0d9488',txt:'Uses of money, spending principles, borrowing, financial services',k:'c1'},
-  {id:'c2',x:385,y:120,w:190,h:44,label:'Ch2 Shop online',sub:'cautiously',color:'#b45309',txt:'Risks of online shopping, IP rights, cybersecurity',k:'c2'},
-  {id:'c3',x:730,y:120,w:190,h:44,label:'Ch3 Green',sub:'consumption',color:'#65a30d',txt:'Over-consumption, green consumption, 5R, sustainability',k:'c3'},
-  {id:'uses',x:20,y:230,w:150,h:40,label:'Uses of money',sub:'',color:'#14b8a6',txt:'Consumption, saving, investment, donation',k:'uses'},
-  {id:'prin',x:20,y:290,w:150,h:40,label:'Spending',sub:'principles',color:'#14b8a6',txt:'Needs vs wants, spend by income, save first',k:'prin'},
-  {id:'borrow',x:185,y:230,w:150,h:40,label:'Borrowing',sub:'& interest',color:'#14b8a6',txt:'Simple vs compound interest; risks of debt',k:'borrow'},
-  {id:'svc',x:185,y:290,w:150,h:40,label:'Financial',sub:'services',color:'#14b8a6',txt:'Deposits, insurance, loans, investment',k:'svc'},
-  {id:'risk',x:365,y:230,w:150,h:40,label:'5 online',sub:'risks',color:'#d97706',txt:'Overspending, mismatch, no goods, data, payment',k:'risk'},
-  {id:'prec',x:365,y:290,w:150,h:40,label:'Precautions',sub:'& safety',color:'#d97706',txt:'Careful attitude, IP rights, cybersecurity, 2FA',k:'prec'},
-  {id:'meaning',x:710,y:230,w:150,h:40,label:'Meaning of',sub:'green consume',color:'#84cc16',txt:'Eco-friendly, economical, sustainable',k:'meaning'},
-  {id:'5r',x:710,y:290,w:150,h:40,label:'5R',sub:'principle',color:'#84cc16',txt:'Reduce, reuse, recycle, re-evaluate, rescue',k:'5r'},
-  {id:'sus',x:875,y:230,w:0,h:0,label:'',sub:'',color:'#84cc16',txt:'',k:''}
+  {id:'root',x:410,y:14,w:200,h:44,label:'Module 1.3',sub:'Financial education',color:'#065f46',k:'root',g:'g0'},
+  {id:'c1',x:60,y:96,w:220,h:44,label:'Ch1 Wise money',sub:'management',color:'#0d9488',k:'c1',g:'g1'},
+  {id:'c2',x:400,y:96,w:220,h:44,label:'Ch2 Shop online',sub:'cautiously',color:'#b45309',k:'c2',g:'g2'},
+  {id:'c3',x:740,y:96,w:220,h:44,label:'Ch3 Green',sub:'consumption',color:'#65a30d',k:'c3',g:'g3'},
+  {id:'uses',x:18,y:200,w:148,h:40,label:'Uses of money',sub:'',color:'#14b8a6',k:'uses',g:'g1',row:1},
+  {id:'prin',x:174,y:200,w:148,h:40,label:'Spending',sub:'principles',color:'#14b8a6',k:'prin',g:'g1',row:1},
+  {id:'borrow',x:18,y:286,w:148,h:40,label:'Borrowing',sub:'& interest',color:'#14b8a6',k:'borrow',g:'g1',row:2},
+  {id:'svc',x:174,y:286,w:148,h:40,label:'Financial',sub:'services',color:'#14b8a6',k:'svc',g:'g1',row:2},
+  {id:'risk',x:358,y:200,w:148,h:40,label:'5 online',sub:'risks',color:'#d97706',k:'risk',g:'g2',row:1},
+  {id:'prec',x:514,y:200,w:148,h:40,label:'Precautions',sub:'& safety',color:'#d97706',k:'prec',g:'g2',row:1},
+  {id:'meaning',x:698,y:200,w:148,h:40,label:'Meaning of',sub:'green consume',color:'#84cc16',k:'meaning',g:'g3',row:1},
+  {id:'5r',x:854,y:286,w:148,h:40,label:'5R',sub:'principle',color:'#84cc16',k:'5r',g:'g3',row:2}
 ];
+var MAPBADGE={root:'Whole module',c1:'Chapter 1',c2:'Chapter 2',c3:'Chapter 3',
+  uses:'Ch 1 · topic',prin:'Ch 1 · topic',borrow:'Ch 1 · topic',svc:'Ch 1 · topic',
+  risk:'Ch 2 · topic',prec:'Ch 2 · topic',meaning:'Ch 3 · topic','5r':'Ch 3 · topic'};
+var MAPCOLOR={g0:'#065f46',g1:'#0d9488',g2:'#b45309',g3:'#65a30d'};
+var MAPLINKS=[['root','c1','g1'],['root','c2','g2'],['root','c3','g3'],
+  ['c1','uses','g1'],['c1','prin','g1'],['c1','borrow','g1'],['c1','svc','g1'],
+  ['c2','risk','g2'],['c2','prec','g2'],['c3','meaning','g3'],['c3','5r','g3']];
 var MAPDESC={
   root:'Everything in this module teaches one habit: spend wisely, borrow carefully and consume sustainably.',
   c1:'Chapter 1 — how money is used, how to spend it well, the costs of borrowing, and the services banks provide.',
@@ -551,23 +581,57 @@ var MAPDESC={
   '5r':'Reduce, Reuse, Recycle, Re-evaluate, Rescue — five practical ways to be a green consumer.'
 };
 (function(){
-  var svg=document.getElementById('mapSvg');var s='';
-  function line(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+' C'+x1+' '+((y1+y2)/2)+' '+x2+' '+((y1+y2)/2)+' '+x2+' '+y2+'" fill="none" stroke="#cbd5e1" stroke-width="2"/>';}
-  var by={};MAP.forEach(function(n){by[n.id]=n;});
-  [['root','c1'],['root','c2'],['root','c3'],['c1','uses'],['c1','prin'],['c1','borrow'],['c1','svc'],['c2','risk'],['c2','prec'],['c3','meaning'],['c3','5r']].forEach(function(p){
-    var a=by[p[0]],b=by[p[1]];s+=line(a.x+a.w/2,a.y+a.h,b.x+b.w/2,b.y);
+  var svg=document.getElementById('mapSvg'), by={};
+  MAP.forEach(function(n){by[n.id]=n;});
+  var s='';
+  // Links first, so they sit behind the boxes. Elbow path keeps each branch separate.
+  MAPLINKS.forEach(function(L){
+    var a=by[L[0]], b=by[L[1]];
+    var ax=a.x+a.w/2, ay=a.y+a.h, bx=b.x+b.w/2, byy=b.y;
+    var midY=ay+(byy-ay)*(b.row===2?0.76:0.5);
+    s+='<path class="maplink" data-from="'+L[0]+'" data-to="'+L[1]+'" stroke="'+MAPCOLOR[L[2]]+
+       '" d="M'+ax+' '+ay+' L'+ax+' '+midY+' L'+bx+' '+midY+' L'+bx+' '+byy+'"/>';
   });
   MAP.forEach(function(n){
-    if(!n.w)return;
-    s+='<g class="mapnode" data-k="'+n.k+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10" fill="'+n.color+'"/>'+
-       '<text x="'+(n.x+n.w/2)+'" y="'+(n.y+(n.sub?18:26))+'" text-anchor="middle" class="maptext">'+n.label+'</text>'+
-       (n.sub?'<text x="'+(n.x+n.w/2)+'" y="'+(n.y+32)+'" text-anchor="middle" class="maptext" opacity=".85">'+n.sub+'</text>':'')+'</g>';
+    s+='<g class="mapnode" data-id="'+n.id+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10" fill="'+n.color+'"/>'+
+       '<text x="'+(n.x+n.w/2)+'" y="'+(n.y+(n.sub?18:25))+'" text-anchor="middle" class="maptext">'+n.label+'</text>'+
+       (n.sub?'<text x="'+(n.x+n.w/2)+'" y="'+(n.y+32)+'" text-anchor="middle" class="maptext" opacity=".82">'+n.sub+'</text>':'')+'</g>';
   });
   svg.innerHTML=s;
-  svg.querySelectorAll('.mapnode').forEach(function(g){g.addEventListener('click',function(){
-    svg.querySelectorAll('.mapnode').forEach(function(x){x.classList.remove('sel');});g.classList.add('sel');
-    document.getElementById('mapExplain').innerHTML='<b>'+(MAPDESC[g.getAttribute('data-k')]?'Focus':'')+'</b> '+(MAPDESC[g.getAttribute('data-k')]||'');
-  });});
+  var box=svg.parentNode, tip=document.getElementById('mapTip'),
+      detail=document.getElementById('mapDetail'), badge=document.getElementById('mapBadge'),
+      title=document.getElementById('mapTitle'), text=document.getElementById('mapText'), tipTimer;
+  function showTip(n){
+    var sr=svg.getBoundingClientRect(), br=box.getBoundingClientRect(), sc=sr.width/1020;
+    tip.textContent=(n.sub?n.label+' '+n.sub:n.label);
+    tip.style.left=((sr.left-br.left)+(n.x+n.w/2)*sc)+'px';
+    tip.style.top=((sr.top-br.top)+(n.y+n.h)*sc)+'px';
+    tip.classList.add('show');
+  }
+  function select(id,live){
+    var n=by[id];
+    svg.querySelectorAll('.mapnode').forEach(function(x){x.classList.toggle('sel',x.getAttribute('data-id')===id);});
+    svg.querySelectorAll('.maplink').forEach(function(p){
+      var on=live&&(p.getAttribute('data-from')===id||p.getAttribute('data-to')===id);
+      p.classList.toggle('hl',on); p.classList.toggle('dim',live&&!on);
+    });
+    badge.textContent=MAPBADGE[id]||'Topic'; badge.style.background=n.color;
+    title.textContent=(n.sub?n.label+' '+n.sub:n.label);
+    text.textContent=MAPDESC[id]||'';
+    detail.style.borderLeftColor=n.color;
+    if(live){
+      detail.classList.remove('flash'); void detail.offsetWidth; detail.classList.add('flash');
+      showTip(n); clearTimeout(tipTimer);
+      tipTimer=setTimeout(function(){tip.classList.remove('show');},1800);
+      detail.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+  }
+  svg.querySelectorAll('.mapnode').forEach(function(g){
+    g.addEventListener('click',function(){select(g.getAttribute('data-id'),true);});
+    g.addEventListener('mouseenter',function(){showTip(by[g.getAttribute('data-id')]);});
+    g.addEventListener('mouseleave',function(){tip.classList.remove('show');});
+  });
+  select('root',false);
 })();
 
 /* ---------- 8 quick check ---------- */
