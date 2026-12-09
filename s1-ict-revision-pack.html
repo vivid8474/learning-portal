@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S1 ICT · Term 1 Revision Pack</title>
+<style>
+:root{
+  --brand:#2563eb;--brand-ink:#1d4ed8;--brand-bg:#eef4ff;
+  --ink:#1e293b;--ink-2:#475569;--muted:#94a3b8;--line:#e2e8f0;
+  --bg:#f5f7fb;--card:#fff;
+  --green:#16a34a;--green-bg:#ecfdf5;--green-line:#bbf7d0;
+  --red:#dc2626;--red-bg:#fef2f2;--red-line:#fecaca;
+  --amber:#b45309;--amber-bg:#fffbeb;--amber-line:#fde68a;
+  --teal:#0d9488;--teal-bg:#f0fdfa;
+  --shadow:0 4px 16px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-padding-top:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.home-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--brand-ink);
+  font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 13px;box-shadow:var(--shadow)}
+.home-link:hover{border-color:var(--brand)}
+.hero{text-align:center;padding:6px 0 20px}
+.hero .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--teal);background:var(--teal-bg);border:1px solid #99f6e4;border-radius:999px;padding:5px 13px;margin-bottom:10px}
+.hero h1{font-size:27px;font-weight:800;margin:0;color:var(--ink);letter-spacing:.2px}
+.hero p{margin:8px auto 0;color:var(--muted);font-size:14px;max-width:620px}
+.book-chip{display:inline-flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.book-chip span{font-size:11.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px;
+  box-shadow:var(--shadow);margin-bottom:22px;position:sticky;top:10px;z-index:20}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;
+  color:var(--ink-2);font-size:14px;font-weight:750;padding:11px 8px;border-radius:11px;cursor:pointer;transition:.18s}
+.tab:hover{background:var(--brand-bg)}
+.tab.on{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.tab .ic{font-size:17px}
+.panel{display:none}
+.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:0 0 4px;color:var(--ink)}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ctl label{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+select,input[type=number]{font-family:inherit;font-size:14px;color:var(--ink);border:1.5px solid var(--line);
+  border-radius:9px;padding:8px 11px;background:#fff;cursor:pointer}
+select:focus,input:focus{outline:none;border-color:var(--brand)}
+.btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:9px 16px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-2);transition:.16s}
+.btn:hover{border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand-ink)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{cursor:not-allowed;opacity:.55}
+.pill{font-size:11px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:3px 9px;text-transform:uppercase}
+.pill.dse{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.pill.mk{background:var(--brand-bg);color:var(--brand-ink);border:1px solid #bfdbfe}
+
+/* Progress / score */
+.bar{height:8px;border-radius:99px;background:#eef2f7;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.mini{font-size:12.5px;color:var(--muted)}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.scorebar b{color:var(--brand-ink);font-size:16px}
+
+/* MCQ / question */
+.qblock{border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:13px;background:#fff}
+.qblock.done{border-color:var(--green-line)}
+.qtop{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px}
+.qno{flex:0 0 auto;min-width:30px;height:30px;border-radius:9px;background:var(--brand-bg);color:var(--brand-ink);
+  font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.qstem{font-size:14.5px;font-weight:650;color:var(--ink);flex:1}
+.opts{display:flex;flex-direction:column;gap:7px;margin-left:40px}
+.opt{display:flex;align-items:flex-start;gap:9px;border:1.4px solid var(--line);border-radius:9px;padding:9px 12px;
+  font-size:13.7px;color:var(--ink-2);cursor:pointer;transition:.15s;background:#fff;text-align:left}
+.opt:hover{border-color:#93b4f5;background:#f9fbff}
+.opt .k{font-weight:800;color:var(--muted);min-width:16px}
+.opt.sel{border-color:var(--brand);background:var(--brand-bg);color:var(--brand-ink)}
+.opt.correct{border-color:var(--green);background:var(--green-bg);color:#15803d}
+.opt.wrong{border-color:var(--red);background:var(--red-bg);color:#b91c1c}
+.opt .k,.opt.sel .k{color:inherit}
+.explain{margin:11px 0 0 40px;border-left:3px solid var(--green);background:var(--green-bg);border-radius:0 9px 9px 0;
+  padding:9px 13px;font-size:13px;color:#166534}
+.explain.bad{border-left-color:var(--red);background:var(--red-bg);color:#991b1b}
+.explain b{display:block;margin-bottom:2px;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+
+/* true / false */
+.tfrow{display:flex;gap:8px;margin-left:40px;margin-top:4px}
+.tfbtn{border:1.4px solid var(--line);border-radius:9px;padding:7px 18px;font-size:13.5px;font-weight:700;
+  cursor:pointer;background:#fff;color:var(--ink-2)}
+.tfbtn.sel{border-color:var(--brand);background:var(--brand-bg);color:var(--brand-ink)}
+.tfbtn.correct{border-color:var(--green);background:var(--green-bg);color:#15803d}
+.tfbtn.wrong{border-color:var(--red);background:var(--red-bg);color:#b91c1c}
+
+/* matching */
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+@media(max-width:640px){.matchgrid{grid-template-columns:1fr}}
+.mcol h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:0 0 8px}
+.mrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.mrow .lbl{flex:1}
+.mrow select{max-width:120px;font-size:13px;padding:5px 8px}
+.mrow.ok{border-color:var(--green-line);background:var(--green-bg)}
+.mrow.no{border-color:var(--red-line);background:var(--red-bg)}
+
+/* scope */
+.scope-ch{border:1px solid var(--line);border-radius:13px;margin-bottom:12px;overflow:hidden}
+.scope-ch>h3{margin:0;font-size:15px;background:var(--brand-bg);color:var(--brand-ink);padding:11px 15px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center}
+.scope-sec{border-top:1px solid var(--line);padding:12px 15px}
+.scope-sec b{font-size:13.5px;color:var(--ink)}
+.ck{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--ink-2);padding:5px 0;cursor:pointer}
+.ck input{margin-top:3px;accent-color:var(--brand);width:15px;height:15px;flex:0 0 auto}
+.ck.done span{text-decoration:line-through;color:var(--muted)}
+.reminder{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:14px 16px;
+  font-size:13.3px;color:#78350f;margin-top:8px}
+.reminder h3{margin:0 0 8px;font-size:14px;color:var(--amber)}
+.reminder ul{margin:0;padding-left:18px}
+.reminder li{margin-bottom:5px}
+
+/* vocab */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:11px}
+.vcard{perspective:700px;height:132px;cursor:pointer}
+.vcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .inner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:13px;
+  display:flex;flex-direction:column;background:#fff;box-shadow:var(--shadow)}
+.vface.back{transform:rotateY(180deg);background:var(--brand-bg);border-color:#bfdbfe}
+.vface .vw{flex:1;font-size:15px;font-weight:800;color:var(--brand-ink);display:flex;align-items:center}
+.vface.back .vw{font-size:13px;font-weight:600;color:var(--ink);line-height:1.45}
+.vface .vm{font-size:11px;color:var(--muted);margin-top:6px}
+.vface .zh{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+.vface .hint{font-size:10.5px;color:var(--muted);margin-top:auto}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.fchip{border:1.4px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;
+  font-weight:700;color:var(--ink-2);cursor:pointer}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.switch input{accent-color:var(--brand);width:16px;height:16px}
+
+/* timer */
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink)}
+.timer.warn{color:var(--red)}
+.notice{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+.result{background:var(--brand-bg);border:1px solid #bfdbfe;border-radius:13px;padding:18px;text-align:center;margin-bottom:16px}
+.result .big{font-size:34px;font-weight:800;color:var(--brand-ink)}
+.result .lbl{font-size:13px;color:var(--ink-2)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a class="home-link" href="index.html#S1/ict">🏠 ICT Home</a>
+    <span class="mini">Teacher-issued revision materials · CS CH1–6</span></div>
+  <div class="hero">
+    <span class="tag">Term 1 · Revision Pack</span>
+    <h1>ICT Term 1 Revision Pack</h1>
+    <p>Three teacher-issued materials in one place — work through the checkpoints, sit the paper quizzes, and master every key term.</p>
+    <div class="book-chip"><span>✅ 41 checkpoint questions</span><span>📝 2 timed papers</span><span>📋 6-chapter scope + 119 terms</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="cp" role="tab"><span class="ic">✅</span> Checkpoints</button>
+    <button class="tab" data-tab="pq" role="tab"><span class="ic">📝</span> Paper Quizzes</button>
+    <button class="tab" data-tab="sv" role="tab"><span class="ic">📋</span> Scope &amp; Vocabulary</button>
+  </div>
+
+  <!-- CHECKPOINTS -->
+  <section class="panel on" id="p-cp">
+    <div class="card">
+      <h2>✅ Checkpoints</h2>
+      <p class="sub">One small test per textbook section. Answer a question and see the explanation instantly — with the real DSE exam source where applicable.</p>
+      <div class="ctl">
+        <label for="cpSel">Checkpoint:</label>
+        <select id="cpSel"></select>
+        <button class="btn sm" id="cpReset">Reset this section</button>
+      </div>
+      <div class="scorebar">
+        <span class="range" id="cpMeta"></span>
+        <span class="score">Score: <b id="cpScore">0 / 0</b></span>
+      </div>
+      <div class="bar"><i id="cpBar"></i></div>
+      <div id="cpList"></div>
+    </div>
+  </section>
+
+  <!-- PAPER QUIZZES -->
+  <section class="panel" id="p-pq">
+    <div class="card">
+      <h2>📝 Paper Quizzes</h2>
+      <p class="sub">Sit the actual school papers under exam conditions. Pick a paper, start the timer, then submit to see your mark and every answer.</p>
+      <div class="ctl">
+        <label for="pqSel">Paper:</label>
+        <select id="pqSel"></select>
+        <label class="switch"><input type="checkbox" id="pqPractice"> Practice mode (show answers as you go, no timer)</label>
+      </div>
+      <div class="scorebar">
+        <span class="range" id="pqMeta"></span>
+        <span class="timer" id="pqTimer">--:--</span>
+      </div>
+      <div class="ctl" id="pqStartRow">
+        <button class="btn pri" id="pqStart">▶ Start paper</button>
+        <span class="mini" id="pqSaved"></span>
+      </div>
+      <div id="pqBody"></div>
+      <div id="pqResult"></div>
+      <p class="notice">Progress for each paper is saved in this browser. Switching papers will not lose your answers.</p>
+    </div>
+  </section>
+
+  <!-- SCOPE & VOCAB -->
+  <section class="panel" id="p-sv">
+    <div class="card">
+      <h2>📋 Exam Scope</h2>
+      <p class="sub">Tick off topics as you revise — your progress is saved automatically in this browser.</p>
+      <div class="scorebar"><span class="range" id="scMeta"></span><button class="btn sm" id="scReset">Clear ticks</button></div>
+      <div class="bar"><i id="scBar"></i></div>
+      <div id="scList"></div>
+      <div class="reminder" id="scRem"></div>
+    </div>
+    <div class="card">
+      <h2>🔤 Vocabulary</h2>
+      <p class="sub">Tap a card to flip between the English term and its meaning. Filter by chapter. Turn on Chinese labels if helpful.</p>
+      <div class="filters" id="vFilt"></div>
+      <div class="ctl" style="margin-bottom:14px">
+        <label class="switch"><input type="checkbox" id="vZh"> Show Chinese (繁 / 简)</label>
+        <span class="mini" id="vCount"></span>
+      </div>
+      <div class="vocab-grid" id="vGrid"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"checkpoints": [{"id": "1.1", "title": "1.1 How a Computer Works", "pages": "Textbook pp. 15–16", "qs": [{"q": "Which of the following is not a computer?", "o": ["Robot dog", "Self-service kiosk", "Electric torch", "Smartphone"], "a": 2, "e": "An electric torch only emits light; it cannot receive data, process instructions or produce information like a computer."}, {"q": "What is the most significant advantage of a laptop computer compared to a desktop computer?", "o": ["More portable", "More expensive", "More powerful", "Greater storage capacity"], "a": 0, "e": "A laptop is smaller and has a built-in battery, making it much more portable than a desktop computer."}, {"q": "In general, which device is likely to have the highest processing power?", "o": ["Microcontroller", "Supercomputer", "Tablet", "Keyboard"], "a": 1, "e": "Supercomputers have extremely high computing power to process complex tasks rapidly, far exceeding tablets and microcontrollers."}, {"q": "Which of the following are examples of the Input–Process–Output cycle? (1) Text → text-to-speech → speech  (2) Exam marks → spreadsheet → average mark  (3) Images → audio editing → songs", "o": ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"], "a": 0, "e": "(1) and (2) are valid IPO cycles. (3) is incorrect because audio editing software processes audio, not images, to produce songs."}, {"q": "Which actions would cause a generative AI model to produce different music? (1) Change the text prompt  (2) Change the model used  (3) Switch to a different monitor", "o": ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"], "a": 0, "d": "DSE ICT 2025 1A Q2", "e": "Changing the input prompt (1) or the AI model (2) alters the music. Switching the monitor (3) only changes the display output."}, {"q": "What is a benefit of using a smartwatch rather than a smartphone for navigation when cycling?", "o": ["Lower computing power", "More portable", "Supports wireless connectivity", "More accurate navigation"], "a": 1, "d": "DSE ICT 2021 1A Q20", "e": "Smartwatches are smaller, lighter and wearable on the wrist, making them more portable and convenient when cycling."}, {"q": "Ken used a desktop computer rather than his smartphone to view holiday photos. What is the main advantage?", "o": ["Physical keyboard makes word processing easier", "Greater computing power", "Larger physical size", "Larger monitors connected to desktops"], "a": 3, "d": "DSE ICT 2014 1B", "e": "Desktop computers are usually connected to larger monitors, giving a clearer, more comfortable photo-viewing experience."}]}, {"id": "2.1", "title": "2.1 Input Devices", "pages": "Textbook p. 22", "qs": [{"q": "Which input device is not a pointing device?", "o": ["Mouse", "Touchpad", "Graphics tablet", "Keyboard"], "a": 3, "e": "A keyboard is used for typing characters and commands, not for moving a cursor or pointing on screen."}, {"q": "What is an advantage of using a mouse rather than a touchscreen? (1) Better hand–eye coordination  (2) Easier to right-click  (3) Takes up less space", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 1, "d": "DSE ICT 2018 1B Q1a", "e": "A mouse has dedicated buttons, making right-clicking easier (2). A mouse needs more operating space than a touchscreen."}, {"q": "Which devices can help us input text? (1) Microphone  (2) Barcode scanner  (3) Keyboard", "o": ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"], "a": 3, "d": "DSE ICT 2015 1B Q3a", "e": "All three can input text: keyboards type directly, microphones support voice-to-text, barcode scanners convert codes into characters."}]}, {"id": "2.2", "title": "2.2 Output Devices", "pages": "Textbook p. 26", "qs": [{"q": "Which is a function of output devices?", "o": ["Inputting data into a computer", "Controlling computer operations", "Solving mathematical problems", "Displaying data in a way humans can understand"], "a": 3, "e": "Output devices present processed information in a form humans can understand (visuals, printouts or audio)."}, {"q": "What are the advantages of a laser printer over a thermal printer for contracts? (1) Lower cost per document  (2) Clearer text  (3) Less likely to fade", "o": ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"], "a": 2, "d": "DSE ICT 2022 1A Q16", "e": "Laser printers give clearer text (2) that does not fade (3). Thermal printers actually have lower printing costs per document."}]}, {"id": "2.3", "title": "2.3 Connection Methods", "pages": "Textbook pp. 28–29", "qs": [{"q": "Which of the following is not a wired connection?", "o": ["VGA port", "Bluetooth", "3.5 mm connector", "DisplayPort"], "a": 1, "e": "Bluetooth is a wireless connection technology; VGA, 3.5 mm connector and DisplayPort are wired."}, {"q": "Karl works in a warehouse and must scan barcodes on each shelf. Which device should he use?", "o": ["Wireless barcode reader", "Wired barcode reader", "Wireless image scanner", "Wired image scanner"], "a": 0, "e": "A wireless barcode reader lets Karl move freely along the shelves to scan products efficiently."}, {"q": "Which is not a common way to connect a mouse?", "o": ["Bluetooth", "USB port", "Wi-Fi", "HDMI"], "a": 3, "d": "DSE ICT 2024 1A Q15", "e": "HDMI is a display and audio output interface, not a connection method for a mouse."}, {"q": "Which is not a monitor specification?", "o": ["16:9 aspect ratio", "22 GB of memory", "4K resolution", "HDMI connectivity"], "a": 1, "d": "DSE ICT 2022 1A Q14", "e": "Memory capacity (GB) refers to RAM or storage, not a monitor specification. Aspect ratio, resolution and HDMI are monitor specs."}, {"q": "Which statements about wired and wireless microphones are correct?", "o": ["Wired: no power / Wireless: more stable", "Wired: move freely / Wireless: no power", "Wired: more stable / Wireless: move freely", "Wired: more stable / Wireless: no power"], "a": 2, "d": "DSE ICT 2023 1A Q26", "e": "Wired microphones give a more stable connection; wireless ones let users move freely (and need battery power)."}]}, {"id": "3.1", "title": "3.1 Inside the System Unit", "pages": "Textbook pp. 34–35", "qs": [{"q": "Which components can be found inside a system unit? (1) GPU  (2) Keyboard  (3) Motherboard", "o": ["(1) only", "(3) only", "(1) and (3) only", "(2) and (3) only"], "a": 2, "e": "The GPU (1) and motherboard (3) are housed inside the system unit; a keyboard (2) is an external input device."}, {"q": "To which component are a mouse and printer usually connected directly?", "o": ["Mouse: motherboard / Printer: motherboard", "Mouse: motherboard / Printer: PSU", "Mouse: CPU / Printer: PSU", "Mouse: PSU / Printer: CPU"], "a": 0, "e": "Both the mouse and the printer connect directly to ports on the motherboard."}, {"q": "Ken wants to back up videos from his phone to his computer. Which component can store the videos permanently?", "o": ["RAM", "PSU", "CPU", "SSD"], "a": 3, "d": "DSE ICT 2017 1B Q3b", "e": "An SSD is non-volatile storage that retains files permanently; RAM loses data when power is off."}, {"q": "Which specifications significantly affect performance when using generative AI? (1) Number of ports  (2) RAM capacity  (3) GPU processing power", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 3, "d": "DSE ICT 2018 1A Q14", "e": "Generative AI relies heavily on RAM capacity (2) and GPU parallel processing power (3); the number of ports (1) does not affect performance."}]}, {"id": "4.1", "title": "4.1 Central Processing Unit", "pages": "Textbook pp. 40–41", "qs": [{"q": "Which of the following is a unit of clock rate?", "o": ["Gbps", "GB", "GHz", "kWh"], "a": 2, "e": "CPU clock rate is measured in megahertz (MHz) or gigahertz (GHz)."}, {"q": "Which statement is correct?", "o": ["A CPU contains registers (small high-speed storage)", "The core of a CPU is the CU", "A CPU has more cores than a GPU", "A dual-core CPU must be faster than a single-core CPU"], "a": 0, "e": "A CPU contains registers — small, high-speed, volatile storage units inside the processor."}, {"q": "What is the function of the registers?", "o": ["Store data values and addresses used by the ALU and CU", "Handle multitasking", "Control how the device responds to instructions", "Control how the device performs calculations"], "a": 0, "d": "DSE ICT 2017 1A Q18", "e": "Registers store the data values and memory addresses currently being processed by the ALU and CU."}, {"q": "What is/are the function(s) of the ALU? (1) Arithmetic operations  (2) Control data flow  (3) Logical operations", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 2, "d": "DSE ICT 2015 1A Q13", "e": "The ALU performs arithmetic (1) and logical operations (3). Controlling data flow (2) is the role of the Control Unit."}, {"q": "Which factors affect a computer's performance? (1) Clock rate  (2) Number of ports  (3) Number of cores", "o": ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"], "a": 1, "d": "DSE ICT 2019 1A Q14", "e": "Clock rate (1) and number of cores (3) directly affect processing speed; the number of ports (2) does not."}, {"q": "Which statements are correct? (1) A 64-bit CPU is twice as fast as a 32-bit CPU  (2) More cores improve multitasking  (3) Higher clock rate means greater power consumption", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 3, "d": "DSE ICT 2022 1B Q1a", "e": "More cores improve multitasking (2) and higher clock rates increase power use (3). A 64-bit CPU is not necessarily twice as fast."}]}, {"id": "5.1", "title": "5.1 Main Memory", "pages": "Textbook pp. 43–44", "qs": [{"q": "In which type of memory is data retained even after a power outage?", "o": ["RAM", "ROM", "Main memory", "Registers"], "a": 1, "e": "ROM is non-volatile, so data is retained after a power outage. RAM and registers are volatile."}, {"q": "Which correctly describes the characteristics of RAM?", "o": ["Stores the BIOS", "Retains data after power off", "Temporarily stores data to improve performance", "Cannot be rewritten"], "a": 2, "d": "DSE ICT 2023 1B Q1b", "e": "RAM temporarily stores data for the CPU, improving performance. Options A, B and D describe ROM."}, {"q": "May's laptop shut down on low battery, yet some unsaved spreadsheet data survived. Why?", "o": ["Software regularly auto-saves to non-volatile storage", "Data was stored in CPU registers", "Editing keeps some data in RAM", "Editing stores some data in ROM"], "a": 0, "d": "DSE ICT 2024 1A Q16", "e": "RAM and registers lose data on power loss; unsaved work is only recoverable if software auto-saves to non-volatile storage."}]}, {"id": "5.2", "title": "5.2 Secondary Storage", "pages": "Textbook pp. 50–51", "qs": [{"q": "Arrange from smallest to largest capacity: (1) 240 GB SSD  (2) 200,000 MB HDD  (3) 512,000 KB USB drive", "o": ["(1) < (2) < (3)", "(2) < (1) < (3)", "(3) < (1) < (2)", "(3) < (2) < (1)"], "a": 3, "e": "Convert to GB: (3) 512,000 KB ≈ 0.49 GB; (2) 200,000 MB ≈ 195 GB; (1) 240 GB. So (3) < (2) < (1)."}, {"q": "Which secondary storage devices use flash memory? (1) SSD  (2) Hard disk  (3) SD card", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 2, "e": "SSDs (1) and SD cards (3) use flash memory; hard disks (2) use magnetic platters."}, {"q": "What is an advantage of an SSD over a hard disk?", "o": ["Non-volatile (retains data)", "Greater storage capacity", "Needs no power to operate", "Less likely to be damaged by impact"], "a": 3, "d": "DSE ICT 2023 1B Q1a", "e": "SSDs contain no moving parts, making them shock-resistant and less likely to be damaged by impact while in use."}, {"q": "Lily saves homework in cloud storage rather than on her desktop. What is/are the advantage(s)? (1) Access with internet  (2) Files never lost  (3) Faster access", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 0, "d": "DSE ICT 2022 1B Q1c(i)", "e": "Cloud files can be accessed anytime with internet (1). Files can still be lost if servers fail; local access is typically faster."}, {"q": "Rank memory from slowest to fastest: (1) RAM  (2) Registers  (3) SSD", "o": ["(1) < (2) < (3)", "(2) < (1) < (3)", "(3) < (2) < (1)", "(3) < (1) < (2)"], "a": 3, "d": "DSE ICT 2024 1B Q2a(i)", "e": "From slowest to fastest: SSD (3) < RAM (1) < Registers (2)."}, {"q": "Why do mobile devices use SSDs rather than hard disks? (1) Cheaper  (2) Smaller  (3) Cannot access hard disks", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 1, "d": "DSE ICT 2018 1A Q18", "e": "SSDs are physically smaller for the same capacity (2), ideal for compact devices; they are generally more expensive than hard disks."}]}, {"id": "6.1", "title": "6.1 System & Application Software", "pages": "Textbook pp. 61–62", "qs": [{"q": "How many drivers are needed to control a printer, a scanner and a webcam?", "o": ["0", "1", "2", "3"], "a": 3, "e": "Each type of peripheral needs its own driver, so 3 drivers are needed (one each)."}, {"q": "Which statement is incorrect?", "o": ["Application software runs on an OS", "Software is the intangible component", "A file management program is a type of OS", "Mobile devices require an OS to function"], "a": 2, "e": "A file management program (e.g. File Explorer) is a utility program, not an operating system."}, {"q": "What does an operating system do? (1) Manage databases  (2) Manage peripheral output  (3) Manage system security", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 3, "d": "DSE ICT 2025 1A Q12", "e": "OSes manage peripheral devices (2) and system security/user accounts (3). Databases are handled by a DBMS (application software)."}, {"q": "What does system monitoring software usually display? (1) Network traffic  (2) Hard disk usage  (3) Current processes", "o": ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"], "a": 3, "d": "DSE ICT 2017 1A Q19", "e": "System monitoring software (e.g. Task Manager) shows network traffic (1), disk usage (2) and running processes (3)."}, {"q": "Lily is not using system software to edit spreadsheets on her phone. Possible reason(s)? (1) System software cannot open spreadsheets directly  (2) System software does not run on smartphones  (3) System software needs internet", "o": ["(1) only", "(2) only", "(1) and (3) only", "(2) and (3) only"], "a": 0, "d": "DSE ICT 2017 1B Q2a(ii)", "e": "System software cannot open/edit spreadsheets directly (1); spreadsheet application software is required. Smartphones do run system software, and it works offline."}]}], "papers": [{"id": "1", "title": "Paper Quiz 1", "range": "Computer Systems · Chapters 1–3", "dur": 20, "mark": 140, "mcq": [{"q": "Which of the following is/are a computer? (1) Graphics tablet  (2) Calculator  (3) Pencil case  (4) Smartphone", "o": ["(2) and (4)", "(1), (2) and (4) only", "(3) and (4) only", "All of the above"], "a": 0}, {"q": "At the input stage of the IPO cycle, the computer:", "o": ["Displays required information", "Only stores firmware", "Receives user commands and data", "Converts AC into DC"], "a": 2}, {"q": "In the IPO cycle, which stage displays the required information?", "o": ["Input", "Process", "Output", "Storage"], "a": 2}, {"q": "A computer that is smallest, has a built-in battery and is wearable is a:", "o": ["Desktop computer", "Laptop computer", "Tablet", "Smartwatch"], "a": 3}, {"q": "Compared with a desktop, the most significant advantage of a laptop is that it is:", "o": ["Always more powerful", "Always cheaper", "Always larger", "More portable"], "a": 3}, {"q": "In general, which device has the highest computing power?", "o": ["Supercomputer", "Smartwatch", "Microcontroller", "Keyboard"], "a": 0}, {"q": "Which are pointing devices? (1) Mouse  (2) Touchpad  (3) Graphics tablet  (4) Keyboard", "o": ["(1) and (2) only", "(4) only", "(1), (2) and (3) only", "All of the above"], "a": 2}, {"q": "Which devices can help us input text? (1) Keyboard  (2) Projector  (3) Headphones", "o": ["(1) only", "(1) and (3) only", "(2) and (3) only", "All of the above"], "a": 0}, {"q": "An image scanner is used to:", "o": ["Play stereo sound", "Heat thermal paper", "Convert physical documents or photos into digital images", "Convert AC into DC"], "a": 2}, {"q": "What does a gyroscope measure?", "o": ["Angle change", "Brightness", "Distance", "Temperature and humidity"], "a": 0}, {"q": "Which sensor measures distance?", "o": ["Light sensor", "Temperature and humidity sensor", "Ultrasonic sensor", "Microphone"], "a": 2}, {"q": "Compared with an LCD monitor, an OLED display offers:", "o": ["Lower contrast and limited viewing angles", "Higher contrast and wider viewing angles", "No colour", "Thermal paper output"], "a": 1}, {"q": "Advantages of a monitor rather than a projector? (1) Higher image quality  (2) Adjustable screen size  (3) Less affected by surrounding light", "o": ["(2) only", "(1) and (2) only", "(1) and (3) only", "All of the above"], "a": 2}, {"q": "Which statements about biometric devices are correct? (1) Scan physical/behavioural traits  (2) Traits are unique, used for identity verification  (3) Fingerprint scanner can unlock a phone  (4) Iris scanner can unlock a door", "o": ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "All of the above"], "a": 3}, {"q": "A laser printer produces printouts using:", "o": ["Ink sprayed from a nozzle", "A needle and an ink-coated ribbon", "Heat-sensitive paper only", "Toner fused onto paper by heat"], "a": 3}, {"q": "Which port is designed for displaying output and also supports audio?", "o": ["HDMI", "3.5 mm connector", "VGA", "A numeric keypad"], "a": 0}, {"q": "Which hardware is inside a system unit? (1) Power supply  (2) Keyboard  (3) CPU  (4) Motherboard", "o": ["(1), (2) and (3) only", "(1), (3) and (4) only", "(2), (3) and (4) only", "All of the above"], "a": 1}, {"q": "Which statements about main memory are correct? (1) RAM is volatile  (2) ROM is non-volatile  (3) ROM stores boot firmware  (4) RAM is kept when switched off", "o": ["(1), (2) and (3) only", "(4) only", "(1) and (4) only", "All of the above"], "a": 0}, {"q": "A cooling system (fan / heat sink) is used to:", "o": ["Convert AC into DC", "Store firmware for boot", "Stop a processor slowing or failing when hot", "Keep data after switch-off"], "a": 2}, {"q": "Which is NOT a secondary storage device?", "o": ["Hard disk drive", "Solid-state drive", "USB flash drive", "Random Access Memory"], "a": 3}], "tf": [{"q": "Displaying results is done during the input stage.", "a": false}, {"q": "A monitor and a printer are both output devices.", "a": true}, {"q": "The larger the computer, the greater its computing power, but the less portable it is.", "a": true}, {"q": "A pointing device is used to move a cursor around the screen.", "a": true}, {"q": "A 320 × 200 resolution is very good for photos on a monitor.", "a": false}, {"q": "A CPU is held by the motherboard inside a system unit.", "a": true}, {"q": "A hard disk drive is part of the CPU.", "a": false}, {"q": "A wired connection has a more stable signal than a wireless connection.", "a": true}], "match": [{"title": "Match each computer with its features.", "left": ["Desktop computer", "Smartwatch", "Point-of-sale terminal", "Microcontroller"], "right": ["Tracks heart rate, blood pressure and body temperature", "Card-sized programmable computer", "Largest personal type; highest power; least portable", "Used for electronic payments; has smart-card reader, barcode scanner and printer"], "ans": [2, 0, 3, 1]}, {"title": "Match each item with its correct description.", "left": ["Webcam", "QR code scanner", "3D printer", "HDMI port"], "right": ["Builds physical objects from digital 3D models", "Captures video and sends it for video calls", "Wired display connection that also supports audio", "Reads a visual code and converts it into digital data"], "ans": [1, 3, 0, 2]}, {"title": "Match each computer with its function.", "left": ["Motherboard", "Central Processing Unit (CPU)", "Random Access Memory (RAM)", "Power supply unit (PSU)"], "right": ["Circuit board connecting CPU, storage and I/O devices", "Volatile main memory; temporarily stores processing data", "Converts high-voltage AC into low-voltage DC", "Known as the 'brain'; processes data and instructions"], "ans": [0, 3, 1, 2]}]}, {"id": "2", "title": "Paper Quiz 2", "range": "Computer Systems · Chapters 4–6", "dur": 25, "mark": 150, "mcq": [{"q": "Which are function(s) of the ALU? (1) Arithmetic  (2) Control data flow  (3) Logical operations", "o": ["(1) only", "(1) and (3) only", "(2) and (3) only", "All of the above"], "a": 1}, {"q": "Registers are used to store:", "o": ["Firmware that remains when off", "Large amounts of secondary storage", "The operating system permanently", "Data and addresses currently being processed"], "a": 3}, {"q": "Which statements about multi-core CPUs are correct? (1) Dual-core is always faster  (2) More cores process more tasks simultaneously  (3) Better at parallel processing", "o": ["(1) only", "(1) and (2) only", "(2) and (3) only", "All of the above"], "a": 2}, {"q": "Clock rate is typically measured in:", "o": ["MHz or GHz", "Metres or centimetres", "GB or TB", "Volts or watts"], "a": 0}, {"q": "Word length refers to:", "o": ["Number of cores", "Size of the cooling fan", "Register capacity in megabytes", "Length of data processed in a single operation"], "a": 3}, {"q": "Which CPU statements are correct? (1) More cores → faster multitasking  (2) 64-bit is always 2× 32-bit  (3) Higher clock rate → greater power use", "o": ["(2) only", "(1) and (2) only", "(1) and (3) only", "(2) and (3) only"], "a": 2}, {"q": "Main memory generally refers to:", "o": ["Hard disk and SSD", "RAM and ROM", "Cloud storage", "Secondary storage"], "a": 1}, {"q": "ROM is non-volatile and usually stores:", "o": ["Temporary CPU data", "Large video files", "The operating system", "Firmware / bootloader needed to start the computer"], "a": 3}, {"q": "All forms of secondary storage are:", "o": ["Volatile", "Part of the CPU", "Non-volatile", "Used only for temporary data"], "a": 2}, {"q": "Why avoid moving a hard disk in use? (1) Impact could damage it  (2) Read/write heads may touch the disk  (3) It will lose its IP address", "o": ["(1) and (2) only", "(1) only", "(2) only", "All of the above"], "a": 0}, {"q": "A solid-state drive (SSD) consists of:", "o": ["A metal disk and read/write heads", "Only a cooling fan", "Magnetic material", "Flash memory and a controller"], "a": 3}, {"q": "A USB flash drive is often used for:", "o": ["Storing firmware", "Data backup and transfer between devices", "Rendering images", "Cooling the system unit"], "a": 1}, {"q": "Advantages of cloud storage? (1) Access anytime, anywhere with internet  (2) No need to buy storage hardware  (3) Data can never be lost", "o": ["(1) only", "(1) and (2) only", "(2) and (3) only", "All of the above"], "a": 1}, {"q": "One disadvantage of cloud storage is that:", "o": ["Users always need to buy hardware", "Without internet, users cannot access their data", "It cannot store any files", "Data can never be lost"], "a": 1}, {"q": "1 Byte is equal to:", "o": ["1,024 bits", "1 KB", "8 bits", "1,024 MB"], "a": 2}, {"q": "Which is not an operating system?", "o": ["Microsoft Windows", "Android", "macOS", "Microsoft Excel"], "a": 3}, {"q": "Mobile OSs optimise hardware (e.g. closing background apps) mainly to:", "o": ["Extend battery life", "Increase storage capacity", "Generate spreadsheets", "Detect viruses"], "a": 0}, {"q": "Which statements about driver programs are correct? (1) They control peripherals  (2) One driver controls any device  (3) Designed for specific devices and OSs", "o": ["(1) only", "(1) and (3) only", "(2) and (3) only", "All of the above"], "a": 1}, {"q": "Which is an example of a utility program?", "o": ["Microsoft PowerPoint", "Adobe Photoshop", "WhatsApp", "File Explorer"], "a": 3}, {"q": "Application software can be mainly categorised into:", "o": ["Input, Process and Output", "Operating system, utility and driver", "RAM, ROM and SSD", "Productivity, communication and multimedia development software"], "a": 3}], "tf": [{"q": "The control unit (CU) stores large amounts of data permanently.", "a": false}, {"q": "A higher clock rate usually means the CPU consumes more power.", "a": true}, {"q": "Multi-core CPUs handle several tasks at the same time more efficiently than single-core CPUs.", "a": true}, {"q": "The BIOS is normally stored in RAM.", "a": false}, {"q": "The data transfer rate of an SSD is generally higher than that of a hard disk.", "a": true}, {"q": "An email client is an example of communication software.", "a": true}, {"q": "Application software can run without an operating system.", "a": false}, {"q": "A file backup program can restore the system to a previous state after data corruption.", "a": true}], "match": [{"title": "Match each factor affecting CPU power with its description.", "left": ["Number of cores", "Clock rate", "Word length", "Bit"], "right": ["Length of data processed at once, in bits", "More of these → better parallel processing", "Measured in MHz/GHz; higher = faster but more power", "The most basic data unit; only 0 or 1"], "ans": [1, 2, 0, 3]}, {"title": "Match each unit of data with its value.", "left": ["1 byte", "1 KB", "1 MB", "1 GB"], "right": ["1,024 B", "1,024 MB", "1,024 KB", "8 bits"], "ans": [3, 0, 2, 1]}, {"title": "Match each utility program with its function.", "left": ["File management program", "System monitoring software", "Virus scanner", "File backup software"], "right": ["Detects and removes viruses", "Creates backups of files and settings", "Views, adds, copies or deletes files", "Monitors processes and resource usage"], "ans": [2, 3, 0, 1]}, {"title": "Match each application software type with its purpose.", "left": ["Productivity software", "Communication software", "Multimedia development software", "Educational software"], "right": ["Create or edit multimedia files", "Exchange information via the internet", "Enhance productivity (generate/analyse/present info)", "Programming, language learning and online courses"], "ans": [2, 1, 0, 3]}]}], "scope": [{"ch": "Chapter 1 · What is a computer?", "secs": [{"s": "1.1 How a Computer Works", "t": ["Input–Process–Output (IPO) cycle"]}, {"s": "1.2 Different Types of Computers", "t": ["Desktop, laptop, smartphone / tablet, smartwatch", "Portable game console, point-of-sale (POS) terminals", "Virtual Reality (VR) headsets, supercomputers"]}, {"s": "1.3 The Development of Computers", "t": ["Key historical milestones and future trends"]}]}, {"ch": "Chapter 2 · Input and Output Devices", "secs": [{"s": "2.1 Input Devices", "t": ["Keyboard; pointing devices (mouse, touchpad, touchscreen, graphics tablet)", "Audio/video input (image scanner, microphone, webcam)", "Code readers (barcode, QR code); sensors (light, temperature/humidity, ultrasonic, gyroscope)", "Biometric devices (fingerprint, iris)"]}, {"s": "2.2 Output Devices", "t": ["Monitor (LCD, OLED; screen attributes); projector", "Printer (inkjet, thermal, dot matrix, laser); speakers and headphones"]}, {"s": "2.3 Connection Methods", "t": ["Wired: USB, VGA/DVI, HDMI/DisplayPort, 3.5 mm connector", "Wireless: 2.4 GHz radio, Bluetooth, Wi-Fi", "Wired vs wireless mouse (stability, flexibility, convenience)"]}]}, {"ch": "Chapter 3 · System Unit", "secs": [{"s": "3.1 Inside the Computer Case", "t": ["Identify major hardware inside the case"]}, {"s": "3.2 Components of the System Unit", "t": ["Motherboard, CPU, GPU; cooling (air/liquid)", "Storage (main memory, secondary storage); PSU"]}]}, {"ch": "Chapter 4 · Central Processing Unit", "secs": [{"s": "4.1 Components of CPU", "t": ["Arithmetic and Logic Unit (ALU)", "Control Unit (CU); registers"]}, {"s": "4.2 Processing Power", "t": ["Number of cores; clock rate; word length"]}]}, {"ch": "Chapter 5 · Storage Devices", "secs": [{"s": "5.1 Main Memory", "t": ["RAM; ROM; BIOS"]}, {"s": "5.2 Secondary Storage", "t": ["Hard disk (HDD); SSD; memory card (SD/microSD); USB flash drive"]}, {"s": "5.3 Network Storage", "t": ["Network-attached storage (NAS); cloud drive — advantages & disadvantages"]}, {"s": "5.4 Storage Capacity", "t": ["bit / B / KB / MB / GB / TB; 1B=8 bits, 1KB=1,024B, etc."]}, {"s": "5.5 Data Transfer Rate", "t": ["Definition and comparison of transfer speeds"]}]}, {"ch": "Chapter 6 · Software", "secs": [{"s": "6.1 System Software", "t": ["Operating system (desktop / mobile / network)", "Utility: file management, system monitoring, virus scanner, file backup", "Driver program"]}, {"s": "6.2 Application Software", "t": ["Productivity: word processor, spreadsheet, presentation, DBMS", "Communication: web browser, email client, IM, web conferencing", "Multimedia development: image / audio / video editing"]}]}], "reminders": ["Review all Chapter Summaries, Checkpoints and 'Common mistake' boxes throughout Chapters 1–6.", "Practise unit conversions (bit, B, KB, MB, GB, TB) and storage/transfer time calculations from Chapter 5.", "Study the Concept Map (p.63) and complete the Unit Exercise (pp.64–72) alongside your Vocabulary List."], "vocab": [{"en": "computer", "zt": "電腦", "zs": "电脑", "def": "A machine that receives, processes and outputs information", "ch": 1}, {"en": "data", "zt": "數據", "zs": "数据", "def": "Raw facts, numbers, text or signals entered into a computer", "ch": 1}, {"en": "instruction", "zt": "指令", "zs": "指令", "def": "A command telling a computer what operation to perform", "ch": 1}, {"en": "information", "zt": "資訊", "zs": "信息", "def": "Processed data that is meaningful and useful to humans", "ch": 1}, {"en": "IPO cycle", "zt": "輸入-處理-輸出循環", "zs": "输入-处理-输出循环", "def": "The three main stages of how a computer operates", "ch": 1}, {"en": "computing power", "zt": "運算能力", "zs": "运算能力", "def": "How fast and effectively a computer can process tasks", "ch": 1}, {"en": "portability", "zt": "攜帶性", "zs": "便携性", "def": "How easy it is to carry a device from place to place", "ch": 1}, {"en": "desktop computer", "zt": "桌上型電腦", "zs": "台式电脑", "def": "A non-portable personal computer with high computing power", "ch": 1}, {"en": "laptop computer", "zt": "手提電腦", "zs": "笔记本电脑", "def": "A portable computer with a built-in screen, keyboard and battery", "ch": 1}, {"en": "tablet", "zt": "平板電腦", "zs": "平板电脑", "def": "A flat, portable touchscreen computer without a physical keyboard", "ch": 1}, {"en": "smartphone", "zt": "智能手機", "zs": "智能手机", "def": "A mobile phone with computing functions and wireless connectivity", "ch": 1}, {"en": "smartwatch", "zt": "智能手錶", "zs": "智能手表", "def": "A wearable computer worn on the wrist that often tracks health data", "ch": 1}, {"en": "game console", "zt": "遊戲機", "zs": "游戏机", "def": "A computer device designed mainly for playing video games", "ch": 1}, {"en": "point-of-sale (POS)", "zt": "銷售點終端", "zs": "销售点终端", "def": "A computerised checkout device for electronic payments in shops", "ch": 1}, {"en": "supercomputer", "zt": "超級電腦", "zs": "超级电脑", "def": "An extremely powerful computer for complex scientific calculations", "ch": 1}, {"en": "microcontroller", "zt": "微控制器", "zs": "微控制器", "def": "A small programmable single-board computer (e.g. Arduino, micro:bit)", "ch": 1}, {"en": "Virtual Reality (VR)", "zt": "虛擬實境", "zs": "虚拟现实", "def": "Technology that places users inside a computer-generated 3D environment", "ch": 1}, {"en": "generative AI", "zt": "生成式人工智能", "zs": "生成式人工智能", "def": "AI that creates new text, images, audio or video from prompts", "ch": 1}, {"en": "input device", "zt": "輸入裝置", "zs": "输入设备", "def": "Hardware used to enter data and commands into a computer", "ch": 2}, {"en": "keyboard", "zt": "鍵盤", "zs": "键盘", "def": "An input device with keys for typing text and commands", "ch": 2}, {"en": "pointing device", "zt": "指向裝置", "zs": "指向设备", "def": "An input device used to move a cursor and select items", "ch": 2}, {"en": "cursor", "zt": "游標", "zs": "光标", "def": "The movable indicator on a screen showing where actions take place", "ch": 2}, {"en": "mouse", "zt": "滑鼠", "zs": "鼠标", "def": "A handheld pointing device for clicking, dragging and scrolling", "ch": 2}, {"en": "touchpad", "zt": "觸控板", "zs": "触摸板", "def": "A flat touch-sensitive surface on a laptop to control the cursor", "ch": 2}, {"en": "touchscreen", "zt": "觸控螢幕", "zs": "触摸屏", "def": "A display screen that detects finger or stylus touch as input", "ch": 2}, {"en": "graphics tablet", "zt": "繪圖板", "zs": "绘图板", "def": "A flat pad used with a stylus for digital drawing and handwriting", "ch": 2}, {"en": "image scanner", "zt": "影像掃描器", "zs": "图像扫描器", "def": "A device converting paper documents/photos into digital images", "ch": 2}, {"en": "microphone", "zt": "麥克風", "zs": "麦克风", "def": "A device capturing sound and converting it into digital audio", "ch": 2}, {"en": "webcam", "zt": "網絡攝影機", "zs": "网络摄像头", "def": "A camera connected to a computer for video calls and recording", "ch": 2}, {"en": "code reader", "zt": "條碼閱讀器", "zs": "条码阅读器", "def": "A device that scans visual codes into digital data", "ch": 2}, {"en": "peripheral device", "zt": "週邊裝置", "zs": "外围设备", "def": "External hardware for input, output or storage", "ch": 2}, {"en": "barcode", "zt": "條碼", "zs": "条码", "def": "A series of parallel lines representing product numbers", "ch": 2}, {"en": "QR code", "zt": "二維碼", "zs": "二维码", "def": "A square matrix barcode storing URLs, text or payment data", "ch": 2}, {"en": "sensor", "zt": "感測器", "zs": "传感器", "def": "A device measuring physical quantities (light, temperature, motion)", "ch": 2}, {"en": "biometric device", "zt": "生物辨識裝置", "zs": "生物识别设备", "def": "A security device verifying identity by unique human traits", "ch": 2}, {"en": "fingerprint", "zt": "指紋", "zs": "指纹", "def": "The unique fingertip pattern used for biometric authentication", "ch": 2}, {"en": "iris", "zt": "虹膜", "zs": "虹膜", "def": "The coloured part of the eye scanned for high-security ID", "ch": 2}, {"en": "output device", "zt": "輸出裝置", "zs": "输出设备", "def": "Hardware presenting processed information to the user", "ch": 2}, {"en": "monitor", "zt": "顯示器", "zs": "显示器", "def": "A screen that displays visual output from a computer", "ch": 2}, {"en": "LCD", "zt": "液晶顯示器", "zs": "液晶显示器", "def": "Flat-panel display using liquid crystals and a backlight", "ch": 2}, {"en": "OLED", "zt": "有機發光二極體", "zs": "有机发光二极管", "def": "Thin, high-contrast display where each pixel emits its own light", "ch": 2}, {"en": "resolution", "zt": "解析度", "zs": "分辨率", "def": "The number of pixels on screen (higher = sharper)", "ch": 2}, {"en": "aspect ratio", "zt": "長寬比", "zs": "长宽比", "def": "A screen's width-to-height ratio (e.g. 16:9)", "ch": 2}, {"en": "colour depth", "zt": "色彩深度", "zs": "色彩深度", "def": "The number of bits representing a single pixel's colour", "ch": 2}, {"en": "projector", "zt": "投影機", "zs": "投影仪", "def": "An output device projecting images onto a large surface", "ch": 2}, {"en": "inkjet printer", "zt": "噴墨打印機", "zs": "喷墨打印机", "def": "A printer spraying tiny droplets of liquid ink", "ch": 2}, {"en": "thermal printer", "zt": "熱感打印機", "zs": "热敏打印机", "def": "A printer using heat on special paper (e.g. receipts)", "ch": 2}, {"en": "dot matrix printer", "zt": "點陣打印機", "zs": "点阵打印机", "def": "An impact printer striking an ink ribbon for multi-part forms", "ch": 2}, {"en": "laser printer", "zt": "雷射打印機", "zs": "激光打印机", "def": "A fast printer using laser and toner for sharp text", "ch": 2}, {"en": "3D printer", "zt": "3D 打印機", "zs": "3D 打印机", "def": "A machine building solid 3D objects layer by layer", "ch": 2}, {"en": "laser cutter", "zt": "雷射切割機", "zs": "激光切割机", "def": "A machine using a high-powered laser to cut/engrave materials", "ch": 2}, {"en": "speaker", "zt": "喇叭", "zs": "扬声器", "def": "An output device playing audio aloud", "ch": 2}, {"en": "headphones", "zt": "耳機", "zs": "耳机", "def": "Small speakers worn over/in the ears for personal audio", "ch": 2}, {"en": "radio frequency", "zt": "射頻", "zs": "射频", "def": "Wireless electromagnetic waves (e.g. 2.4 GHz) to connect devices", "ch": 2}, {"en": "Bluetooth", "zt": "藍牙", "zs": "蓝牙", "def": "A short-range wireless standard for peripherals like earphones", "ch": 2}, {"en": "system unit", "zt": "系統單元", "zs": "系统单元", "def": "The main case housing internal hardware components", "ch": 3}, {"en": "motherboard", "zt": "主機板", "zs": "主板", "def": "The main circuit board connecting all components", "ch": 3}, {"en": "CPU", "zt": "中央處理器", "zs": "中央处理器", "def": "The primary chip ('brain') executing instructions", "ch": 3}, {"en": "GPU", "zt": "圖形處理器", "zs": "图形处理器", "def": "A processor specialised in graphics and parallel AI tasks", "ch": 3}, {"en": "NPU", "zt": "神經處理器", "zs": "神经处理器", "def": "A chip designed to accelerate artificial intelligence tasks", "ch": 3}, {"en": "parallel processing", "zt": "平行處理", "zs": "并行处理", "def": "Carrying out multiple calculations across many cores", "ch": 3}, {"en": "cooling system", "zt": "散熱系統", "zs": "散热系统", "def": "Fans, heat sinks or liquid coolers preventing overheating", "ch": 3}, {"en": "heat sink", "zt": "散熱片", "zs": "散热片", "def": "A metal component absorbing and dispersing heat from a chip", "ch": 3}, {"en": "main memory", "zt": "主記憶體", "zs": "主存储器", "def": "High-speed memory directly accessed by the CPU (RAM, ROM)", "ch": 3}, {"en": "RAM", "zt": "隨機存取記憶體", "zs": "随机存取存储器", "def": "Temporary volatile memory holding data currently in use", "ch": 3}, {"en": "ROM", "zt": "唯讀記憶體", "zs": "只读存储器", "def": "Permanent non-volatile memory storing startup firmware", "ch": 3}, {"en": "firmware", "zt": "韌體", "zs": "固件", "def": "Essential low-level software stored permanently on hardware", "ch": 3}, {"en": "volatile", "zt": "揮發性", "zs": "易失性", "def": "Memory whose data is lost when power is off", "ch": 3}, {"en": "non-volatile", "zt": "非揮發性", "zs": "非易失性", "def": "Memory whose data is kept even without power", "ch": 3}, {"en": "secondary storage", "zt": "輔助儲存裝置", "zs": "辅助存储设备", "def": "Non-volatile devices saving files and software long-term", "ch": 3}, {"en": "PSU", "zt": "電源供應器", "zs": "电源供应器", "def": "A component converting mains AC into low-voltage DC", "ch": 3}, {"en": "ALU", "zt": "算術邏輯單元", "zs": "算术逻辑单元", "def": "The part of the CPU doing maths and logic comparisons", "ch": 4}, {"en": "CU", "zt": "控制單元", "zs": "控制单元", "def": "The part of the CPU directing data flow and instructions", "ch": 4}, {"en": "register", "zt": "暫存器", "zs": "寄存器", "def": "Ultra-fast tiny volatile storage inside the CPU", "ch": 4}, {"en": "core", "zt": "核心", "zs": "核心", "def": "An independent processing unit within a CPU", "ch": 4}, {"en": "clock rate", "zt": "時脈速度", "zs": "时钟频率", "def": "CPU execution speed, measured in MHz or GHz", "ch": 4}, {"en": "word length", "zt": "字長", "zs": "字长", "def": "The number of bits a CPU processes at once (e.g. 64-bit)", "ch": 4}, {"en": "bit", "zt": "位元", "zs": "位", "def": "The smallest data unit, either 0 or 1", "ch": 4}, {"en": "binary number", "zt": "二進位數", "zs": "二进制数", "def": "A base-2 number system using only 0 and 1", "ch": 4}, {"en": "multitasking", "zt": "多工處理", "zs": "多任务处理", "def": "Running multiple programs at the same time", "ch": 4}, {"en": "BIOS", "zt": "基本輸出入系統", "zs": "基本输入输出系统", "def": "Firmware in ROM/flash that starts the computer", "ch": 5}, {"en": "bootloader", "zt": "啟動載入器", "zs": "启动加载器", "def": "Startup instructions loading the OS when powered on", "ch": 5}, {"en": "hard disk", "zt": "硬碟", "zs": "硬盘", "def": "A magnetic storage device with spinning disks and read/write heads", "ch": 5}, {"en": "read/write head", "zt": "讀寫頭", "zs": "读写头", "def": "The tiny arm inside a hard disk reading/writing magnetic data", "ch": 5}, {"en": "SSD", "zt": "固態硬碟", "zs": "固态硬盘", "def": "A fast, shock-resistant device using flash memory, no moving parts", "ch": 5}, {"en": "flash memory", "zt": "快閃記憶體", "zs": "闪存", "def": "Non-volatile electronic memory in SSDs, cards and USB drives", "ch": 5}, {"en": "memory card", "zt": "記憶卡", "zs": "存储卡", "def": "A compact flash card used in cameras and mobile devices", "ch": 5}, {"en": "SD card", "zt": "SD 記憶卡", "zs": "SD 卡", "def": "A standard format of removable memory card (SD, microSD)", "ch": 5}, {"en": "USB flash drive", "zt": "USB 手指", "zs": "U盘", "def": "A portable plug-and-play flash memory stick with USB connector", "ch": 5}, {"en": "NAS", "zt": "網路存取儲存", "zs": "网络附属存储", "def": "A dedicated file storage device shared on a LAN", "ch": 5}, {"en": "cloud drive", "zt": "雲端硬碟", "zs": "云盘", "def": "Online storage accessed via the internet (e.g. Google Drive)", "ch": 5}, {"en": "data redundancy", "zt": "資料備援", "zs": "数据冗余", "def": "Storing extra copies across servers to prevent loss", "ch": 5}, {"en": "storage capacity", "zt": "儲存容量", "zs": "存储容量", "def": "The maximum amount of data a device can hold", "ch": 5}, {"en": "byte (B)", "zt": "位元組", "zs": "字节", "def": "A unit of digital data equal to 8 bits", "ch": 5}, {"en": "kilobyte (KB)", "zt": "千位元組", "zs": "千字节", "def": "A unit of storage equal to 1,024 bytes", "ch": 5}, {"en": "megabyte (MB)", "zt": "百萬位元組", "zs": "兆字节", "def": "A unit of storage equal to 1,024 KB", "ch": 5}, {"en": "gigabyte (GB)", "zt": "十億位元組", "zs": "吉字节", "def": "A unit of storage equal to 1,024 MB", "ch": 5}, {"en": "terabyte (TB)", "zt": "兆億位元組", "zs": "太字节", "def": "A unit of storage equal to 1,024 GB", "ch": 5}, {"en": "data transfer rate", "zt": "資料傳輸速率", "zs": "数据传输速率", "def": "Speed data moves, measured in MB/s or Gbps", "ch": 5}, {"en": "cloud computing", "zt": "雲端運算", "zs": "云计算", "def": "Delivering servers, storage and computing power over the internet", "ch": 5}, {"en": "hardware", "zt": "硬體", "zs": "硬件", "def": "The physical, tangible parts of a computer system", "ch": 6}, {"en": "software", "zt": "軟體", "zs": "软件", "def": "The intangible programs and instructions telling hardware what to do", "ch": 6}, {"en": "system software", "zt": "系統軟體", "zs": "系统软件", "def": "Software managing hardware and providing a platform for apps", "ch": 6}, {"en": "operating system (OS)", "zt": "作業系統", "zs": "操作系统", "def": "Core software managing hardware, memory, files and UI", "ch": 6}, {"en": "utility program", "zt": "公用程式", "zs": "实用程序", "def": "Maintenance software keeping a computer running smoothly", "ch": 6}, {"en": "virus scanner", "zt": "病毒掃描器", "zs": "病毒扫描器", "def": "A utility detecting and removing malicious software", "ch": 6}, {"en": "driver program", "zt": "驅動程式", "zs": "驱动程序", "def": "Software letting the OS communicate with a hardware device", "ch": 6}, {"en": "application software", "zt": "應用軟體", "zs": "应用软件", "def": "Software helping users perform specific tasks", "ch": 6}, {"en": "productivity software", "zt": "生產力軟體", "zs": "生产力软件", "def": "Software creating documents, spreadsheets, slides, databases", "ch": 6}, {"en": "word processor", "zt": "文書處理器", "zs": "文字处理器", "def": "Software for writing, editing and formatting text (e.g. Word)", "ch": 6}, {"en": "spreadsheet software", "zt": "試算表軟體", "zs": "电子表格软件", "def": "Software for numbers, formulas and charts (e.g. Excel)", "ch": 6}, {"en": "presentation software", "zt": "簡報軟體", "zs": "演示软件", "def": "Software for visual slideshows (e.g. PowerPoint)", "ch": 6}, {"en": "DBMS", "zt": "資料庫管理系統", "zs": "数据库管理系统", "def": "Software to store, organise and search structured records", "ch": 6}, {"en": "communication software", "zt": "通訊軟體", "zs": "通信软件", "def": "Software for messaging, email, browsing and online meetings", "ch": 6}, {"en": "web browser", "zt": "網頁瀏覽器", "zs": "网页浏览器", "def": "Application to access and view websites", "ch": 6}, {"en": "email client", "zt": "電子郵件客戶端", "zs": "电子邮件客户端", "def": "Software to send, receive and organise email", "ch": 6}, {"en": "instant messaging", "zt": "即時通訊", "zs": "即时通讯", "def": "Real-time text, voice and media chat (e.g. WhatsApp)", "ch": 6}, {"en": "web conferencing", "zt": "網路會議", "zs": "网络会议", "def": "Software for live online video meetings (e.g. Zoom)", "ch": 6}, {"en": "multimedia development", "zt": "多媒體製作", "zs": "多媒体制作", "def": "Software to create or edit images, audio and video", "ch": 6}]};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Tabs ---------- */
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.panel').forEach(p=>p.classList.remove('on'));
+  $('#p-'+t.dataset.tab).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+/* ---------- safe storage (works on file:// too) ---------- */
+const MEM={};
+const store={
+  get(k){try{const v=localStorage.getItem(k);if(v!==null)return v;}catch(e){}return MEM[k]||null;},
+  set(k,v){MEM[k]=v;try{localStorage.setItem(k,v);}catch(e){}}
+};
+
+/* ================= CHECKPOINTS ================= */
+const CP_KEY='ictpack_cp';
+let cpState=JSON.parse(store.get(CP_KEY)||'{}');
+function cpSave(){store.set(CP_KEY,JSON.stringify(cpState));}
+function cpInit(){
+  const sel=$('#cpSel');
+  DATA.checkpoints.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.title+' · '+c.pages;sel.appendChild(o);});
+  sel.addEventListener('change',()=>cpRender());
+  $('#cpReset').addEventListener('click',()=>{cpState[sel.value]={};cpSave();cpRender();});
+  cpRender();
+}
+function cpRender(){
+  const i=+$('#cpSel').value, c=DATA.checkpoints[i];
+  const ans=cpState[i]||{};
+  let correct=0,answered=0;
+  $('#cpList').innerHTML=c.qs.map((q,qi)=>{
+    const key=qi, chosen=ans[key];
+    const isCorrect=chosen===q.a;
+    if(chosen!==undefined){answered++;if(isCorrect)correct++;}
+    const opts=q.o.map((o,oi)=>{
+      let cls='opt';
+      if(chosen!==undefined){
+        if(oi===q.a)cls+=' correct';
+        else if(oi===chosen)cls+=' wrong';
+      } else if(oi===chosen)cls+=' sel';
+      return `<button class="${cls}" data-q="${qi}" data-o="${oi}"><span class="k">${'ABCD'[oi]}</span><span>${esc(o)}</span></button>`;
+    }).join('');
+    const exp=(chosen!==undefined)?`<div class="explain ${isCorrect?'':'bad'}"><b>${isCorrect?'✓ Correct':'✗ Correct answer: '+'ABCD'[q.a]}</b>${esc(q.e)}</div>`:'';
+    const dse=q.d?`<span class="pill dse">${esc(q.d)}</span>`:'';
+    return `<div class="qblock ${chosen!==undefined?'done':''}">
+      <div class="qtop"><span class="qno">${qi+1}</span><span class="qstem">${esc(q.q)}</span>${dse}</div>
+      <div class="opts">${opts}</div>${exp}</div>`;
+  }).join('');
+  $$('#cpList .opt').forEach(b=>b.addEventListener('click',()=>{
+    const qi=+b.dataset.q,oi=+b.dataset.o;
+    if(!cpState[i])cpState[i]={};
+    cpState[i][qi]=oi;cpSave();cpRender();
+  }));
+  $('#cpMeta').textContent=c.title+' · '+answered+' of '+c.qs.length+' answered';
+  $('#cpScore').textContent=correct+' / '+c.qs.length;
+  $('#cpBar').style.width=(answered/c.qs.length*100)+'%';
+}
+
+/* ================= PAPER QUIZZES ================= */
+const PQ_KEY='ictpack_pq';
+let pqSaved=JSON.parse(store.get(PQ_KEY)||'{}');
+let pqCur=null,pqAns={},pqTimer=null,pqLeft=0,pqSubmitted=false;
+
+function pqGet(i){return pqSaved[i]||{ans:{},left:null,submitted:false};}
+function pqPersist(){
+  if(pqCur==null)return;
+  pqSaved[pqCur]={ans:pqAns,left:pqLeft,submitted:pqSubmitted};
+  store.set(PQ_KEY,JSON.stringify(pqSaved));
+}
+function pqInit(){
+  const sel=$('#pqSel');
+  DATA.papers.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.title+' · '+p.range;sel.appendChild(o);});
+  sel.addEventListener('change',()=>pqLoad());
+  $('#pqStart').addEventListener('click',()=>pqStart());
+  $('#pqPractice').addEventListener('change',()=>pqLoad());
+  pqLoad();
+}
+function pqLoad(){
+  if(pqTimer){clearInterval(pqTimer);pqTimer=null;}
+  pqCur=+$('#pqSel').value;const p=DATA.papers[pqCur];
+  const st=pqGet(pqCur);pqAns=st.ans||{};pqSubmitted=!!st.submitted;pqLeft=st.left;
+  $('#pqMeta').textContent=p.range+' · '+p.mark+' marks · '+p.dur+' min';
+  $('#pqResult').innerHTML='';
+  $('#pqStartRow').classList.remove('hide');
+  $('#pqSaved').textContent=(Object.keys(pqAns).length?('Saved: '+Object.keys(pqAns).length+' answers'):'');
+  const practice=$('#pqPractice').checked;
+  if(pqLeft==null)pqLeft=p.dur*60;
+  if(pqSubmitted){
+    $('#pqStartRow').classList.add('hide');
+    pqPaint(true);
+    pqFinish(true);
+  } else if(practice){
+    $('#pqStartRow').classList.add('hide');
+    $('#pqTimer').textContent='Practice mode';$('#pqTimer').classList.remove('warn');
+    pqPaint(true);
+  } else {
+    // 预览/恢复状态：显示已存答案，但计时从用户点 Start 才开始
+    const m=Math.floor(pqLeft/60),s=pqLeft%60;
+    $('#pqTimer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    $('#pqTimer').classList.remove('warn');
+    pqPaint(true);   // force paint so switching papers always renders
+  }
+}
+function pqStart(){
+  const practice=$('#pqPractice').checked;
+  if(practice){pqPaint(true);return;}
+  pqLeft=DATA.papers[pqCur].dur*60;pqSubmitted=false;persistAndGo();
+}
+function persistAndGo(){pqPersist();$('#pqStartRow').classList.add('hide');pqPaint();pqStartTimer();}
+function pqStartTimer(){
+  if(pqTimer)clearInterval(pqTimer);
+  const tick=()=>{
+    const m=Math.floor(pqLeft/60),s=pqLeft%60;
+    $('#pqTimer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    $('#pqTimer').classList.toggle('warn',pqLeft<=60);
+    if(pqLeft<=0){clearInterval(pqTimer);pqTimer=null;pqSubmit();return;}
+    pqLeft--;pqPersist();
+  };
+  tick();pqTimer=setInterval(tick,1000);
+}
+function pqPaint(force){
+  const p=DATA.papers[pqCur],practice=$('#pqPractice').checked;
+  const showAns=pqSubmitted||practice;
+  let html='<h3 style="font-size:15px;margin:6px 0 12px">Section A · Multiple choice <span class="mini">(20 × 1 mark)</span></h3>';
+  p.mcq.forEach((q,i)=>{
+    const ch=pqAns['m'+i];
+    const opts=q.o.map((o,oi)=>{
+      let cls='opt';
+      if(showAns){if(oi===q.a)cls+=' correct';else if(oi===ch)cls+=' wrong';}
+      else if(oi===ch)cls+=' sel';
+      return `<button class="${cls}" data-t="m" data-i="${i}" data-o="${oi}"><span class="k">${'ABCD'[oi]}</span><span>${esc(o)}</span></button>`;
+    }).join('');
+    html+=`<div class="qblock"><div class="qtop"><span class="qno">${i+1}</span><span class="qstem">${esc(q.q)}</span></div><div class="opts">${opts}</div></div>`;
+  });
+  html+='<h3 style="font-size:15px;margin:20px 0 12px">Section B · Judging <span class="mini">(8 × 1 mark)</span></h3>';
+  p.tf.forEach((q,i)=>{
+    const ch=pqAns['t'+i];
+    const btns=[['T',true],['F',false]].map(([lbl,val])=>{
+      let cls='tfbtn';
+      if(showAns){if(val===q.a)cls+=' correct';else if(val===ch)cls+=' wrong';}
+      else if(val===ch)cls+=' sel';
+      return `<button class="${cls}" data-t="t" data-i="${i}" data-v="${val}">${lbl==='T'?'TRUE':'FALSE'}</button>`;
+    }).join('');
+    html+=`<div class="qblock"><div class="qtop"><span class="qno">${i+21}</span><span class="qstem">${esc(q.q)}</span></div><div class="tfrow">${btns}</div></div>`;
+  });
+  html+='<h3 style="font-size:15px;margin:20px 0 12px">Section C · Matching <span class="mini">(4 marks each)</span></h3>';
+  p.match.forEach((m,mi)=>{
+    const rows=m.left.map((l,li)=>{
+      const chosen=pqAns['k'+mi+'_'+li];
+      const ok=showAns&&chosen!==undefined;
+      const cls=ok?(chosen==m.ans[li]?'ok':'no'):'';
+      const opts=m.right.map((r,ri)=>`<option value="${ri}" ${chosen==ri?'selected':''}>${'ABCD'[ri]}</option>`).join('');
+      return `<div class="mrow ${cls}"><span class="lbl">(${li+1}) ${esc(l)}</span><select data-t="k" data-m="${mi}" data-l="${li}"><option value="">–</option>${opts}</select></div>`;
+    }).join('');
+    html+=`<div class="qblock"><div class="qstem" style="margin-bottom:10px">${mi+29}. ${esc(m.title)}</div>
+      <div class="matchgrid"><div class="mcol"><h4>Item</h4>${m.left.map((l,li)=>`<div class="mrow"><span class="lbl">(${li+1}) ${esc(l)}</span></div>`).join('')}</div>
+      <div class="mcol"><h4>Answer (A–D)</h4>${rows}</div></div>
+      ${showAns?`<div class="explain"><b>Key</b>${m.left.map((l,li)=>`(${li+1}) ${'ABCD'[m.ans[li]]}`).join(' · ')} — ${esc(m.right[m.ans[0]]?'': '')}${m.right.map((r,ri)=>`${'ABCD'[ri]}=${esc(r)}`).join(' · ')}</div>`:''}
+      </div>`;
+  });
+  if(!pqSubmitted)html+='<div style="text-align:center;margin-top:16px"><button class="btn pri" id="pqSubmit">Submit paper</button></div>';
+  $('#pqBody').innerHTML=html;
+  $$('#pqBody [data-t]').forEach(el=>{
+    if(el.tagName==='SELECT')el.addEventListener('change',()=>{pqAns['k'+el.dataset.m+'_'+el.dataset.l]=+el.value;pqPersist();pqPaint(true);});
+    else el.addEventListener('click',()=>{
+      if(el.dataset.t==='m')pqAns['m'+el.dataset.i]=+el.dataset.o;
+      else pqAns['t'+el.dataset.i]=(el.dataset.v==='true');
+      pqPersist();pqPaint(true);
+    });
+  });
+  const sb=$('#pqSubmit');if(sb)sb.addEventListener('click',()=>pqSubmit());
+}
+function pqSubmit(){
+  if(pqTimer){clearInterval(pqTimer);pqTimer=null;}
+  pqSubmitted=true;pqPersist();pqFinish(false);
+}
+function pqFinish(fromLoad){
+  if(!fromLoad){$('#pqBody').scrollIntoView({behavior:'smooth'});}
+  const p=DATA.papers[pqCur];
+  let score=0,total=0;
+  p.mcq.forEach((q,i)=>{total++;if(pqAns['m'+i]===q.a)score++;});
+  p.tf.forEach((q,i)=>{total++;if(pqAns['t'+i]===q.a)score++;});
+  let mScore=0,mTotal=0;
+  p.match.forEach((m,mi)=>m.left.forEach((l,li)=>{mTotal++;if(pqAns['k'+mi+'_'+li]===m.ans[li])mScore++;}));
+  $('#pqResult').innerHTML=`<div class="result"><div class="big">${score+mScore} / ${total+mTotal}</div>
+    <div class="lbl">${esc(p.title)} · Objective ${score}/${total} · Matching ${mScore}/${mTotal} · answers shown above</div></div>`;
+  $('#pqTimer').textContent='Submitted';$('#pqTimer').classList.remove('warn');
+  $('#pqStartRow').classList.add('hide');pqPaint(true);
+}
+
+/* ================= SCOPE ================= */
+const SC_KEY='ictpack_sc';
+let scState=JSON.parse(store.get(SC_KEY)||'{}');
+function scSave(){store.set(SC_KEY,JSON.stringify(scState));}
+function scInit(){
+  let total=0;
+  $('#scList').innerHTML=DATA.scope.map((c,ci)=>{
+    let secHtml=c.secs.map((s,si)=>{
+      const rows=s.t.map((t,ti)=>{
+        total++;const key=ci+'-'+si+'-'+ti,on=!!scState[key];
+        return `<label class="ck ${on?'done':''}"><input type="checkbox" data-k="${key}" ${on?'checked':''}><span>${esc(t)}</span></label>`;
+      }).join('');
+      return `<div class="scope-sec"><b>${esc(s.s)}</b>${rows}</div>`;
+    }).join('');
+    return `<div class="scope-ch"><h3>${esc(c.ch)}</h3><div>${secHtml}</div></div>`;
+  }).join('');
+  $('#scTotal')&&($('#scTotal').textContent=total);
+  window._scTotal=total;
+  const done=Object.values(scState).filter(Boolean).length;
+  $('#scMeta').textContent=done+' of '+total+' topics ticked';
+  $('#scBar').style.width=(done/total*100)+'%';
+  $$('#scList input').forEach(cb=>cb.addEventListener('change',()=>{scState[cb.dataset.k]=cb.checked;scSave();scInit();}));
+  $('#scReset').addEventListener('click',()=>{scState={};scSave();scInit();});
+  $('#scRem').innerHTML='<h3>Revision reminders</h3><ul>'+DATA.reminders.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>';
+}
+/* scope chapter collapse */
+document.addEventListener('click',e=>{
+  const h=e.target.closest('.scope-ch>h3');if(!h)return;
+  const body=h.nextElementSibling;body.style.display=(body.style.display==='none'?'':'none');
+});
+
+/* ================= VOCAB ================= */
+let vChapter=0,vZh=false;
+function vInit(){
+  const filt=$('#vFilt');
+  const chs=[['all','All'],[1,'Ch1'],[2,'Ch2'],[3,'Ch3'],[4,'Ch4'],[5,'Ch5'],[6,'Ch6']];
+  filt.innerHTML=chs.map(([v,l])=>`<button class="fchip ${v==vChapter?'on':''}" data-v="${v}">${l}</button>`).join('');
+  $$('#vFilt .fchip').forEach(b=>b.addEventListener('click',()=>{vChapter=b.dataset.v==='all'?0:+b.dataset.v;vInit();}));
+  $('#vZh').addEventListener('change',()=>{vZh=$('#vZh').checked;vDraw();});
+  vDraw();
+}
+function vDraw(){
+  const list=vChapter?DATA.vocab.filter(w=>w.ch===vChapter):DATA.vocab;
+  $('#vCount').textContent=list.length+' terms';
+  $('#vGrid').innerHTML=list.map((w,i)=>`
+   <div class="vcard" data-i="${i}"><div class="inner">
+     <div class="vface"><div class="vw">${esc(w.en)}</div>
+       <div class="hint">Chapter ${w.ch} · tap to flip</div></div>
+     <div class="vface back"><div class="vw">${esc(w.def)}${vZh?`<div class="zh">${esc(w.zt)} / ${esc(w.zs)}</div>`:''}</div>
+       <div class="hint">tap to flip back</div></div>
+   </div></div>`).join('');
+  $$('#vGrid .vcard').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
+}
+
+/* boot */
+cpInit();pqInit();scInit();vInit();
+</script>
+</body>
+</html>
